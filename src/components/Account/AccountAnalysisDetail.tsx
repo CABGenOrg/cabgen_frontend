@@ -13,6 +13,18 @@ import { getTranslateClient } from "@/lib/getTranslateClient";
 import Loading from "@/components/General/Loading";
 import Message from "@/components/General/Message";
 import {
+  AcquiredResistanceCell,
+  MutationsCell,
+  PlasmidCell,
+  VfdbCell,
+} from "@/components/Analysis/VirulenceCells";
+import {
+  groupAcquiredResistance,
+  parsePlasmids,
+  parseVfdb,
+  toListEntries,
+} from "@/utils/parseVirulenceMetrics";
+import {
   useGetAdminAnalysisByIDQuery,
   useLazyGetAdminAnalysisZipQuery,
   useLazyGetAdminAnalysisFastQCQuery,
@@ -21,6 +33,7 @@ import {
   useGetAnalysisByIDQuery,
   useLazyGetAnalysisZipQuery,
   useLazyGetAnalysisFastQCQuery,
+  type AnalysisResponse,
 } from "@/redux/services/analyses/analysesService";
 import { useAuth } from "@/redux/AuthContext";
 
@@ -30,9 +43,79 @@ const formatValue = (value: unknown): string => {
   return String(value);
 };
 
+const VirulenceSummary: React.FC<{
+  metrics: AnalysisResponse["metrics"];
+  dict: ReturnType<typeof getTranslateClient>["dictionary"]["Account"]["analyses"]["detail"]["metrics"];
+}> = ({ metrics, dict }) => {
+  const resistanceCount = groupAcquiredResistance(
+    metrics?.acquired_resistance,
+  ).reduce((acc, g) => acc + g.genes.length, 0);
+  const mutationCount =
+    toListEntries(metrics?.poli_mutations).length +
+    toListEntries(metrics?.other_mutations).length;
+  const plasmidCount = parsePlasmids(metrics?.plasmid).length;
+  const vfdbCount = parseVfdb(metrics?.vfdb).length;
+
+  const items = [
+    { label: dict.acquiredResistance, count: resistanceCount },
+    { label: dict.poliMutations, count: toListEntries(metrics?.poli_mutations).length },
+    { label: dict.otherMutations, count: toListEntries(metrics?.other_mutations).length },
+    { label: dict.plasmid, count: plasmidCount },
+    { label: dict.vfdb, count: vfdbCount },
+  ];
+
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+      {items.map(({ label, count }) => (
+        <div
+          key={label}
+          className="rounded-lg border border-border bg-card p-3 text-center shadow-sm"
+        >
+          <div className="text-2xl font-semibold text-cabgen-200">{count}</div>
+          <div className="text-xs text-muted-foreground leading-tight">{label}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const VirulenceCard: React.FC<{
+  title: string;
+  description?: string;
+  expanded?: boolean;
+  children: React.ReactNode;
+}> = ({ title, description, expanded = true, children }) => (
+  <div className="bg-card rounded-lg shadow-md border border-border overflow-hidden mb-6">
+    <div className="px-4 py-3 border-b border-border bg-muted/50">
+      <h2 className="font-semibold text-foreground">
+        {description ? (
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="cursor-help text-cabgen-200 dark:text-cabgen-300 hover:text-cabgen-300">
+                  {title}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="right">{description}</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        ) : (
+          title
+        )}
+      </h2>
+    </div>
+    {expanded && <div className="p-4">{children}</div>}
+  </div>
+);
+
 const MetricsSection: React.FC<{
   title: string;
-  rows: { label: string; value: unknown; description?: string }[];
+  rows: {
+    label: string;
+    value?: unknown;
+    render?: React.ReactNode;
+    description?: string;
+  }[];
 }> = ({ title, rows }) => (
   <div className="bg-card rounded-lg shadow-md border border-border overflow-x-auto mb-6 min-w-0">
     <div className="px-4 py-3 border-b border-border bg-muted/50">
@@ -40,11 +123,11 @@ const MetricsSection: React.FC<{
     </div>
     <table className="w-full text-sm min-w-full">
       <tbody>
-        {rows.map(({ label, value, description }) => {
+        {rows.map(({ label, value, render, description }) => {
           const formatted = formatValue(value);
           return (
             <tr key={label} className="border-b border-border last:border-0">
-              <th className="px-4 py-3 text-left font-medium text-muted-foreground sm:whitespace-nowrap bg-muted/50 w-1/3">
+              <th className="px-4 py-3 text-left font-medium text-muted-foreground sm:whitespace-nowrap bg-muted/50 w-1/3 align-top">
                 {description ? (
                   <TooltipProvider>
                     <Tooltip>
@@ -58,8 +141,8 @@ const MetricsSection: React.FC<{
                   </TooltipProvider>
                 ) : label}
               </th>
-              <td className="px-4 py-3 text-foreground break-words min-w-0">
-                {formatted || "—"}
+              <td className="px-4 py-3 text-foreground break-words min-w-0 align-top">
+                {render ?? formatted ?? "—"}
               </td>
             </tr>
           );
@@ -110,12 +193,13 @@ const AccountAnalysisDetail = () => {
   const [openingFastqc, setOpeningFastqc] = useState<
     "fastqc1" | "fastqc2" | null
   >(null);
+  const [virulenceExpanded, setVirulenceExpanded] = useState(true);
 
   const { data: analysis } = isAdmin ? adminQuery : userQuery;
   const error = isAdmin ? adminQuery.error : userQuery.error;
   const isLoading = authLoading || adminQuery.isLoading || userQuery.isLoading;
 
-  const { genomicRows, speciesRows, virulenceRows, versionsRows } =
+  const { genomicRows, speciesRows, versionsRows } =
     useMemo(() => {
       const translateMlst = (val: string | null | undefined): string => {
         if (!val) return "—";
@@ -185,17 +269,6 @@ const AccountAnalysisDetail = () => {
             description: desc.secondarySpecies,
           },
           { label: metricsDict.mlst, value: translateMlst(m.mlst), description: desc.mlst },
-        ],
-        virulenceRows: [
-          {
-            label: metricsDict.acquiredResistance,
-            value: m.acquired_resistance,
-            description: desc.acquiredResistance,
-          },
-          { label: metricsDict.poliMutations, value: m.poli_mutations, description: desc.poliMutations },
-          { label: metricsDict.otherMutations, value: m.other_mutations, description: desc.otherMutations },
-          { label: metricsDict.plasmid, value: m.plasmid, description: desc.plasmid },
-          { label: metricsDict.vfdb, value: m.vfdb, description: desc.vfdb },
         ],
         versionsRows: (m.versions ?? []).map((v) => ({
           label: v.name,
@@ -381,7 +454,74 @@ const AccountAnalysisDetail = () => {
 
       <MetricsSection title={detailDict.genomic} rows={genomicRows} />
       <MetricsSection title={detailDict.species} rows={speciesRows} />
-      <MetricsSection title={detailDict.virulence} rows={virulenceRows} />
+
+      {analysis.metrics && (
+        <>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-foreground">
+              {detailDict.virulence}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setVirulenceExpanded((v) => !v)}
+              className="rounded-md border border-border bg-card px-3 py-1.5 text-sm text-foreground hover:bg-muted transition-colors"
+            >
+              {virulenceExpanded
+                ? metricsDict.virulenceUi.collapseAll
+                : metricsDict.virulenceUi.expandAll}
+            </button>
+          </div>
+
+          <VirulenceSummary metrics={analysis.metrics} dict={metricsDict} />
+
+          <VirulenceCard
+            title={metricsDict.acquiredResistance}
+            description={desc.acquiredResistance}
+            expanded={virulenceExpanded}
+          >
+            <AcquiredResistanceCell
+              value={analysis.metrics.acquired_resistance}
+              dict={metricsDict}
+            />
+          </VirulenceCard>
+          <VirulenceCard
+            title={metricsDict.poliMutations}
+            description={desc.poliMutations}
+            expanded={virulenceExpanded}
+          >
+            <MutationsCell
+              value={analysis.metrics.poli_mutations}
+              dict={metricsDict}
+              highlight
+            />
+          </VirulenceCard>
+          <VirulenceCard
+            title={metricsDict.otherMutations}
+            description={desc.otherMutations}
+            expanded={virulenceExpanded}
+          >
+            <MutationsCell
+              value={analysis.metrics.other_mutations}
+              dict={metricsDict}
+            />
+          </VirulenceCard>
+          <VirulenceCard
+            title={metricsDict.plasmid}
+            description={desc.plasmid}
+            expanded={virulenceExpanded}
+          >
+            <PlasmidCell value={analysis.metrics.plasmid} dict={metricsDict} />
+          </VirulenceCard>
+          <VirulenceCard
+            title={metricsDict.vfdb}
+            description={desc.vfdb}
+            expanded={virulenceExpanded}
+          >
+            <VfdbCell value={analysis.metrics.vfdb} dict={metricsDict} />
+          </VirulenceCard>
+        </>
+      )}
+
       {versionsRows.length > 0 && (
         <MetricsSection title={detailDict.versions} rows={versionsRows} />
       )}
