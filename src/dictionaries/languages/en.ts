@@ -144,17 +144,20 @@ const en = {
     Team: {
       sectionTitle: "Meet our Professionals",
       roleAnaPaula:
-        "Responsible for coordinating the project, analyzing phenotypic, molecular, and sequencing results, and sending the results to the Laboratory Environment Management System (GAL).",
+        "Responsible for coordinating the project, analyzing phenotypic, molecular and sequencing results, and sending the results to the Laboratory Environment Management System (GAL).",
       roleFabricio:
-        "Responsible for managing the use of the Fiocruz server for genome assembly and database development for genome availability.",
+        "Responsible for managing the use of the Fiocruz server for genome assembly and the development of the genome availability database.",
       roleFelicita:
-        "Ph.D. student in the Computational Biology and Systems Program of the Doctorate in Health Sciences International cooperation between Fundação Oswaldo Cruz and Focem-Mercosur - Paraguay.",
+        "Responsible for acting as a researcher, with experience in computational biology and genomics, through international cooperation between Fundação Oswaldo Cruz and Focem-Mercosur – Paraguay.",
       roleMelise:
-        "Responsible for analyzing the results obtained in whole genome sequencing.",
-      roleRodolpho: "Researcher at UERJ.",
+        "Responsible for working on the technical-scientific development of the CABGen platform, with experience in bacterial genomics and scientific computing.",
+      roleNicolas:
+        "Responsible for the new version of CABGen, including architecture, development and continuous maintenance.",
+      roleDaiana:
+        "Responsible for contributing to technical support, data curation and the improvement of the CABGen platform, working in bioinformatics and bacterial genomics.",
+      roleRodolpho: "Responsible for acting as a researcher at UERJ.",
       roleClaudio:
-        "Responsible for managing the laboratory activities of LAPIH and lyophilization and storage of bacterial samples.",
-      roleNicolas: "Responsible for developing the new version of CABGen.",
+        "Responsible for managing the laboratory activities of LAPIH, lyophilization and storage of bacterial samples.",
     },
     AboutContact: {
       sectionTitle: "Want to know more? Contact us!",

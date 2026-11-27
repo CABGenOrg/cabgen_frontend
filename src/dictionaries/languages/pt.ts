@@ -147,15 +147,18 @@ const pt = {
       roleAnaPaula:
         "Responsável por coordenar o projeto, analisar os resultados fenotípicos, moleculares e de sequenciamento e enviar os resultados para o sistema Gerenciamento de Ambiente de Laboratório (GAL).",
       roleFabricio:
-        "Responsável por gerenciar a utilização do servidor da Fiocruz para montagem de genomas e desenvolvimento do banco de dados para disponibilização de genomas.",
+        "Responsável por gerenciar a utilização do servidor da Fiocruz para montagem de genomas e o desenvolvimento do banco de dados para disponibilização de genomas.",
       roleFelicita:
-        "Doutoranda do Programa de Biologia Computacional e Sistemas do Doutorado em Ciências da Saúde Cooperação internacional entre a Fundação Oswaldo Cruz e o Focem-Mercosul - Paraguai.",
+        "Responsável por atuar como pesquisadora, com experiência em biologia computacional e genômica, em cooperação internacional entre a Fundação Oswaldo Cruz e o Focem-Mercosul – Paraguai.",
       roleMelise:
-        "Responsável pela análise dos resultados obtidos no sequenciamento de todo o genoma.",
-      roleRodolpho: "Pesquisador da UERJ.",
+        "Responsável por atuar no desenvolvimento técnico-científico da plataforma CABGen, com experiência em genômica bacteriana e computação científica.",
+      roleNicolas:
+        "Responsável pela nova versão do CABGen, incluindo arquitetura, desenvolvimento e manutenção contínua.",
+      roleDaiana:
+        "Responsável por contribuir no suporte técnico, na curadoria de dados e no aprimoramento da plataforma CABGen, atuando em bioinformática e genômica bacteriana.",
+      roleRodolpho: "Responsável por atuar como pesquisador da UERJ.",
       roleClaudio:
-        "Responsável pelo gerenciamento das atividades laboratoriais do LAPIH e liofilização e armazenamento de amostras bacterianas.",
-      roleNicolas: "Responsável pelo desenvolvimento da nova versão do CABGen.",
+        "Responsável por gerenciar as atividades laboratoriais do LAPIH, liofilização e armazenamento de amostras bacterianas.",
     },
     AboutContact: {
       sectionTitle: "Deseja saber mais? Fale conosco!",

@@ -36,6 +36,18 @@ const Team = ({ lang }: { lang: Locale }) => {
       link: "https://lattes.cnpq.br/1087065098750707",
     },
     {
+      name: "Nicolas da Matta Freire Araujo",
+      role: About.Team.roleNicolas,
+      photo: "/About/nicolas.png",
+      link: "https://www.linkedin.com/in/nicolas-da-matta/",
+    },
+    {
+      name: "Daiana Cristina Silva Rodrigues",
+      role: About.Team.roleDaiana,
+      photo: "/About/daiana.png",
+      link: "https://busca-cv-lattes.cnpq.br/curriculo/1100526727415386",
+    },
+    {
       name: "Rodolpho Mattos Albano",
       role: About.Team.roleRodolpho,
       photo: "/About/rodolpho.png",
@@ -46,12 +58,6 @@ const Team = ({ lang }: { lang: Locale }) => {
       role: About.Team.roleClaudio,
       photo: "/About/claudio.png",
       link: "https://lattes.cnpq.br/7903354651687538",
-    },
-    {
-      name: "Nicolas da Matta Freire Araujo",
-      role: About.Team.roleNicolas,
-      photo: "/About/nicolas.png",
-      link: "https://www.linkedin.com/in/nicolas-da-matta/",
     },
   ];
   return (

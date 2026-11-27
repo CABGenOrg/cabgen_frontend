@@ -145,17 +145,20 @@ const es = {
     Team: {
       sectionTitle: "Conozca a nuestros profesionales",
       roleAnaPaula:
-        "Responsable de coordinar el proyecto, analizar los resultados fenotípicos, moleculares y de secuenciación y enviar los resultados al Sistema de Gestión del Entorno de Laboratorio (GAL).",
+        "Responsable de coordinar el proyecto, analizar los resultados fenotípicos, moleculares y de secuenciación y enviarlos al Sistema de Gestión del Entorno de Laboratorio (GAL).",
       roleFabricio:
-        "Responsable de gestionar el uso del servidor de Fiocruz para el ensamblaje de genomas y el desarrollo de la base de datos para la disponibilidad de genomas.",
+        "Responsable de gestionar el uso del servidor de Fiocruz para el ensamblaje de genomas y el desarrollo de la base de datos de disponibilidad de genomas.",
       roleFelicita:
-        "Estudiante de doctorado en el Programa de Biología Computacional y Sistemas del Doctorado en Ciencias de la Salud Cooperación internacional entre la Fundação Oswaldo Cruz y el Focem-Mercosur - Paraguay.",
+        "Responsable de actuar como investigadora, con experiencia en biología computacional y genómica, mediante cooperación internacional entre la Fundação Oswaldo Cruz y el Focem-Mercosur – Paraguay.",
       roleMelise:
-        "Responsable de analizar los resultados obtenidos en el secuenciación de genomas completos.",
-      roleRodolpho: "Investigador en UERJ.",
+        "Responsable de trabajar en el desarrollo técnico-científico de la plataforma CABGen, con experiencia en genómica bacteriana y computación científica.",
+      roleNicolas:
+        "Responsable de la nueva versión del CABGen, incluyendo arquitectura, desarrollo y mantenimiento continuo.",
+      roleDaiana:
+        "Responsable de contribuir al soporte técnico, la curación de datos y la mejora de la plataforma CABGen, trabajando en bioinformática y genómica bacteriana.",
+      roleRodolpho: "Responsable de actuar como investigador en UERJ.",
       roleClaudio:
-        "Responsable de gestionar las actividades de laboratorio de LAPIH y la liofilización y almacenamiento de muestras bacterianas.",
-      roleNicolas: "Responsable del desarrollo de la nueva versión de CABGen.",
+        "Responsable de gestionar las actividades de laboratorio de LAPIH, la liofilización y el almacenamiento de muestras bacterianas.",
     },
     AboutContact: {
       sectionTitle: "¿Quieres saber más? ¡Contáctanos!",
