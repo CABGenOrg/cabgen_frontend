@@ -718,7 +718,7 @@ const es = {
         fastqc: "FastQC",
         genomic: "Genómica",
         species: "Especies",
-        virulence: "Virulencia",
+        virulence: "Patogenicidad y Resistencia",
         fastqc1: "FastQC 1",
         fastqc2: "FastQC 2",
         downloadResults: "Descargar Resultados",
