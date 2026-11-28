@@ -22,6 +22,23 @@ import {
 
 type MetricsDict = ReturnType<typeof getTranslateClient>["dictionary"]["Account"]["analyses"]["detail"]["metrics"];
 
+const CATEGORY_COLORS = [
+  "bg-blue-100 text-blue-700 border-blue-200",
+  "bg-green-100 text-green-700 border-green-200",
+  "bg-yellow-100 text-yellow-700 border-yellow-200",
+  "bg-purple-100 text-purple-700 border-purple-200",
+  "bg-pink-100 text-pink-700 border-pink-200",
+  "bg-indigo-100 text-indigo-700 border-indigo-200",
+  "bg-teal-100 text-teal-700 border-teal-200",
+  "bg-orange-100 text-orange-700 border-orange-200",
+];
+
+const getCategoryColor = (category: string) =>
+  CATEGORY_COLORS[
+    Array.from(category).reduce((acc, c) => acc + c.charCodeAt(0), 0) %
+      CATEGORY_COLORS.length
+  ];
+
 const CLASS_ORDER: AmrClassKey[] = [
   "beta_lactam",
   "aminoglycoside",
@@ -533,12 +550,14 @@ export const VfdbCell = ({
       .map(([key, items]) => {
         const first = items[0];
         const seen = new Set<string>();
-        const unique = items.filter((item) => {
-          const sig = `${item.description}::${item.vfId}::${item.vfcId}::${item.organism}`;
-          if (seen.has(sig)) return false;
-          seen.add(sig);
-          return true;
-        });
+        const unique = items
+          .filter((item) => {
+            const sig = `${item.description}::${item.vfId}::${item.vfcId}::${item.organism}`;
+            if (seen.has(sig)) return false;
+            seen.add(sig);
+            return true;
+          })
+          .sort((a, b) => a.vfId.localeCompare(b.vfId, undefined, { numeric: true }));
         return { key, gene: first.gene || first.raw, locus: first.locus, items: unique };
       });
   }, [entries]);
@@ -548,7 +567,11 @@ export const VfdbCell = ({
   return (
     <div className="grid grid-flow-dense grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
       {grouped.map(({ key, gene, locus, items }) => (
-        <div key={key} className="min-w-0 rounded-md border border-border bg-muted/30 p-3 text-sm break-words">
+        <div
+          key={key}
+          title={items.map((i) => i.raw).join("\n")}
+          className="min-w-0 rounded-md border border-border bg-muted/30 p-3 text-sm break-words"
+        >
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono font-semibold text-foreground">{gene}</span>
             {locus && locus !== gene && (
@@ -577,13 +600,16 @@ export const VfdbCell = ({
                     </Badge>
                   )}
                   {item.category && (
-                    <Badge variant="outline" className="text-xs font-normal">
+                    <Badge
+                      variant="outline"
+                      className={`text-xs font-normal ${getCategoryColor(item.category)}`}
+                    >
                       {item.category}
                     </Badge>
                   )}
                 </div>
                 {item.organism && (
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
                     {dict.virulenceUi.organism}: {item.organism}
                   </p>
                 )}
