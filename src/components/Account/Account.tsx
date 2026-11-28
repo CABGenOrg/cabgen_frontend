@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Sidebar, SidebarItem } from "./Sidebar";
 import AdminNav from "./Admin/AdminNav";
 import {
@@ -34,6 +34,7 @@ const Account = ({
 }) => {
   const lang = useLanguage();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const {
     dictionary: { Account: AccountDict },
@@ -78,8 +79,27 @@ const Account = ({
       items.push({ label, href: currentPath });
     }
 
+    // Página de detalhe de análise (/account/analysis/{id}) — último item vira "Voltar para as análises"
+    if (segments.length === 3 && segments[1] === "analysis") {
+      const detailLabel = AccountDict.analyses.detail.title;
+      const fromAdmin = searchParams.get("from") === "admin";
+      if (fromAdmin) {
+        return [
+          { label: AccountDict.sidebar.overview, href: "/account" },
+          { label: AccountDict.sidebar.admin, href: "/account/admin" },
+          { label: AccountDict.admin.allAnalyses, href: "/account/admin/analyses" },
+          { label: detailLabel },
+        ];
+      }
+      return [
+        { label: AccountDict.sidebar.overview, href: "/account" },
+        { label: AccountDict.sidebar.analysis, href: "/account/analysis" },
+        { label: detailLabel },
+      ];
+    }
+
     return items;
-  }, [pathname, AccountDict]);
+  }, [pathname, AccountDict, searchParams]);
 
   const sidebarLinks: SidebarLink[] = [
     {

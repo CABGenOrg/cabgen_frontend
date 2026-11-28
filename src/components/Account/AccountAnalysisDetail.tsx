@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Download, ExternalLink, Loader2 } from "lucide-react";
+import { useParams } from "next/navigation";
+import { Download, ExternalLink, Loader2 } from "lucide-react";
 import { section_btn } from "@/styles/tailwind_classes";
 import { saveBlob, openBlob } from "@/utils/downloadFile";
 import { toast } from "@/hooks/use-toast";
@@ -153,14 +153,9 @@ const MetricsSection: React.FC<{
 );
 
 const AccountAnalysisDetail = () => {
-  const router = useRouter();
   const lang = useLanguage();
   const params = useParams();
-  const searchParams = useSearchParams();
   const id = params.id as string;
-  const backPath = searchParams.get("from") === "admin"
-    ? "/account/admin/analyses"
-    : "/account/analysis";
 
   const {
     dictionary: { Account: AccountDict, Errors },
@@ -301,12 +296,6 @@ const AccountAnalysisDetail = () => {
   if (error || !analysis) {
     return (
       <div className="w-full">
-        <button
-          onClick={() => router.push(backPath)}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-cabgen-200 dark:hover:text-cabgen-300 mb-4"
-        >
-          <ArrowLeft size={16} /> {detailDict.back}
-        </button>
         <Message
           msg={error ? String(error) : detailDict.title}
           type="error"
@@ -318,13 +307,6 @@ const AccountAnalysisDetail = () => {
 
   return (
     <div className="w-full">
-      <button
-        onClick={() => router.push(backPath)}
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-cabgen-200 dark:hover:text-cabgen-300 mb-4"
-      >
-        <ArrowLeft size={16} /> {detailDict.back}
-      </button>
-
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">

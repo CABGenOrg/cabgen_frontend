@@ -20,7 +20,7 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
         {items.map((item, idx) => (
           <li key={idx} className="flex items-center gap-1">
             {idx > 0 && <ChevronRight size={14} className="text-muted-foreground/60" />}
-            {item.href && idx < items.length - 1 ? (
+            {item.href ? (
               <Link
                 href={item.href}
                 className="hover:text-cabgen-200 transition-colors"
