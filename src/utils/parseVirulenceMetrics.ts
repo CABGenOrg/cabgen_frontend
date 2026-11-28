@@ -69,14 +69,37 @@ export function parsePlasmids(value: unknown): ParsedPlasmid[] {
   });
 }
 
-const VFDB_REGEX = /^([^:]+):\s*([^\[]+?)\s*\[([^\]]+)\]\s*\[([^\]]+)\]/;
+const VFDB_NEW_REGEX =
+  /^(.+?)\s+Locus:\s*(\S+)\s+(.+?)\s*\[([^\]]+)\]\s*\[([^\]]+)\]/;
+const VFDB_OLD_REGEX = /^([^:]+):\s*(.+?)\s*\[([^\]]+)\]\s*\[([^\]]+)\]/;
 const VFDB_DETAIL_REGEX =
-  /^([^)]+?)\s*\((VF\d+)\)\s*-\s*([^(]+?)\s*\((VFC\d+)\)$/;
+  /^(.+?)\s*\((VF\d+)\)\s*-\s*(.+?)\s*\((VFC\d+)\)$/;
 
 export function parseVfdb(value: unknown): ParsedVfdbEntry[] {
   return toStringList(value).map((raw) => {
-    const match = raw.match(VFDB_REGEX);
-    if (!match) {
+    let locus = "";
+    let gene = "";
+    let description = "";
+    let detailBlock = "";
+    let organism = "";
+
+    const newMatch = raw.match(VFDB_NEW_REGEX);
+    const oldMatch = newMatch ? null : raw.match(VFDB_OLD_REGEX);
+
+    if (newMatch) {
+      [, gene, locus, description, detailBlock, organism] = newMatch;
+    } else if (oldMatch) {
+      const [, locusRaw, geneAndDesc, block, organismRaw] = oldMatch;
+      locus = locusRaw.trim();
+      description = geneAndDesc.trim();
+      detailBlock = block.trim();
+      organism = organismRaw.trim();
+      const spaceIdx = description.indexOf(" ");
+      gene = spaceIdx > 0 ? description.slice(0, spaceIdx).trim() : description;
+      if (description.startsWith(gene) && description.length > gene.length) {
+        description = description.slice(gene.length).trim();
+      }
+    } else {
       return {
         raw,
         locus: "",
@@ -88,37 +111,37 @@ export function parseVfdb(value: unknown): ParsedVfdbEntry[] {
         organism: "",
       };
     }
-    const [, locus, geneAndDesc, detailBlock, organismBlock] = match;
-    const locusClean = locus.trim();
-    const organism = organismBlock.trim();
 
-    const detailMatch = detailBlock.trim().match(VFDB_DETAIL_REGEX);
+    const cleanGene = gene.trim();
+    const cleanDescription = description
+      .replace(new RegExp(`^\\(\\(${cleanGene}\\)\\s*`, "i"), "")
+      .replace(new RegExp(`^\\(${cleanGene}\\)\\s*`, "i"), "")
+      .trim();
+
+    const detailMatch = detailBlock.match(VFDB_DETAIL_REGEX);
     if (!detailMatch) {
       return {
         raw,
-        locus: locusClean,
-        gene: geneAndDesc.trim(),
-        description: detailBlock.trim(),
+        locus: locus.trim(),
+        gene: cleanGene,
+        description: cleanDescription,
         vfId: "",
         category: "",
         vfcId: "",
-        organism,
+        organism: organism.trim(),
       };
     }
 
-    const [, gene, vfId, category, vfcId] = detailMatch;
-    const descMatch = geneAndDesc.trim().match(/^([^(]+?)\s*\(([^)]+)\)\s*(.+)$/);
-    const description = descMatch ? descMatch[3].trim() : geneAndDesc.trim();
-
+    const [, detailGene, vfId, category, vfcId] = detailMatch;
     return {
       raw,
-      locus: locusClean,
-      gene: gene.trim(),
-      description,
+      locus: locus.trim(),
+      gene: cleanGene || detailGene.trim(),
+      description: cleanDescription,
       vfId,
       category: category.trim(),
       vfcId,
-      organism,
+      organism: organism.trim(),
     };
   });
 }

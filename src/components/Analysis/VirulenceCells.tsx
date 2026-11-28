@@ -526,23 +526,27 @@ export const VfdbCell = ({
       map.set(key, list);
     }
 
-    return Array.from(map.entries()).map(([key, items]) => {
-      const first = items[0];
-      const seen = new Set<string>();
-      const unique = items.filter((item) => {
-        const sig = `${item.description}::${item.vfId}::${item.vfcId}::${item.organism}`;
-        if (seen.has(sig)) return false;
-        seen.add(sig);
-        return true;
+    return Array.from(map.entries())
+      .sort(([a], [b]) =>
+        a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+      )
+      .map(([key, items]) => {
+        const first = items[0];
+        const seen = new Set<string>();
+        const unique = items.filter((item) => {
+          const sig = `${item.description}::${item.vfId}::${item.vfcId}::${item.organism}`;
+          if (seen.has(sig)) return false;
+          seen.add(sig);
+          return true;
+        });
+        return { key, gene: first.gene || first.raw, locus: first.locus, items: unique };
       });
-      return { key, gene: first.gene || first.raw, locus: first.locus, items: unique };
-    });
   }, [entries]);
 
   if (entries.length === 0) return <span className="text-muted-foreground">—</span>;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+    <div className="grid grid-flow-dense grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
       {grouped.map(({ key, gene, locus, items }) => (
         <div key={key} className="min-w-0 rounded-md border border-border bg-muted/30 p-3 text-sm break-words">
           <div className="flex flex-wrap items-center gap-2">
