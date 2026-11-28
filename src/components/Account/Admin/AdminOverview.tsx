@@ -18,12 +18,12 @@ import {
   ScrollText,
   ChartNoAxesCombined,
 } from "lucide-react";
-import PageHeader from "@/components/General/PageHeader";
-import ErrorState from "@/components/General/ErrorState";
+import PageHeader from "@/components/layout/PageHeader";
+import ErrorState from "@/components/common/ErrorState";
 import {
   AdminOverviewSkeleton,
   ChartCardSkeleton,
-} from "@/components/General/Skeletons";
+} from "@/components/common/Skeletons";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import {

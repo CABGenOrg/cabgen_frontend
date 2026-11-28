@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import Section from "@/components/General/Section";
-import RegisterForm from "@/components/Register/RegisterForm";
+import Section from "@/components/layout/Section";
+import RegisterForm from "@/components/auth/RegisterForm";
 import { form_spacing } from "@/styles/tailwind_classes";
-import RedirectIfAuthenticated from "@/components/Account/RedirectIfAuthenticated";
+import RedirectIfAuthenticated from "@/components/auth/RedirectIfAuthenticated";
 
 export async function generateMetadata({
   params,

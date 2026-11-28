@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import { ReactNode, FC, useContext, createContext } from "react";
 import { usePathname } from "next/navigation";
-import CustomLink from "../General/CustomLink";
+import CustomLink from "@/components/common/CustomLink";
 import { cn } from "@/lib/utils";
 
 interface SidebarContextProps {

@@ -4,11 +4,11 @@ import { useState, useMemo } from "react";
 import { FlaskConical, Pencil, Trash2 } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
-import PageHeader from "@/components/General/PageHeader";
-import DataTable from "@/components/General/DataTable";
-import SearchInput from "@/components/General/SearchInput";
-import DeleteConfirmModal from "@/components/General/DeleteConfirmModal";
-import IconButton from "@/components/General/IconButton";
+import PageHeader from "@/components/layout/PageHeader";
+import DataTable from "@/components/common/DataTable";
+import SearchInput from "@/components/forms/SearchInput";
+import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
+import IconButton from "@/components/common/IconButton";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import {

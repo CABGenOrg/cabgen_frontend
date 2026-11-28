@@ -1,0 +1,231 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  UserCog,
+  DnaIcon,
+  LucideSearch,
+  LayoutDashboard,
+  Shield,
+  LockIcon,
+  Menu,
+} from "lucide-react";
+import { Sidebar, SidebarItem } from "@/components/Account/Sidebar";
+import AdminNav from "@/components/Account/Admin/AdminNav";
+import { useAuth } from "@/providers/AuthContext";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { i18n } from "@/i18n/i18n.config";
+import Breadcrumbs, {
+  type BreadcrumbItem,
+} from "@/components/layout/Breadcrumbs";
+import Loading from "@/components/common/Loading";
+
+interface SidebarLink {
+  linkName: string;
+  icon: React.ReactNode;
+  link: string;
+  disabled: boolean;
+}
+
+const AccountShell = ({ children }: { children: React.ReactNode }) => {
+  const lang = useLanguage();
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const {
+    dictionary: { Account: AccountDict },
+  } = getTranslateClient(lang);
+  const {
+    user,
+    isAuthenticated,
+    isLoading,
+    isServiceUnavailable,
+    refetchMe,
+  } = useAuth();
+  const isAdmin = user?.user_role === "Admin";
+  const isAdminSection = pathname.includes("/account/admin/");
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated && !isServiceUnavailable) {
+      const loginPath =
+        lang === i18n.defaultLocale ? "/login" : `/${lang}/login`;
+      router.replace(loginPath);
+    }
+  }, [isLoading, isAuthenticated, isServiceUnavailable, lang, router]);
+
+  const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
+    const adminLabels: Record<string, string> = {
+      users: AccountDict.admin.users,
+      origins: AccountDict.admin.origins,
+      sequencers: AccountDict.admin.sequencers,
+      "sample-sources": AccountDict.admin.sampleSources,
+      microorganisms: AccountDict.admin.microorganisms,
+      laboratories: AccountDict.admin.laboratories,
+      "health-services": AccountDict.admin.healthServices,
+      samples: AccountDict.admin.allSamples,
+      analyses: AccountDict.admin.allAnalyses,
+      tickets: AccountDict.admin.tickets,
+      audit: AccountDict.admin.audit.title,
+    };
+
+    const crumbMap: Record<string, string> = {
+      account: AccountDict.sidebar.overview,
+      sequences: AccountDict.sidebar.sequences,
+      analysis: AccountDict.sidebar.analysis,
+      "my-account": AccountDict.sidebar.myAccount,
+      security: AccountDict.sidebar.security,
+      admin: AccountDict.sidebar.admin,
+      ...adminLabels,
+    };
+
+    const segments = pathname.split("/").filter(Boolean);
+    const items: BreadcrumbItem[] = [];
+    let currentPath = "";
+
+    for (const segment of segments) {
+      currentPath += `/${segment}`;
+      const label = crumbMap[segment];
+      if (!label) continue;
+      items.push({ label, href: currentPath });
+    }
+
+    const accountIdx = segments.indexOf("account");
+    const rel = accountIdx >= 0 ? segments.slice(accountIdx) : segments;
+    if (rel.length === 3 && rel[1] === "analysis") {
+      const detailLabel = AccountDict.analyses.detail.title;
+      const fromAdmin = searchParams.get("from") === "admin";
+      if (fromAdmin) {
+        return [
+          { label: AccountDict.sidebar.overview, href: "/account" },
+          { label: AccountDict.sidebar.admin, href: "/account/admin" },
+          {
+            label: AccountDict.admin.allAnalyses,
+            href: "/account/admin/analyses",
+          },
+          { label: detailLabel },
+        ];
+      }
+      return [
+        { label: AccountDict.sidebar.overview, href: "/account" },
+        { label: AccountDict.sidebar.analysis, href: "/account/analysis" },
+        { label: detailLabel },
+      ];
+    }
+
+    return items;
+  }, [pathname, AccountDict, searchParams]);
+
+  const sidebarLinks: SidebarLink[] = [
+    {
+      linkName: AccountDict.sidebar.overview,
+      link: "/account",
+      icon: <LayoutDashboard size={22} />,
+      disabled: false,
+    },
+    {
+      linkName: AccountDict.sidebar.sequences,
+      link: "/account/sequences",
+      icon: <DnaIcon size={22} />,
+      disabled: false,
+    },
+    {
+      linkName: AccountDict.sidebar.analysis,
+      link: "/account/analysis",
+      icon: <LucideSearch size={22} />,
+      disabled: false,
+    },
+    {
+      linkName: AccountDict.sidebar.myAccount,
+      link: "/account/my-account",
+      icon: <UserCog size={22} />,
+      disabled: false,
+    },
+    {
+      linkName: AccountDict.sidebar.security,
+      link: "/account/security",
+      icon: <LockIcon size={22} />,
+      disabled: false,
+    },
+  ];
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-1 items-center justify-center py-16">
+        <Loading />
+      </div>
+    );
+  }
+
+  if (isServiceUnavailable) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center"
+      >
+        <h1 className="text-xl font-semibold">
+          Serviço temporariamente indisponível
+        </h1>
+        <p>
+          Não foi possível conectar ao servidor. Tente novamente mais tarde.
+        </p>
+        <button
+          type="button"
+          onClick={refetchMe}
+          className="rounded-lg bg-cabgen-400 px-4 py-2 text-white hover:bg-cabgen-300 transition-colors"
+        >
+          Tentar novamente
+        </button>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  return (
+    <div className="flex flex-col md:flex-row gap-3 md:gap-5 flex-1">
+      <div className="md:hidden sticky top-0 z-20 flex items-center px-4 py-3 bg-card border-b">
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-cabgen-400 text-white hover:bg-cabgen-300 active:bg-cabgen-400 transition-colors"
+          aria-label="Abrir menu"
+        >
+          <Menu size={22} />
+        </button>
+      </div>
+
+      <Sidebar
+        className="bg-cabgen-400"
+        mobileOpen={mobileMenuOpen}
+        onMobileClose={() => setMobileMenuOpen(false)}
+      >
+        {sidebarLinks.map(({ linkName, icon, link, disabled }) => (
+          <SidebarItem
+            key={link}
+            icon={icon}
+            text={linkName}
+            href={link}
+            disabled={disabled}
+          />
+        ))}
+        {isAdmin && (
+          <SidebarItem
+            icon={<Shield size={22} />}
+            text={AccountDict.sidebar.admin}
+            href="/account/admin"
+          />
+        )}
+      </Sidebar>
+      <div className="w-full py-3 md:py-5 px-4 md:px-0 md:pr-4 min-w-0">
+        <Breadcrumbs items={breadcrumbs} />
+        {isAdminSection && <AdminNav />}
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default AccountShell;

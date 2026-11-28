@@ -14,12 +14,12 @@ import {
   FormField,
   FormMessage,
 } from "@/components/ui/form";
-import Modal from "@/components/General/Modal";
-import TextField from "@/components/General/TextField";
-import SelectField from "@/components/General/SelectField";
-import Message from "@/components/General/Message";
-import Loading from "@/components/General/Loading";
-import LoadingButton from "@/components/General/LoadingButton";
+import Modal from "@/components/common/Modal";
+import TextField from "@/components/forms/TextField";
+import SelectField from "@/components/forms/SelectField";
+import Message from "@/components/common/Message";
+import Loading from "@/components/common/Loading";
+import LoadingButton from "@/components/forms/LoadingButton";
 import { useGetCountriesQuery, type Country } from "@/redux/services/countries/countriesService";
 import { useGetCitiesQuery } from "@/redux/services/cities/citiesService";
 import {

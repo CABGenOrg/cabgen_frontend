@@ -1,10 +1,10 @@
 import React from "react";
-import Banner from "@/components/Home/Banner";
-import CabgenDescription from "@/components/Home/CabgenDescription";
-import Statistics from "@/components/Home/Statistics";
-import GenomicSurveillance from "@/components/Home/GenomicSurveillance";
-import AntimicrobialResistance from "@/components/Home/AntimicrobialResistance";
-import Financiers from "@/components/Home/Financiers";
+import Banner from "@/components/home/Banner";
+import CabgenDescription from "@/components/home/CabgenDescription";
+import Statistics from "@/components/home/Statistics";
+import GenomicSurveillance from "@/components/home/GenomicSurveillance";
+import AntimicrobialResistance from "@/components/home/AntimicrobialResistance";
+import Financiers from "@/components/home/Financiers";
 import { Locale } from "@/i18n/i18n.config";
 
 const Home = async ({ params }: { params: Promise<{ lang: Locale }> }) => {

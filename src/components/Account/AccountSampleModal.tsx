@@ -4,7 +4,7 @@ import React from "react";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { Badge } from "@/components/ui/badge";
-import Modal from "@/components/General/Modal";
+import Modal from "@/components/common/Modal";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
 
 const formatValue = (value: unknown): string => {

@@ -6,10 +6,10 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import Modal from "@/components/General/Modal";
-import TextField from "@/components/General/TextField";
-import Message from "@/components/General/Message";
-import LoadingButton from "@/components/General/LoadingButton";
+import Modal from "@/components/common/Modal";
+import TextField from "@/components/forms/TextField";
+import Message from "@/components/common/Message";
+import LoadingButton from "@/components/forms/LoadingButton";
 import {
   useCreateSampleSourceMutation,
   useUpdateSampleSourceMutation,

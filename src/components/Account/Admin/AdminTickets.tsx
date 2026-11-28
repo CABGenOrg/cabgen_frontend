@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
-import PageHeader from "@/components/General/PageHeader";
-import DataTable from "@/components/General/DataTable";
-import DeleteConfirmModal from "@/components/General/DeleteConfirmModal";
-import Modal from "@/components/General/Modal";
-import IconButton from "@/components/General/IconButton";
+import PageHeader from "@/components/layout/PageHeader";
+import DataTable from "@/components/common/DataTable";
+import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
+import Modal from "@/components/common/Modal";
+import IconButton from "@/components/common/IconButton";
 import { useLanguage } from "@/providers/LanguageContext";
 import { useAuth } from "@/providers/AuthContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";

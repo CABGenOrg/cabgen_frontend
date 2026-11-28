@@ -9,18 +9,18 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createColumnHelper } from "@tanstack/react-table";
-import PageHeader from "@/components/General/PageHeader";
-import DataTable from "@/components/General/DataTable";
-import DeleteConfirmModal from "@/components/General/DeleteConfirmModal";
-import IconButton from "@/components/General/IconButton";
+import PageHeader from "@/components/layout/PageHeader";
+import DataTable from "@/components/common/DataTable";
+import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
+import IconButton from "@/components/common/IconButton";
 import { label_class, input_class } from "@/styles/tailwind_classes";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Message from "@/components/General/Message";
-import Loading from "@/components/General/Loading";
-import LoadingButton from "@/components/General/LoadingButton";
-import { SmartSelect } from "@/components/General/SmartSelect";
-import { MultiSelect } from "@/components/General/MultiSelect";
+import Message from "@/components/common/Message";
+import Loading from "@/components/common/Loading";
+import LoadingButton from "@/components/forms/LoadingButton";
+import { SmartSelect } from "@/components/forms/SmartSelect";
+import { MultiSelect } from "@/components/forms/MultiSelect";
 import { saveBlob } from "@/utils/downloadFile";
 import { toast } from "@/hooks/use-toast";
 import {
@@ -41,7 +41,7 @@ import type { AnalysisResponse } from "@/redux/services/analyses/analysesService
 import { useGetEnumSelectOptionsQuery } from "@/redux/services/select_options/selectOptionsService";
 import { useGetSamplesQuery } from "@/redux/services/samples/samplesService";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
-import Modal from "@/components/General/Modal";
+import Modal from "@/components/common/Modal";
 
 const columnHelper = createColumnHelper<AnalysisResponse>();
 

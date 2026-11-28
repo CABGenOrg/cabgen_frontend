@@ -1,13 +1,13 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Menu from "@/components/General/Menu";
-import Footer from "@/components/General/Footer";
+import Menu from "@/components/layout/Menu";
+import Footer from "@/components/layout/Footer";
 import StoreProvider from "@/providers/StoreProvider";
 import { i18n, type Locale } from "@/i18n/i18n.config";
 import { LanguageProvider } from "@/providers/LanguageContext";
 import { AuthProvider } from "@/providers/AuthContext";
-import WarningBanner from "@/components/Home/WarningBanner";
+import WarningBanner from "@/components/home/WarningBanner";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";

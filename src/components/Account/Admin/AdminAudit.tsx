@@ -3,9 +3,9 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Search, ScrollText, X } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
-import PageHeader from "@/components/General/PageHeader";
-import DataTable from "@/components/General/DataTable";
-import { SmartSelect } from "@/components/General/SmartSelect";
+import PageHeader from "@/components/layout/PageHeader";
+import DataTable from "@/components/common/DataTable";
+import { SmartSelect } from "@/components/forms/SmartSelect";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";

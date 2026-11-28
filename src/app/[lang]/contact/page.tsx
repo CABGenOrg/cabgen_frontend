@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import Section from "@/components/General/Section";
-import ContactForm from "@/components/Contact/ContactForm";
+import Section from "@/components/layout/Section";
+import ContactForm from "@/components/contact/ContactForm";
 import { form_spacing } from "@/styles/tailwind_classes";
 
 export async function generateMetadata({

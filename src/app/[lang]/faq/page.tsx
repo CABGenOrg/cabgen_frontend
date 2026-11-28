@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import Section from "@/components/General/Section";
-import FaqAccordion from "@/components/FAQ/FaqAccordion";
+import Section from "@/components/layout/Section";
+import FaqAccordion from "@/components/faq/FaqAccordion";
 
 export async function generateMetadata({
   params,

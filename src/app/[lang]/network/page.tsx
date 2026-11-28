@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import NetworkDescription from "@/components/Network/NetworkDescription";
-import NetworkMap from "@/components/Network/NetworkMap";
+import NetworkDescription from "@/components/network/NetworkDescription";
+import NetworkMap from "@/components/network/NetworkMap";
 
 export async function generateMetadata({
   params,

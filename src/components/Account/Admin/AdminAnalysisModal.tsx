@@ -13,14 +13,14 @@ import {
   FormControl,
   FormField,
 } from "@/components/ui/form";
-import Modal from "@/components/General/Modal";
-import TextField from "@/components/General/TextField";
-import SelectField from "@/components/General/SelectField";
-import Message from "@/components/General/Message";
-import Loading from "@/components/General/Loading";
-import LoadingButton from "@/components/General/LoadingButton";
-import { SmartSelect } from "@/components/General/SmartSelect";
-import { MultiSelect } from "@/components/General/MultiSelect";
+import Modal from "@/components/common/Modal";
+import TextField from "@/components/forms/TextField";
+import SelectField from "@/components/forms/SelectField";
+import Message from "@/components/common/Message";
+import Loading from "@/components/common/Loading";
+import LoadingButton from "@/components/forms/LoadingButton";
+import { SmartSelect } from "@/components/forms/SmartSelect";
+import { MultiSelect } from "@/components/forms/MultiSelect";
 import { label_class } from "@/styles/tailwind_classes";
 import { useGetEnumSelectOptionsQuery } from "@/redux/services/select_options/selectOptionsService";
 import { useGetAdminSamplesQuery } from "@/redux/services/admin/adminSamplesService";

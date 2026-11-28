@@ -10,8 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Loading from "@/components/General/Loading";
-import Message from "@/components/General/Message";
+import Loading from "@/components/common/Loading";
+import Message from "@/components/common/Message";
 import {
   AcquiredResistanceCell,
   MutationsCell,

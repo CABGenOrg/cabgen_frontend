@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import Section from "@/components/General/Section";
+import Section from "@/components/layout/Section";
 import { form_spacing } from "@/styles/tailwind_classes";
-import OptimizedImage from "@/components/General/OptimizedImage";
+import OptimizedImage from "@/components/common/OptimizedImage";
 import { Cog } from "lucide-react";
 
 export async function generateMetadata({

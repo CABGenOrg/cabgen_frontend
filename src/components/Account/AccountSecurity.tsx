@@ -15,9 +15,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Shield } from "lucide-react";
 import { input_class, label_class } from "@/styles/tailwind_classes";
-import PasswordInput from "@/components/General/PasswordInput";
-import Message from "@/components/General/Message";
-import LoadingButton from "@/components/General/LoadingButton";
+import PasswordInput from "@/components/forms/PasswordInput";
+import Message from "@/components/common/Message";
+import LoadingButton from "@/components/forms/LoadingButton";
 import { toast } from "@/hooks/use-toast";
 import {
   useGetProfileQuery,
@@ -27,8 +27,8 @@ import {
 } from "@/redux/services/users/usersService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Modal from "@/components/General/Modal";
-import CustomLink from "@/components/General/CustomLink";
+import Modal from "@/components/common/Modal";
+import CustomLink from "@/components/common/CustomLink";
 
 const AccountSecurity = () => {
   const lang = useLanguage();

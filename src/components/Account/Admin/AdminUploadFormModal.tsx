@@ -10,13 +10,13 @@ import {
   section_btn,
   label_class,
 } from "@/styles/tailwind_classes";
-import Message from "@/components/General/Message";
+import Message from "@/components/common/Message";
 import { apiSlice } from "@/redux/api/apiSlice";
 import { ADMIN_ENDPOINTS } from "@/redux/services/admin/adminEndpoints";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Modal from "@/components/General/Modal";
+import Modal from "@/components/common/Modal";
 
 const ensureGzipped = async (file: File): Promise<File> => {
   if (file.name.endsWith(".gz")) return file;

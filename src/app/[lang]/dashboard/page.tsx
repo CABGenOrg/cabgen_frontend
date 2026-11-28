@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import Section from "@/components/General/Section";
+import Section from "@/components/layout/Section";
 import { section_spacing, section_title } from "@/styles/tailwind_classes";
-import MicroreactDashboard from "@/components/Dashboard/MicroreactDashboard";
+import MicroreactDashboard from "@/components/dashboard/MicroreactDashboard";
 
 export async function generateMetadata({
   params,

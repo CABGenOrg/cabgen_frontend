@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import React from "react";
-import Section from "@/components/General/Section";
-import ForgotPasswordForm from "@/components/ForgotPassword/ForgotPasswordForm";
+import Section from "@/components/layout/Section";
+import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 import { form_spacing } from "@/styles/tailwind_classes";
 
 export async function generateMetadata({

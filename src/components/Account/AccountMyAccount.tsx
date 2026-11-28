@@ -15,12 +15,12 @@ import {
   FormControl,
   FormField,
 } from "@/components/ui/form";
-import { SmartSelect } from "@/components/General/SmartSelect";
+import { SmartSelect } from "@/components/forms/SmartSelect";
 import { section_btn, input_class, label_class } from "@/styles/tailwind_classes";
-import Message from "@/components/General/Message";
-import ErrorState from "@/components/General/ErrorState";
-import Loading from "@/components/General/Loading";
-import LoadingButton from "@/components/General/LoadingButton";
+import Message from "@/components/common/Message";
+import ErrorState from "@/components/common/ErrorState";
+import Loading from "@/components/common/Loading";
+import LoadingButton from "@/components/forms/LoadingButton";
 import { toast } from "@/hooks/use-toast";
 import { useGetCountriesQuery } from "@/redux/services/countries/countriesService";
 import {

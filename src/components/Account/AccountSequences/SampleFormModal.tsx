@@ -14,11 +14,11 @@ import {
   FormField,
   FormMessage,
 } from "@/components/ui/form";
-import TextField from "@/components/General/TextField";
-import SelectField from "@/components/General/SelectField";
-import Message from "@/components/General/Message";
-import Loading from "@/components/General/Loading";
-import LoadingButton from "@/components/General/LoadingButton";
+import TextField from "@/components/forms/TextField";
+import SelectField from "@/components/forms/SelectField";
+import Message from "@/components/common/Message";
+import Loading from "@/components/common/Loading";
+import LoadingButton from "@/components/forms/LoadingButton";
 import { useGetCountriesQuery, type Country } from "@/redux/services/countries/countriesService";
 import { useGetCitiesQuery } from "@/redux/services/cities/citiesService";
 import {
@@ -34,7 +34,7 @@ import type {
 } from "@/redux/services/samples/samplesService";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import type { Locale } from "@/i18n/i18n.config";
-import Modal from "@/components/General/Modal";
+import Modal from "@/components/common/Modal";
 import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { translateSentinel } from "@/utils/translateSentinel";

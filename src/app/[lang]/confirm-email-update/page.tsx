@@ -6,8 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { useConfirmEmailUpdateMutation } from "@/redux/services/users/usersService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Message from "@/components/General/Message";
-import Loading from "@/components/General/Loading";
+import Message from "@/components/common/Message";
+import Loading from "@/components/common/Loading";
 import { form_spacing } from "@/styles/tailwind_classes";
 
 const ConfirmEmailUpdate = () => {

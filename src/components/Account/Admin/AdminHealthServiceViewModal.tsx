@@ -3,7 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Modal from "@/components/General/Modal";
+import Modal from "@/components/common/Modal";
 import type { AdminHealthServiceTableResponse } from "@/redux/services/admin/adminHealthServicesService";
 
 interface AdminHealthServiceViewModalProps {
