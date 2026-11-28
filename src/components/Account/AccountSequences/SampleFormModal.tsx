@@ -32,7 +32,7 @@ import type {
   SampleResponse,
   SampleInput,
 } from "@/redux/services/samples/samplesService";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import type { Locale } from "@/i18n/i18n.config";
 import Modal from "@/components/General/Modal";
 import { emptyToNull } from "@/utils/zodHelpers";

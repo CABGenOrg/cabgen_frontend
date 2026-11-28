@@ -2,8 +2,8 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 interface PaginationProps {
   page: number;

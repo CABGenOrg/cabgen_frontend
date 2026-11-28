@@ -2,8 +2,8 @@
 
 import React, { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { section_btn } from "@/styles/tailwind_classes";
 
 const ErrorPage = ({

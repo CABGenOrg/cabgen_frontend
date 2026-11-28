@@ -15,9 +15,9 @@ import DataTable from "@/components/General/DataTable";
 import DeleteConfirmModal from "@/components/General/DeleteConfirmModal";
 import Modal from "@/components/General/Modal";
 import IconButton from "@/components/General/IconButton";
-import { useLanguage } from "@/redux/LanguageContext";
-import { useAuth } from "@/redux/AuthContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { useAuth } from "@/providers/AuthContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import {
   useGetTicketsQuery,
   useAssignTicketMutation,

@@ -12,7 +12,7 @@ import {
 import CustomLink from "../General/CustomLink";
 import OptimizedImage from "../General/OptimizedImage";
 import LoadingButton from "../General/LoadingButton";
-import { useLanguage } from "@/redux/LanguageContext";
+import { useLanguage } from "@/providers/LanguageContext";
 import {
   Select,
   SelectContent,
@@ -33,7 +33,7 @@ import { useRegisterMutation } from "@/redux/services/auth/authService";
 import Message from "../General/Message";
 import PasswordInput from "../General/PasswordInput";
 import { toast } from "@/hooks/use-toast";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const RegisterForm = () => {
   const lang = useLanguage();

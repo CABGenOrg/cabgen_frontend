@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
+import AccountMyAccount from "@/components/Account/AccountMyAccount";
 
 export async function generateMetadata({
   params,
@@ -12,5 +13,5 @@ export async function generateMetadata({
   return { title: `${dictionary.Account.myAccount.title} | CABGen` };
 }
 
-const Page = () => null;
+const Page = () => <AccountMyAccount />;
 export default Page;

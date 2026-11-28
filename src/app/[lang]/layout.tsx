@@ -3,16 +3,15 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Menu from "@/components/General/Menu";
 import Footer from "@/components/General/Footer";
-import StoreProvider from "@/redux/store/StoreProvider";
+import StoreProvider from "@/providers/StoreProvider";
 import { i18n, type Locale } from "@/i18n/i18n.config";
-import { LanguageProvider } from "@/redux/LanguageContext";
-import { AuthProvider } from "@/redux/AuthContext";
-import Layout from "@/components/General/Layout";
+import { LanguageProvider } from "@/providers/LanguageContext";
+import { AuthProvider } from "@/providers/AuthContext";
 import WarningBanner from "@/components/Home/WarningBanner";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { getServerUser } from "@/utils/handleServerUser";
+import { getServerUser } from "@/lib/serverAuth";
 
 const futura = localFont({
   src: [
@@ -91,7 +90,7 @@ const RootLayout = async ({
               <Menu lang={lang} />
               <WarningBanner />
               <main className="flex-1 flex flex-col">
-                <Layout>{children}</Layout>
+                {children}
               </main>
               <Footer lang={lang} />
               <Toaster />

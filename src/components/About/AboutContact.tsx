@@ -8,7 +8,7 @@ import {
 import Section from "../General/Section";
 import CustomLink from "../General/CustomLink";
 import { Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 
 const AboutContact = ({ lang }: { lang: Locale }) => {
   const {

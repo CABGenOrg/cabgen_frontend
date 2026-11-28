@@ -11,8 +11,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 export type ComboboxOption = { value: string; label: string };
 

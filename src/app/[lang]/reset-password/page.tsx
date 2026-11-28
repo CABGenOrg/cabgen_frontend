@@ -7,8 +7,8 @@ import CustomLink from "@/components/General/CustomLink";
 import OptimizedImage from "@/components/General/OptimizedImage";
 import Message from "@/components/General/Message";
 import ResetPasswordForm from "@/components/ResetPassword/ResetPasswordForm";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { form_spacing } from "@/styles/tailwind_classes";
 
 const ResetPassword = () => {

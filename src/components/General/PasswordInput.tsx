@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { input_class } from "@/styles/tailwind_classes";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const PasswordInput: React.FC<{
   field: Record<string, unknown>;

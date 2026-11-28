@@ -1,5 +1,5 @@
 import { MiddlewareFactory } from "./chain";
-import { buildURLWithLanguage } from "@/utils/handleURLs";
+import { buildURLWithLanguage } from "@/lib/urls";
 import {
   NextFetchEvent,
   NextMiddleware,

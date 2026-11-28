@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { i18n } from "@/i18n/i18n.config";
-import { useLanguage } from "@/redux/LanguageContext";
+import { useLanguage } from "@/providers/LanguageContext";
 
 interface CustomLinkProps {
   href: string;

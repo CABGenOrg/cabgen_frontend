@@ -34,8 +34,8 @@ import type {
   AdminAnalysisBatchInput,
   AdminAnalysisUpdateData,
 } from "@/redux/services/admin/adminAnalysesService";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 

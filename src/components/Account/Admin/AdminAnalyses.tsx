@@ -14,8 +14,8 @@ import { SmartSelect } from "@/components/General/SmartSelect";
 import { saveBlob } from "@/utils/downloadFile";
 import { toast } from "@/hooks/use-toast";
 import { ADMIN_ENDPOINTS } from "@/redux/services/admin/adminEndpoints";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import {
   useGetAdminAnalysesQuery,
   useGetUsernamesQuery,

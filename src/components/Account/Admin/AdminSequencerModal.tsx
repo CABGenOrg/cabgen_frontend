@@ -18,8 +18,8 @@ import type {
   AdminSequencerTableResponse,
   AdminSequencerInput,
 } from "@/redux/services/admin/adminSequencersService";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { getChangedFields } from "@/utils/getChangedFields";
 
 const AdminSequencerModal: React.FC<{

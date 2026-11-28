@@ -3,7 +3,7 @@ import OptimizedImage from "../General/OptimizedImage";
 import Section from "../General/Section";
 import { section_spacing, section_title } from "@/styles/tailwind_classes";
 import { Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 
 const NetworkMap = ({ lang }: { lang: Locale }) => {
   const {

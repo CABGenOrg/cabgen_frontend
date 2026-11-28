@@ -23,8 +23,8 @@ import type {
   AdminUserInput,
   AdminUserUpdateInput,
 } from "@/redux/services/admin/adminUsersService";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { input_class, label_class } from "@/styles/tailwind_classes";

@@ -1,5 +1,5 @@
 import { apiSlice, ApiResponse } from "@/redux/api/apiSlice";
-import { requestConfig } from "../../../utils/handleRequest";
+import { requestConfig } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import { CITIES_ENDPOINTS } from "./citiesEndpoints";
 import { SelectOption } from "../select_options/selectOptionsService";

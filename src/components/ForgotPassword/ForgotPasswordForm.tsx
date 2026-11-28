@@ -22,8 +22,8 @@ import {
   FormField,
 } from "../ui/form";
 import Message from "../General/Message";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const ForgotPasswordForm = () => {
   const lang = useLanguage();

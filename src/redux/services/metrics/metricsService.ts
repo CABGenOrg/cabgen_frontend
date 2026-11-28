@@ -1,5 +1,5 @@
 import { apiSlice, ApiResponse } from "../../api/apiSlice";
-import { requestConfig } from "../../../utils/handleRequest";
+import { requestConfig } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import { METRICS_ENDPOINTS } from "./metricsEndpoints";
 import {

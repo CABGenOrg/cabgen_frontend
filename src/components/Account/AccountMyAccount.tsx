@@ -27,8 +27,8 @@ import {
   useGetEnumSelectOptionsQuery,
 } from "@/redux/services/select_options/selectOptionsService";
 import { useGetProfileQuery, useUpdateProfileMutation } from "@/redux/services/users/usersService";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { i18n } from "@/i18n/i18n.config";

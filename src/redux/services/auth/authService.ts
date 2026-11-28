@@ -1,5 +1,5 @@
 import { apiSlice, ApiMessage, ApiResponse } from "../../api/apiSlice";
-import { requestConfig } from "../../../utils/handleRequest";
+import { requestConfig } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import { AUTH_ENDPOINTS } from "./authEndpoints";
 import { UserInput } from "../users/usersService";

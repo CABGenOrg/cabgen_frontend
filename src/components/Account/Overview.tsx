@@ -3,9 +3,9 @@
 import React, { useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/redux/AuthContext";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useAuth } from "@/providers/AuthContext";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { OverviewSkeleton, ChartCardSkeleton } from "../General/Skeletons";
 import ErrorState from "../General/ErrorState";
 import { User2, LayoutDashboard, Dna, Search, CheckCircle } from "lucide-react";

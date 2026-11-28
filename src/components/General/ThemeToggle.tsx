@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
-import { getTranslateClient } from "@/lib/getTranslateClient";
-import { useLanguage } from "@/redux/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
 
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();

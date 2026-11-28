@@ -1,6 +1,6 @@
 import { ApiResponse, apiSlice } from "@/redux/api/apiSlice";
 import { ADMIN_ENDPOINTS } from "./adminEndpoints";
-import { requestConfig } from "@/utils/handleRequest";
+import { requestConfig } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import { SelectOption } from "../select_options/selectOptionsService";
 

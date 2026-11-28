@@ -4,7 +4,7 @@ import {
   ApiMessage,
   Paged,
 } from "../../api/apiSlice";
-import { requestConfig } from "../../../utils/handleRequest";
+import { requestConfig } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import { ADMIN_ENDPOINTS } from "./adminEndpoints";
 import { SampleResponse } from "../samples/samplesService";

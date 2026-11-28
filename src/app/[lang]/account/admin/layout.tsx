@@ -1,6 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { getServerUser } from "@/utils/handleServerUser";
+import { getServerUser } from "@/lib/serverAuth";
 
 const AdminLayout = async ({
   children,

@@ -1,5 +1,5 @@
 import { apiSlice, ApiResponse } from "../../api/apiSlice";
-import { requestConfig } from "../../../utils/handleRequest";
+import { requestConfig } from "@/lib/apiConfig";
 import { COUNTRIES_ENDPOINTS } from "./countriesEndpoints";
 import handleError from "@/utils/handleError";
 import { SelectOption } from "../select_options/selectOptionsService";

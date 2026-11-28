@@ -5,7 +5,7 @@ import {
   NextRequest,
   NextResponse,
 } from "next/server";
-import { buildURLWithLanguage } from "@/utils/handleURLs";
+import { buildURLWithLanguage } from "@/lib/urls";
 import { i18n } from "@/i18n/i18n.config";
 
 const nonDefaultLocales = i18n.locales.filter(

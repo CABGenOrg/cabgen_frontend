@@ -8,8 +8,8 @@ import { saveBlob, openBlob } from "@/utils/downloadFile";
 import { toast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import Loading from "@/components/General/Loading";
 import Message from "@/components/General/Message";
 import {
@@ -35,7 +35,7 @@ import {
   useLazyGetAnalysisFastQCQuery,
   type AnalysisResponse,
 } from "@/redux/services/analyses/analysesService";
-import { useAuth } from "@/redux/AuthContext";
+import { useAuth } from "@/providers/AuthContext";
 
 const formatValue = (value: unknown): string => {
   if (value === undefined || value === null) return "";

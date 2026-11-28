@@ -10,7 +10,7 @@ import {
   section_text,
 } from "@/styles/tailwind_classes";
 import { Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 
 const GenomicSurveillance = ({ lang }: { lang: Locale }) => {
   const {

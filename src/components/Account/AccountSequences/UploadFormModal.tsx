@@ -1,7 +1,7 @@
 "use client";
 
 import { useDispatch } from "react-redux";
-import { baseUrl } from "@/utils/handleRequest";
+import { baseUrl } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import Message from "@/components/General/Message";
 import { apiSlice } from "@/redux/api/apiSlice";
 import { SAMPLES_ENDPOINTS } from "@/redux/services/samples/samplesEndpoints";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import Modal from "@/components/General/Modal";
 
 const ensureGzipped = async (file: File): Promise<File> => {

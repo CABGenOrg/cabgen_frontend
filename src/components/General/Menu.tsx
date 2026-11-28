@@ -22,9 +22,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { Locale } from "@/i18n/i18n.config";
-import { useAuth } from "@/redux/AuthContext";
+import { useAuth } from "@/providers/AuthContext";
 import { useLogoutMutation } from "@/redux/services/auth/authService";
 import { useRouter } from "next/navigation";
 

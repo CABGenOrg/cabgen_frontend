@@ -9,7 +9,7 @@ import {
 import OptimizedImage from "../General/OptimizedImage";
 import CustomLink from "../General/CustomLink";
 import { Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 
 const NetworkDescription = ({ lang }: { lang: Locale }) => {
   const {

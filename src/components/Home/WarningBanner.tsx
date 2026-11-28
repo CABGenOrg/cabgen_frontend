@@ -2,8 +2,8 @@
 
 import React, { useMemo } from "react";
 import { useGetHealthQuery } from "@/redux/services/health/healthService";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const OFFICIAL_URL = process.env.NEXT_PUBLIC_OFFICIAL_URL || "#";
 

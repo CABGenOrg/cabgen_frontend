@@ -15,8 +15,8 @@ import {
   Search,
   ScrollText,
 } from "lucide-react";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const adminTabs = [
   { icon: Users, href: "/account/admin/users", dictKey: "users" },

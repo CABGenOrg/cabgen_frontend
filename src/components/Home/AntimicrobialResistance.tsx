@@ -11,7 +11,7 @@ import {
   section_image,
 } from "@/styles/tailwind_classes";
 import { Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 
 const AntimicrobialResistance = ({ lang }: { lang: Locale }) => {
   const {

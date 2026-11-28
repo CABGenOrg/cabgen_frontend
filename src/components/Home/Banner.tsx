@@ -1,7 +1,7 @@
 import React from "react";
 import Section from "../General/Section";
 import { section_spacing } from "@/styles/tailwind_classes";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 import { Locale } from "@/i18n/i18n.config";
 
 const Banner = ({ lang }: { lang: Locale }) => {

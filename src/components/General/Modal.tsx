@@ -2,8 +2,8 @@
 
 import React from "react";
 import { X } from "lucide-react";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const Modal: React.FC<{
   open: boolean;

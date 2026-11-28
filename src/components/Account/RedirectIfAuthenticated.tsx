@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/redux/AuthContext";
+import { useAuth } from "@/providers/AuthContext";
 
 const RedirectIfAuthenticated = () => {
   const { user } = useAuth();

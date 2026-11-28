@@ -18,8 +18,8 @@ import {
   FormField,
 } from "../ui/form";
 import OptimizedImage from "../General/OptimizedImage";
-import { useLanguage } from "@/redux/LanguageContext";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { useContactMutation } from "@/redux/services/contact/contactService";
 import LoadingButton from "../General/LoadingButton";
 import Message from "../General/Message";

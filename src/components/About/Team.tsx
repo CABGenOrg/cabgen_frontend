@@ -3,7 +3,7 @@ import Section from "../General/Section";
 import TeamCard from "./TeamCard";
 import { section_spacing, section_title } from "@/styles/tailwind_classes";
 import { Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 
 const Team = ({ lang }: { lang: Locale }) => {
   const {

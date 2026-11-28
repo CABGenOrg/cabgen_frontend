@@ -10,7 +10,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { input_class } from "@/styles/tailwind_classes";
-import { getTranslateClient } from "@/lib/getTranslateClient";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import {
   groupAcquiredResistance,
   parsePlasmids,

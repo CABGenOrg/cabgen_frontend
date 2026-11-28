@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies, headers } from "next/headers";
 import { FileQuestion } from "lucide-react";
 import { i18n, type Locale } from "@/i18n/i18n.config";
-import { getTranslateServer } from "@/lib/getTranslateServer";
+import { getTranslateServer } from "@/i18n/getTranslateServer";
 import { section_btn } from "@/styles/tailwind_classes";
 
 const NotFound = async ({

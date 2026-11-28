@@ -8,7 +8,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { input_class, label_class } from "@/styles/tailwind_classes";
-import { useLanguage } from "@/redux/LanguageContext";
+import { useLanguage } from "@/providers/LanguageContext";
 import PasswordInput from "./PasswordInput";
 
 const TextField: React.FC<{

@@ -4,8 +4,8 @@ import React from "react";
 import OptimizedImage from "../General/OptimizedImage";
 import { BoxInfoSkeleton } from "../General/Skeletons";
 import ErrorState from "../General/ErrorState";
-import { getTranslateClient } from "@/lib/getTranslateClient";
-import { useLanguage } from "@/redux/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useLanguage } from "@/providers/LanguageContext";
 import { useGetMetricsQuery } from "@/redux/services/metrics/metricsService";
 
 const BoxInfo = () => {

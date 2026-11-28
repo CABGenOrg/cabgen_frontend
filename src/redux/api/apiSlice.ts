@@ -4,7 +4,7 @@ import {
   BaseQueryApi,
   FetchArgs,
 } from "@reduxjs/toolkit/query/react";
-import { baseUrl } from "../../utils/handleRequest";
+import { baseUrl } from "@/lib/apiConfig";
 import { AUTH_ENDPOINTS } from "../services/auth/authEndpoints";
 import { i18n } from "@/i18n/i18n.config";
 
