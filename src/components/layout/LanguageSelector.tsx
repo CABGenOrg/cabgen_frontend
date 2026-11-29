@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { usePathname, useParams, useRouter } from "next/navigation";
 import { i18n, Locale } from "@/i18n/i18n.config";
+import { setLocaleCookie } from "@/utils/cookies";
 
 const LanguageSelector = () => {
   const { lang } = useParams();
@@ -43,7 +44,7 @@ const LanguageSelector = () => {
   const changeLanguageURL = (newLanguage: Locale) => {
     const url = redirectedPathName(newLanguage);
     setLanguage(newLanguage);
-    document.cookie = `NEXT_LOCALE=${newLanguage}; path=/; max-age=31536000`;
+    setLocaleCookie(newLanguage);
     
     router.replace(url);
     router.refresh();

@@ -4,8 +4,12 @@ import React, { useMemo } from "react";
 import { useGetHealthQuery } from "@/redux/services/health/healthService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { getSafeExternalUrl } from "@/lib/urls";
 
-const OFFICIAL_URL = process.env.NEXT_PUBLIC_OFFICIAL_URL || "#";
+const OFFICIAL_URL = getSafeExternalUrl(
+  process.env.NEXT_PUBLIC_OFFICIAL_URL,
+  "#",
+);
 
 const renderMessage = (message: string, url: string): React.ReactNode => {
   const parts = message.split("{link}");

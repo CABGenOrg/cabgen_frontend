@@ -9,6 +9,6 @@ export function saveBlob(blob: Blob, filename: string): void {
 
 export function openBlob(blob: Blob): void {
   const href = URL.createObjectURL(blob);
-  window.open(href, "_blank");
+  window.open(href, "_blank", "noopener,noreferrer");
   setTimeout(() => URL.revokeObjectURL(href), 10000);
 }

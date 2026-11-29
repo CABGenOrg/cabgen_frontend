@@ -38,6 +38,7 @@ const CabgenDescription = ({ lang }: { lang: Locale }) => {
             href="https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.893474/full"
             passHref={true}
             target="_blank"
+            rel="noopener noreferrer"
           >
             <button className={section_btn}>{Home.CabgenDescription.articleBtn}</button>
           </Link>

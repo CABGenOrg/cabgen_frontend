@@ -53,7 +53,11 @@ const languageMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
         const res = NextResponse.rewrite(newURL, {
           request: { headers: requestHeaders },
         });
-        res.cookies.set("NEXT_LOCALE", locale, { path: "/", sameSite: "lax" });
+        res.cookies.set("NEXT_LOCALE", locale, {
+          path: "/",
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
+        });
         res.headers.set("x-locale", locale);
         return res;
       }
@@ -112,7 +116,11 @@ const languageMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
           : `NEXT_LOCALE=${localeFromPath}`,
       );
       const res = NextResponse.next({ request: { headers: requestHeaders } });
-      res.cookies.set("NEXT_LOCALE", localeFromPath, { path: "/", sameSite: "lax" });
+      res.cookies.set("NEXT_LOCALE", localeFromPath, {
+        path: "/",
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      });
       res.headers.set("x-locale", localeFromPath);
       return res;
     }

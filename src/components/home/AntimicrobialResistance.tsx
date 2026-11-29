@@ -43,6 +43,7 @@ const AntimicrobialResistance = ({ lang }: { lang: Locale }) => {
               href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
               passHref={true}
               target="_blank"
+              rel="noopener noreferrer"
             >
               <button className={section_btn}>
                 {Home.AntimicrobialResistance.omsBtn}
@@ -52,6 +53,7 @@ const AntimicrobialResistance = ({ lang }: { lang: Locale }) => {
               href="https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/prevencao-e-controle-de-infeccao-e-resistencia-microbiana/pnpciras-e-pan-servicos-de-saude/pan-servicos-de-saude-2023-2027-final-15-12-2023.pdf"
               passHref={true}
               target="_blank"
+              rel="noopener noreferrer"
             >
               <button className={section_btn}>
                 {Home.AntimicrobialResistance.nationalPlanBtn}
@@ -61,6 +63,7 @@ const AntimicrobialResistance = ({ lang }: { lang: Locale }) => {
               href="https://www.youtube.com/@ConfissoesdeumaBacteria"
               passHref={true}
               target="_blank"
+              rel="noopener noreferrer"
             >
               <button className={section_btn}>
                 {Home.AntimicrobialResistance.confessionsOfABacteriaBtn}
