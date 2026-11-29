@@ -6,10 +6,10 @@ import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { getSafeExternalUrl } from "@/lib/urls";
 
-const OFFICIAL_URL = getSafeExternalUrl(
-  process.env.NEXT_PUBLIC_OFFICIAL_URL,
-  "#",
-);
+export interface WarningBannerProps {
+  officialUrl?: string;
+  warningKey?: string;
+}
 
 const renderMessage = (message: string, url: string): React.ReactNode => {
   const parts = message.split("{link}");
@@ -34,17 +34,18 @@ const renderMessage = (message: string, url: string): React.ReactNode => {
   );
 };
 
-const WarningBanner = () => {
+const WarningBanner = ({ officialUrl, warningKey }: WarningBannerProps) => {
   const lang = useLanguage();
   const { dictionary } = getTranslateClient(lang);
   const { data: health, isLoading } = useGetHealthQuery();
+  const safeOfficialUrl = getSafeExternalUrl(officialUrl, "#");
 
   const messageKey = useMemo(() => {
     if (health?.message && health.message !== "ok") {
       return health.message;
     }
-    return process.env.NEXT_PUBLIC_WARNING_KEY || null;
-  }, [health]);
+    return warningKey || null;
+  }, [health, warningKey]);
 
   if (isLoading || !messageKey) return null;
 
@@ -59,7 +60,7 @@ const WarningBanner = () => {
       aria-live="polite"
     >
       <div className="md:text-lg">
-        {renderMessage(message, OFFICIAL_URL)}
+        {renderMessage(message, safeOfficialUrl)}
       </div>
     </div>
   );

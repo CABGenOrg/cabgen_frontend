@@ -88,20 +88,19 @@ npm ci
 
 ## Configuration
 
-The API URL is set via `NEXT_PUBLIC_API_URL`, and the application reads additional server-side routes from `.env` (loaded into the container via `env_file`). Create a `.env` file in the project root:
+The API URL (`API_URL` or `NEXT_PUBLIC_API_URL`) and the remaining application settings are read at **runtime** from `.env` (loaded into the container via `env_file`), without baking values into the Docker image. Create a `.env` file in the project root:
 
 ```env
-# Build (inlined into the client)
-NEXT_PUBLIC_API_URL=    # API URL used by the browser. E.g.: http://localhost:8080/api
-
-# Runtime (server-side)
+# Runtime (read by the Next.js server)
+API_URL=                # API URL used by the browser and SSR. E.g.: http://localhost:8080/api (also accepts NEXT_PUBLIC_API_URL)
 BACKEND_MAINTENANCE=    # "true" enables global maintenance mode (middleware)
 BLOCKED_URLS=           # Comma-separated list of blocked URLs (middleware)
 MICROREACT_URL=         # URL of the Microreact dashboard used on the Dashboard page
-NEW_DOMAIN_WARNING=     # "true" shows the new-domain warning banner on the home page
+WARNING_KEY=            # Warning message key for the global banner (also accepts NEXT_PUBLIC_WARNING_KEY)
+OFFICIAL_URL=           # Official URL displayed in the warning banner (also accepts NEXT_PUBLIC_OFFICIAL_URL)
 ```
 
-> **Note:** `NEXT_PUBLIC_API_URL` is a **build-time** `ARG`: changing its value requires rebuilding the image (Docker injects it via `build.args` in `docker-compose.yaml`).
+> **Note:** All of these variables are read at **runtime**: changing the API URL only requires restarting the container, with no image rebuild needed.
 
 ## Running the Frontend
 
@@ -127,7 +126,7 @@ docker compose up -d --build
 ```
 
 - The service exposes port `${PORT:-3000}` through `docker-compose.override.yaml`.
-- `NEXT_PUBLIC_API_URL` is passed as `build.args`.
+- All `.env` variables (including `API_URL` / `NEXT_PUBLIC_API_URL`) are loaded strictly at runtime via `env_file`.
 - In production, `docker-compose.yaml` registers the container in Traefik (`FRONTEND_HOST`) with TLS and the crowdsec middleware.
 
 ### Scripts

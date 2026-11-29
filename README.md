@@ -87,20 +87,19 @@ npm ci
 
 ## Configuração
 
-A URL da API é definida em `NEXT_PUBLIC_API_URL` e a aplicação lê rotas server-side adicionais do `.env` (carregado no container via `env_file`). Crie um arquivo `.env` na raiz:
+A URL da API (`API_URL` ou `NEXT_PUBLIC_API_URL`) e as demais configurações da aplicação são lidas em **runtime** a partir do `.env` (carregado no container via `env_file`), sem embutir valores na imagem Docker. Crie um arquivo `.env` na raiz:
 
 ```env
-# Build (vira inlined no cliente)
-NEXT_PUBLIC_API_URL=    # URL da API usada pelo browser. Ex: http://localhost:8080/api
-
-# Runtime (server-side)
+# Runtime (lido pelo servidor Next.js)
+API_URL=                # URL da API usada pelo browser e SSR. Ex: http://localhost:8080/api (aceita também NEXT_PUBLIC_API_URL)
 BACKEND_MAINTENANCE=    # "true" ativa o modo manutenção global (middleware)
 BLOCKED_URLS=           # Lista separada por vírgula de URLs bloqueadas (middleware)
 MICROREACT_URL=         # URL do dashboard Microreact usado na página Dashboard
-NEW_DOMAIN_WARNING=     # "true" exibe o banner de aviso de novo domínio na home
+WARNING_KEY=            # Chave da mensagem de aviso no banner global (aceita também NEXT_PUBLIC_WARNING_KEY)
+OFFICIAL_URL=           # URL oficial exibida no banner de aviso (aceita também NEXT_PUBLIC_OFFICIAL_URL)
 ```
 
-> **Nota:** `NEXT_PUBLIC_API_URL` é um **build-time** `ARG`: mudar o valor exige rebuild da imagem (Docker injeta via `build.args` no `docker-compose.yaml`).
+> **Nota:** Todas essas variáveis são lidas em **runtime**: alterar a URL da API exige apenas reiniciar o container, sem necessidade de rebuild da imagem.
 
 ## Executando o Frontend
 
@@ -126,7 +125,7 @@ docker compose up -d --build
 ```
 
 - O serviço expõe a porta `${PORT:-3000}` através do `docker-compose.override.yaml`.
-- `NEXT_PUBLIC_API_URL` é passado como `build.args`.
+- Todas as variáveis do `.env` (incluindo `API_URL` / `NEXT_PUBLIC_API_URL`) são carregadas apenas em runtime via `env_file`.
 - Em produção, o `docker-compose.yaml` registra o container no Traefik (`FRONTEND_HOST`) com TLS e middleware crowdsec.
 
 ### Scripts

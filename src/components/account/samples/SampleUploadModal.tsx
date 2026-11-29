@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { section_btn, label_class } from "@/styles/tailwind_classes";
 import Message from "@/components/common/Message";
 import Modal from "@/components/common/Modal";
-import { baseUrl } from "@/lib/apiConfig";
+import { useApiUrl } from "@/providers/StoreProvider";
 import handleError from "@/utils/handleError";
 import { formatApiError } from "@/utils/formatApiError";
 import { ensureGzipped, uploadWithProgress } from "@/utils/uploadFile";
@@ -39,6 +39,7 @@ const SampleUploadModal: React.FC<SampleUploadModalProps> = ({
   } = getTranslateClient(lang);
   const dict = AccountDict.sequences;
   const dispatch = useDispatch();
+  const apiUrl = useApiUrl();
 
   const [files, setFiles] = useState<{
     fastq1: File | null;
@@ -86,7 +87,7 @@ const SampleUploadModal: React.FC<SampleUploadModalProps> = ({
       const endpoint =
         scope === "admin" ? ADMIN_ENDPOINTS.SAMPLES : SAMPLES_ENDPOINTS.DEFAULT;
       await uploadWithProgress(
-        `${baseUrl}${endpoint}/${sample.id}/upload`,
+        `${apiUrl}${endpoint}/${sample.id}/upload`,
         lang,
         formData,
         setProgress,

@@ -1,11 +1,11 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { baseUrl } from "@/lib/apiConfig";
+import { getServerApiUrl } from "@/lib/runtimeConfig";
 import { AUTH_ENDPOINTS } from "@/redux/services/auth/authEndpoints";
 import type { User } from "@/providers/AuthContext";
 
-async function fetchMe(cookieHeader: string) {
-  return fetch(`${baseUrl}${AUTH_ENDPOINTS.ME}`, {
+async function fetchMe(apiUrl: string, cookieHeader: string) {
+  return fetch(`${apiUrl}${AUTH_ENDPOINTS.ME}`, {
     headers: { Cookie: cookieHeader },
     cache: "no-store",
   });
@@ -18,16 +18,19 @@ export const getServerUser = cache(async (): Promise<User | null> => {
 
   if (!accessToken && !refreshToken) return null;
 
+  const apiUrl = getServerApiUrl();
+  if (!apiUrl) return null;
+
   let cookieHeader = cookieStore
     .getAll()
     .map((c) => `${c.name}=${c.value}`)
     .join("; ");
 
   try {
-    let res = await fetchMe(cookieHeader);
+    let res = await fetchMe(apiUrl, cookieHeader);
 
     if (res.status === 403 && refreshToken) {
-      const refreshRes = await fetch(`${baseUrl}${AUTH_ENDPOINTS.REFRESH}`, {
+      const refreshRes = await fetch(`${apiUrl}${AUTH_ENDPOINTS.REFRESH}`, {
         method: "POST",
         headers: { Cookie: cookieHeader },
         cache: "no-store",
@@ -45,7 +48,7 @@ export const getServerUser = cache(async (): Promise<User | null> => {
             .concat(`AccessCookie=${newAccess}`)
             .join("; ");
         }
-        res = await fetchMe(cookieHeader);
+        res = await fetchMe(apiUrl, cookieHeader);
       }
     }
 

@@ -1,11 +1,26 @@
 "use client";
 
-import React from "react";
-import { store } from "@/redux/store/store";
+import React, { createContext, useContext, useState } from "react";
+import { makeStore } from "@/redux/store/store";
 import { Provider } from "react-redux";
 
-const StoreProvider = ({ children }: { children: React.ReactNode }) => {
-  return <Provider store={store}>{children}</Provider>;
+export interface StoreProviderProps {
+  apiUrl: string;
+  children: React.ReactNode;
+}
+
+const ApiUrlContext = createContext<string>("");
+
+export const useApiUrl = (): string => useContext(ApiUrlContext);
+
+const StoreProvider = ({ apiUrl, children }: StoreProviderProps) => {
+  const [store] = useState(() => makeStore(apiUrl));
+
+  return (
+    <ApiUrlContext.Provider value={apiUrl}>
+      <Provider store={store}>{children}</Provider>
+    </ApiUrlContext.Provider>
+  );
 };
 
 export default StoreProvider;

@@ -2,33 +2,51 @@ import {
   createApi,
   fetchBaseQuery,
   BaseQueryApi,
+  BaseQueryFn,
   FetchArgs,
+  FetchBaseQueryError,
+  FetchBaseQueryMeta,
 } from "@reduxjs/toolkit/query/react";
-import { baseUrl } from "@/lib/apiConfig";
 import { AUTH_ENDPOINTS } from "../services/auth/authEndpoints";
 import { i18n } from "@/i18n/i18n.config";
 
-const baseQuery = fetchBaseQuery({
-  baseUrl,
-  credentials: "include",
-  prepareHeaders: (headers) => {
-    if (typeof window !== "undefined") {
-      const locale = window.location.pathname.split("/")[1];
-      const validLocale = i18n.locales.includes(
-        locale as (typeof i18n.locales)[number],
-      )
-        ? locale
-        : document.cookie.match(/NEXT_LOCALE=([^;]+)/)?.[1];
-      if (
-        validLocale &&
-        i18n.locales.includes(validLocale as (typeof i18n.locales)[number])
-      ) {
-        headers.set("Accept-Language", validLocale);
+export interface StoreExtra {
+  apiUrl: string;
+}
+
+const createRawBaseQuery = (apiUrl: string) =>
+  fetchBaseQuery({
+    baseUrl: apiUrl,
+    credentials: "include",
+    prepareHeaders: (headers) => {
+      if (typeof window !== "undefined") {
+        const locale = window.location.pathname.split("/")[1];
+        const validLocale = i18n.locales.includes(
+          locale as (typeof i18n.locales)[number],
+        )
+          ? locale
+          : document.cookie.match(/NEXT_LOCALE=([^;]+)/)?.[1];
+        if (
+          validLocale &&
+          i18n.locales.includes(validLocale as (typeof i18n.locales)[number])
+        ) {
+          headers.set("Accept-Language", validLocale);
+        }
       }
-    }
-    return headers;
-  },
-});
+      return headers;
+    },
+  });
+
+const baseQuery: BaseQueryFn<
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError,
+  object,
+  FetchBaseQueryMeta
+> = (args, api, extraOptions) => {
+  const apiUrl = (api.extra as StoreExtra | undefined)?.apiUrl ?? "";
+  return createRawBaseQuery(apiUrl)(args, api, extraOptions);
+};
 
 export type ApiResponse<T> = { data: T; total_pages?: number };
 export type Paged<T> = { data: T; total_pages: number };

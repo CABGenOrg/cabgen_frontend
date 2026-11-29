@@ -12,6 +12,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getServerUser } from "@/lib/serverAuth";
+import { getPublicRuntimeConfig } from "@/lib/runtimeConfig";
 
 const futura = localFont({
   src: [
@@ -77,6 +78,7 @@ const RootLayout = async ({
   params: Promise<{ lang: string }>;
 }>) => {
   const initialUser = await getServerUser();
+  const { apiUrl, officialUrl, warningKey } = getPublicRuntimeConfig();
   const { lang } = (await params) as { lang: Locale };
 
   return (
@@ -84,11 +86,11 @@ const RootLayout = async ({
       <body className={`${futura.className} flex flex-col min-h-screen`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <TooltipProvider delayDuration={200}>
-        <StoreProvider>
+        <StoreProvider apiUrl={apiUrl}>
           <AuthProvider initialUser={initialUser}>
             <LanguageProvider lang={lang}>
               <Menu lang={lang} />
-              <WarningBanner />
+              <WarningBanner officialUrl={officialUrl} warningKey={warningKey} />
               <main className="flex-1 flex flex-col">
                 {children}
               </main>

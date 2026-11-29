@@ -1,3 +1,5 @@
+import { getServerApiUrl } from "./runtimeConfig";
+
 export const extractOrigin = (rawUrl: string | undefined): string | null => {
   if (!rawUrl) return null;
   try {
@@ -13,7 +15,7 @@ export const extractOrigin = (rawUrl: string | undefined): string | null => {
 
 export const buildCspHeader = (): string => {
   const isProd = process.env.NODE_ENV === "production";
-  const apiOrigin = extractOrigin(process.env.NEXT_PUBLIC_API_URL);
+  const apiOrigin = extractOrigin(getServerApiUrl());
   const microreactOrigin = extractOrigin(process.env.MICROREACT_URL);
 
   const scriptSrc = isProd
