@@ -1,74 +1,38 @@
 "use client";
 
+import React, { useState } from "react";
 import { useDispatch } from "react-redux";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { section_btn, label_class } from "@/styles/tailwind_classes";
+import Message from "@/components/common/Message";
+import Modal from "@/components/common/Modal";
 import { baseUrl } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import {
-  section_btn,
-  label_class,
-} from "@/styles/tailwind_classes";
-import Message from "@/components/common/Message";
+import { formatApiError } from "@/utils/formatApiError";
+import { ensureGzipped, uploadWithProgress } from "@/utils/uploadFile";
 import { apiSlice } from "@/redux/api/apiSlice";
+import { SAMPLES_ENDPOINTS } from "@/redux/services/samples/samplesEndpoints";
 import { ADMIN_ENDPOINTS } from "@/redux/services/admin/adminEndpoints";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import Modal from "@/components/common/Modal";
 
-const ensureGzipped = async (file: File): Promise<File> => {
-  if (file.name.endsWith(".gz")) return file;
-  const stream = file.stream().pipeThrough(new CompressionStream("gzip"));
-  const blob = await new Response(stream).blob();
-  return new File([blob], `${file.name}.gz`, { type: "application/gzip" });
-};
-
-const uploadWithProgress = (
-  url: string,
-  lang: string,
-  formData: FormData,
-  onProgress: (percent: number) => void,
-): Promise<unknown> => {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open("PUT", url, true);
-    xhr.withCredentials = true;
-    xhr.setRequestHeader("Accept-Language", lang);
-
-    xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable) {
-        onProgress(Math.round((event.loaded / event.total) * 100));
-      }
-    };
-
-    xhr.onload = () => {
-      let data: unknown = null;
-      try {
-        data = JSON.parse(xhr.responseText);
-      } catch {
-        data = xhr.responseText;
-      }
-      if (xhr.status >= 200 && xhr.status < 300) {
-        resolve(data);
-      } else {
-        reject({ status: xhr.status, data });
-      }
-    };
-
-    xhr.onerror = () => reject({ status: "FETCH_ERROR", data: null });
-
-    xhr.send(formData);
-  });
-};
-
-const AdminUploadFormModal: React.FC<{
+interface SampleUploadModalProps {
   open: boolean;
   onClose: () => void;
-  errorsDict: Record<string, string>;
+  scope: "user" | "admin";
   sample: SampleResponse | null;
-}> = ({ open, onClose, errorsDict, sample }) => {
+  errorsDict: Record<string, string>;
+}
+
+const SampleUploadModal: React.FC<SampleUploadModalProps> = ({
+  open,
+  onClose,
+  scope,
+  sample,
+  errorsDict,
+}) => {
   const lang = useLanguage();
   const {
     dictionary: { Account: AccountDict },
@@ -119,8 +83,10 @@ const AdminUploadFormModal: React.FC<{
 
       setPhase("uploading");
       setProgress(0);
+      const endpoint =
+        scope === "admin" ? ADMIN_ENDPOINTS.SAMPLES : SAMPLES_ENDPOINTS.DEFAULT;
       await uploadWithProgress(
-        `${baseUrl}${ADMIN_ENDPOINTS.SAMPLES}/${sample.id}/upload`,
+        `${baseUrl}${endpoint}/${sample.id}/upload`,
         lang,
         formData,
         setProgress,
@@ -135,7 +101,7 @@ const AdminUploadFormModal: React.FC<{
       setFiles({ fastq1: null, fastq2: null, fasta: null });
       onClose();
     } catch (err) {
-      setError(handleError(err as any));
+      setError(handleError(err));
     } finally {
       setPhase("idle");
     }
@@ -179,6 +145,8 @@ const AdminUploadFormModal: React.FC<{
     </div>
   );
 
+  const errorMessage = error ? formatApiError(error, errorsDict) : undefined;
+
   return (
     <Modal
       open={open}
@@ -193,7 +161,9 @@ const AdminUploadFormModal: React.FC<{
         </div>
 
         {phase === "compressing" && (
-          <p className="mt-4 text-sm text-muted-foreground">{dict.compressing}</p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            {dict.compressing}
+          </p>
         )}
 
         {phase === "uploading" && (
@@ -211,12 +181,9 @@ const AdminUploadFormModal: React.FC<{
           </div>
         )}
 
-        {error && (
+        {errorMessage && (
           <div className="mt-4">
-            <Message
-              msg={error === "internalServer" ? errorsDict[error] : error}
-              type="error"
-            />
+            <Message msg={errorMessage} type="error" />
           </div>
         )}
 
@@ -243,4 +210,4 @@ const AdminUploadFormModal: React.FC<{
   );
 };
 
-export default AdminUploadFormModal;
+export default SampleUploadModal;

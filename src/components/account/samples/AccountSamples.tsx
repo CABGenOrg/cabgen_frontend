@@ -2,39 +2,37 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Upload, Pencil, Trash2, Dna, Eye, Download } from "lucide-react";
-import { createColumnHelper } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
 import SearchInput from "@/components/forms/SearchInput";
 import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
 import IconButton from "@/components/common/IconButton";
-import Message from "@/components/common/Message";
 import UploadTableModal from "@/components/common/UploadTableModal";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { toast } from "@/hooks/use-toast";
 import { saveBlob } from "@/utils/downloadFile";
+import { formatApiError } from "@/utils/formatApiError";
 import {
   useGetSamplesQuery,
   useDownloadTemplateMutation,
   useDeleteSampleMutation,
   useCreateSamplesFromTableMutation,
+  type SampleResponse,
 } from "@/redux/services/samples/samplesService";
-import type { SampleResponse } from "@/redux/services/samples/samplesService";
 import SampleFormModal from "./SampleFormModal";
-import UploadFormModal from "./UploadFormModal";
-import AccountSampleModal from "../AccountSampleModal";
+import SampleUploadModal from "./SampleUploadModal";
+import SampleDetailModal from "./SampleDetailModal";
+import { createSampleColumns } from "./sampleColumns";
 
-const columnHelper = createColumnHelper<SampleResponse>();
-
-const AccountSequences = () => {
+const AccountSamples = () => {
   const lang = useLanguage();
   const {
     dictionary: { Account: AccountDict, Errors },
   } = getTranslateClient(lang);
   const dict = AccountDict.sequences;
+  const activeValues = AccountDict.admin.activeValues;
 
   const [modal, setModal] = useState<{
     type: "add" | "edit" | "upload" | "delete" | "viewSample" | "table" | null;
@@ -69,10 +67,8 @@ const AccountSequences = () => {
   }, [loadingSamples, data.length, page, totalPages]);
 
   const [createSamplesFromTable] = useCreateSamplesFromTableMutation();
-  const [
-    downloadTemplate,
-    { isLoading: downloadingTemplate },
-  ] = useDownloadTemplateMutation();
+  const [downloadTemplate, { isLoading: downloadingTemplate }] =
+    useDownloadTemplateMutation();
 
   const handleDownloadTemplate = async () => {
     try {
@@ -99,115 +95,40 @@ const AccountSequences = () => {
     } catch {}
   };
 
-  const activeValues = AccountDict.admin.activeValues;
   const columns = useMemo(
-    () => [
-      columnHelper.accessor("origin_code", {
-        header: dict.originCode,
-        size: 110,
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("in_network", {
-        header: dict.network,
-        size: 85,
-        meta: { responsive: "hidden sm:table-cell" },
-        cell: (info) => {
-          const inNetwork = info.getValue();
-          return (
-            <Badge variant={inNetwork ? "done" : "failed"}>
-              {inNetwork
-                ? activeValues.yes
-                : activeValues.no
-              }
-            </Badge>
-          );
-        },
-      }),
-      columnHelper.accessor("microorganism", {
-        header: dict.microorganism,
-        size: 130,
-        meta: { responsive: "hidden sm:table-cell" },
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("origin", {
-        header: dict.origin,
-        size: 100,
-        meta: { responsive: "hidden md:table-cell" },
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("sample_source", {
-        header: dict.sampleSource,
-        size: 100,
-        meta: { responsive: "hidden md:table-cell" },
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("fastq1", {
-        header: dict.fastq1,
-        size: 85,
-        meta: { responsive: "hidden 2xl:table-cell" },
-        cell: (info) => {
-          const v = info.getValue() || "";
-          return <span title={v} className="line-clamp-2 sm:truncate sm:block">{v.split("/").pop() || "-"}</span>;
-        },
-      }),
-      columnHelper.accessor("fastq2", {
-        header: dict.fastq2,
-        size: 85,
-        meta: { responsive: "hidden 2xl:table-cell" },
-        cell: (info) => {
-          const v = info.getValue() || "";
-          return <span title={v} className="line-clamp-2 sm:truncate sm:block">{v.split("/").pop() || "-"}</span>;
-        },
-      }),
-      columnHelper.accessor("fasta", {
-        header: dict.fasta,
-        size: 85,
-        meta: { responsive: "hidden 2xl:table-cell" },
-        cell: (info) => {
-          const v = info.getValue() || "";
-          return <span title={v} className="line-clamp-2 sm:truncate sm:block">{v.split("/").pop() || "-"}</span>;
-        },
-      }),
-      columnHelper.display({
-        id: "actions",
-        header: dict.actions,
-        size: 100,
-        cell: (info) => (
+    () =>
+      createSampleColumns({
+        seqDict: dict,
+        activeValues,
+        networkHeader: dict.network,
+        actionsHeader: dict.actions,
+        renderActions: (sample) => (
           <div className="flex items-center gap-1.5">
             <IconButton
               variant="primary"
               label={dict.uploadSequences}
               icon={<Upload size={18} />}
-              onClick={() =>
-                setModal({ type: "upload", sample: info.row.original })
-              }
+              onClick={() => setModal({ type: "upload", sample })}
             />
             <IconButton
               label={dict.view}
               icon={<Eye size={18} />}
-              onClick={() =>
-                setModal({ type: "viewSample", sample: info.row.original })
-              }
+              onClick={() => setModal({ type: "viewSample", sample })}
             />
             <IconButton
               label={dict.edit}
               icon={<Pencil size={18} />}
-              onClick={() =>
-                setModal({ type: "edit", sample: info.row.original })
-              }
+              onClick={() => setModal({ type: "edit", sample })}
             />
             <IconButton
               variant="danger"
               label={dict.delete}
               icon={<Trash2 size={18} />}
-              onClick={() =>
-                setModal({ type: "delete", sample: info.row.original })
-              }
+              onClick={() => setModal({ type: "delete", sample })}
             />
           </div>
         ),
       }),
-    ],
     [dict, activeValues],
   );
 
@@ -261,40 +182,28 @@ const AccountSequences = () => {
         onPageChange={setPage}
       />
 
-      {modal.type === "add" && (
+      {(modal.type === "add" || modal.type === "edit") && (
         <SampleFormModal
           open
           onClose={closeModal}
-          lang={lang}
-          dict={dict}
+          scope="user"
           errorsDict={Errors}
-        />
-      )}
-
-      {modal.type === "edit" && (
-        <SampleFormModal
-          open
-          onClose={closeModal}
-          lang={lang}
-          dict={dict}
-          errorsDict={Errors}
-          initial={modal.sample}
+          initial={modal.type === "edit" ? modal.sample : undefined}
         />
       )}
 
       {modal.type === "upload" && (
-        <UploadFormModal
+        <SampleUploadModal
           open
           onClose={closeModal}
-          lang={lang}
-          dict={dict}
+          scope="user"
           errorsDict={Errors}
           sample={modal.sample ?? null}
         />
       )}
 
       {modal.type === "viewSample" && modal.sample && (
-        <AccountSampleModal
+        <SampleDetailModal
           open
           onClose={closeModal}
           sample={modal.sample}
@@ -325,11 +234,7 @@ const AccountSequences = () => {
         entityName={modal.sample?.origin_code ?? ""}
         onDelete={handleDelete}
         deleting={deleting}
-        error={
-          typeof deleteError === "string" && deleteError === "internalServer"
-            ? Errors[deleteError]
-            : String(deleteError)
-        }
+        error={formatApiError(deleteError, Errors)}
         dict={{
           delete: dict.delete,
           cancel: dict.cancel,
@@ -340,4 +245,4 @@ const AccountSequences = () => {
   );
 };
 
-export default AccountSequences;
+export default AccountSamples;

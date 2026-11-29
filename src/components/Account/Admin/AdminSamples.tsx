@@ -2,34 +2,34 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Dna, Pencil, Trash2, Upload, Eye, Download } from "lucide-react";
-import { createColumnHelper } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
 import SearchInput from "@/components/forms/SearchInput";
 import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
 import IconButton from "@/components/common/IconButton";
-import Message from "@/components/common/Message";
 import UploadTableModal from "@/components/common/UploadTableModal";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { toast } from "@/hooks/use-toast";
 import { saveBlob } from "@/utils/downloadFile";
+import { formatApiError } from "@/utils/formatApiError";
+import { sortOptionsByLabel } from "@/utils/formatters";
 import {
   useGetAdminSamplesQuery,
   useDownloadAdminTemplateMutation,
   useDeleteAdminSampleMutation,
   useCreateAdminSamplesFromTableMutation,
 } from "@/redux/services/admin/adminSamplesService";
-import { useGetSamplesQuery } from "@/redux/services/samples/samplesService";
+import {
+  useGetSamplesQuery,
+  type SampleResponse,
+} from "@/redux/services/samples/samplesService";
 import { useGetUsersQuery } from "@/redux/services/admin/adminUsersService";
-import type { SampleResponse } from "@/redux/services/samples/samplesService";
-import AdminSampleModal from "./AdminSampleModal";
-import AdminUploadFormModal from "./AdminUploadFormModal";
-import AccountSampleModal from "../AccountSampleModal";
-
-const columnHelper = createColumnHelper<SampleResponse>();
+import SampleFormModal from "@/components/account/samples/SampleFormModal";
+import SampleUploadModal from "@/components/account/samples/SampleUploadModal";
+import SampleDetailModal from "@/components/account/samples/SampleDetailModal";
+import { createSampleColumns } from "@/components/account/samples/sampleColumns";
 
 const AdminSamples = () => {
   const lang = useLanguage();
@@ -60,13 +60,10 @@ const AdminSamples = () => {
     refetch: refetchSearch,
   } = useGetSamplesQuery(
     { input: debouncedSearch, lang, page },
-    {
-      skip: !debouncedSearch,
-    },
+    { skip: !debouncedSearch },
   );
-  const fullData = fullPaged?.data ?? [];
-  const searchData = searchPaged?.data ?? [];
-  const data = debouncedSearch ? searchData : fullData;
+
+  const data = (debouncedSearch ? searchPaged : fullPaged)?.data ?? [];
   const totalPages =
     (debouncedSearch ? searchPaged : fullPaged)?.total_pages ?? 1;
   const tableLoading = debouncedSearch ? searchLoading : loadingSamples;
@@ -84,22 +81,17 @@ const AdminSamples = () => {
   }, [tableLoading, data.length, page, totalPages]);
 
   const { data: usersPaged } = useGetUsersQuery({ input: "" });
-  const users = usersPaged?.data;
   const userOptions = useMemo(
     () =>
-      (users ?? [])
-        .map((u) => ({ value: u.id, label: u.name }))
-        .sort((a, b) =>
-          a.label.localeCompare(b.label, undefined, { sensitivity: "base" }),
-        ),
-    [users],
+      sortOptionsByLabel(
+        (usersPaged?.data ?? []).map((u) => ({ value: u.id, label: u.name })),
+      ),
+    [usersPaged?.data],
   );
 
   const [createAdminSamplesFromTable] = useCreateAdminSamplesFromTableMutation();
-  const [
-    downloadTemplate,
-    { isLoading: downloadingTemplate },
-  ] = useDownloadAdminTemplateMutation();
+  const [downloadTemplate, { isLoading: downloadingTemplate }] =
+    useDownloadAdminTemplateMutation();
 
   const handleDownloadTemplate = async () => {
     try {
@@ -127,111 +119,40 @@ const AdminSamples = () => {
   };
 
   const columns = useMemo(
-    () => [
-      columnHelper.accessor("origin_code", {
-        header: seqDict.originCode,
-        size: 110,
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("in_network", {
-        header: adminDict.network,
-        size: 85,
-        meta: { responsive: "hidden sm:table-cell" },
-        cell: (info) => {
-          const inNetwork = info.getValue();
-          return (
-            <Badge variant={inNetwork ? "done" : "failed"}>
-              {inNetwork ? adminDict.activeValues.yes : adminDict.activeValues.no}
-            </Badge>
-          );
-        },
-      }),
-      columnHelper.accessor("user", {
-        header: adminDict.user,
-        size: 120,
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("microorganism", {
-        header: seqDict.microorganism,
-        size: 130,
-        meta: { responsive: "hidden sm:table-cell" },
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("origin", {
-        header: seqDict.origin,
-        size: 100,
-        meta: { responsive: "hidden md:table-cell" },
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("sample_source", {
-        header: seqDict.sampleSource,
-        size: 100,
-        meta: { responsive: "hidden md:table-cell" },
-        cell: (info) => <span title={info.getValue() || ""} className="line-clamp-2 sm:truncate sm:block">{info.getValue() || "-"}</span>,
-      }),
-      columnHelper.accessor("fastq1", {
-        header: seqDict.fastq1,
-        size: 85,
-        meta: { responsive: "hidden 2xl:table-cell" },
-        cell: (info) => {
-          const v = info.getValue() || "";
-          return <span title={v} className="line-clamp-2 sm:truncate sm:block">{v.split("/").pop() || "-"}</span>;
-        },
-      }),
-      columnHelper.accessor("fastq2", {
-        header: seqDict.fastq2,
-        size: 85,
-        meta: { responsive: "hidden 2xl:table-cell" },
-        cell: (info) => {
-          const v = info.getValue() || "";
-          return <span title={v} className="line-clamp-2 sm:truncate sm:block">{v.split("/").pop() || "-"}</span>;
-        },
-      }),
-      columnHelper.accessor("fasta", {
-        header: seqDict.fasta,
-        size: 85,
-        meta: { responsive: "hidden 2xl:table-cell" },
-        cell: (info) => {
-          const v = info.getValue() || "";
-          return <span title={v} className="line-clamp-2 sm:truncate sm:block">{v.split("/").pop() || "-"}</span>;
-        },
-      }),
-      columnHelper.display({
-        id: "actions",
-        header: adminDict.actions,
-        size: 100,
-        cell: (info) => (
+    () =>
+      createSampleColumns({
+        seqDict,
+        activeValues: adminDict.activeValues,
+        networkHeader: adminDict.network,
+        actionsHeader: adminDict.actions,
+        userHeader: adminDict.user,
+        renderActions: (sample) => (
           <div className="flex items-center gap-1.5">
             <IconButton
               variant="primary"
               label={seqDict.uploadSequences}
               icon={<Upload size={18} />}
-              onClick={() =>
-                setModal({ type: "upload", sample: info.row.original })
-              }
+              onClick={() => setModal({ type: "upload", sample })}
             />
             <IconButton
               label={seqDict.view}
               icon={<Eye size={18} />}
-              onClick={() =>
-                setModal({ type: "viewSample", sample: info.row.original })
-              }
+              onClick={() => setModal({ type: "viewSample", sample })}
             />
             <IconButton
               label={adminDict.edit}
               icon={<Pencil size={18} />}
-              onClick={() => setModal({ type: "edit", sample: info.row.original })}
+              onClick={() => setModal({ type: "edit", sample })}
             />
             <IconButton
               variant="danger"
               label={adminDict.delete}
               icon={<Trash2 size={18} />}
-              onClick={() => setModal({ type: "delete", sample: info.row.original })}
+              onClick={() => setModal({ type: "delete", sample })}
             />
           </div>
         ),
       }),
-    ],
     [adminDict, seqDict],
   );
 
@@ -286,25 +207,27 @@ const AdminSamples = () => {
       />
 
       {(modal.type === "add" || modal.type === "edit") && (
-        <AdminSampleModal
+        <SampleFormModal
           open
           onClose={closeModal}
-          initial={modal.sample}
+          scope="admin"
+          initial={modal.type === "edit" ? modal.sample : undefined}
           errorsDict={Errors}
         />
       )}
 
       {modal.type === "upload" && (
-        <AdminUploadFormModal
+        <SampleUploadModal
           open
           onClose={closeModal}
+          scope="admin"
           sample={modal.sample ?? null}
           errorsDict={Errors}
         />
       )}
 
       {modal.type === "viewSample" && modal.sample && (
-        <AccountSampleModal
+        <SampleDetailModal
           open
           onClose={closeModal}
           sample={modal.sample}
@@ -337,11 +260,7 @@ const AdminSamples = () => {
         entityName={modal.sample?.origin_code || ""}
         onDelete={handleDelete}
         deleting={deleting}
-        error={
-          typeof deleteError === "string" && deleteError === "internalServer"
-            ? Errors[deleteError]
-            : String(deleteError)
-        }
+        error={formatApiError(deleteError, Errors)}
         dict={{
           delete: adminDict.delete,
           cancel: adminDict.cancel,

@@ -5,20 +5,14 @@ import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { Badge } from "@/components/ui/badge";
 import Modal from "@/components/common/Modal";
+import { formatDate } from "@/utils/formatters";
+import { translateSentinel } from "@/utils/translateSentinel";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
 
 const formatValue = (value: unknown): string => {
   if (value === undefined || value === null) return "";
   if (Array.isArray(value)) return value.length ? value.join(", ") : "";
   return String(value);
-};
-
-const formatDate = (value: unknown, lang: string): string => {
-  if (!value) return "";
-  const date = new Date(String(value));
-  return isNaN(date.getTime())
-    ? String(value)
-    : date.toLocaleDateString(lang, { timeZone: "UTC" });
 };
 
 const SampleSection: React.FC<{
@@ -34,10 +28,7 @@ const SampleSection: React.FC<{
         {rows.map(({ label, value, variant }) => {
           const formatted = formatValue(value);
           return (
-            <tr
-              key={label}
-              className="border-b border-border last:border-0"
-            >
+            <tr key={label} className="border-b border-border last:border-0">
               <th className="px-4 py-3 text-left font-medium text-muted-foreground sm:whitespace-nowrap bg-muted/50 w-1/3">
                 {label}
               </th>
@@ -64,17 +55,17 @@ const SampleSection: React.FC<{
   </div>
 );
 
-interface AccountSampleModalProps {
+interface SampleDetailModalProps {
   open: boolean;
   onClose: () => void;
   sample: SampleResponse;
 }
 
-const AccountSampleModal = ({
+const SampleDetailModal = ({
   open,
   onClose,
   sample,
-}: AccountSampleModalProps) => {
+}: SampleDetailModalProps) => {
   const lang = useLanguage();
   const {
     dictionary: { Account: AccountDict },
@@ -82,12 +73,6 @@ const AccountSampleModal = ({
   const dict = AccountDict.sequences;
   const detailDict = dict.detail;
   const optionDict = AccountDict.option;
-
-  const translateOther = (
-    value: string | undefined,
-    sentinel: string,
-    translated: string,
-  ): string => (value === sentinel ? translated : (value ?? ""));
 
   return (
     <Modal
@@ -104,9 +89,17 @@ const AccountSampleModal = ({
         title={detailDict.identity}
         rows={[
           { label: dict.originCode, value: sample?.origin_code },
-          { label: dict.collectionDate, value: formatDate(sample?.collection_date, lang) },
+          {
+            label: dict.collectionDate,
+            value: sample?.collection_date
+              ? formatDate(sample.collection_date, lang)
+              : "",
+          },
           { label: dict.runNumber, value: sample?.run_number },
-          { label: dict.runDate, value: formatDate(sample?.run_date, lang) },
+          {
+            label: dict.runDate,
+            value: sample?.run_date ? formatDate(sample.run_date, lang) : "",
+          },
           {
             label: dict.network,
             value: sample?.in_network
@@ -124,7 +117,7 @@ const AccountSampleModal = ({
           { label: dict.sampleSource, value: sample?.sample_source },
           {
             label: dict.microorganism,
-            value: translateOther(
+            value: translateSentinel(
               sample?.microorganism,
               "option.microorganism.other",
               optionDict.microorganism.other,
@@ -132,7 +125,7 @@ const AccountSampleModal = ({
           },
           {
             label: dict.sequencer,
-            value: translateOther(
+            value: translateSentinel(
               sample?.sequencer,
               "option.sequencer.other",
               optionDict.sequencer.other,
@@ -140,7 +133,7 @@ const AccountSampleModal = ({
           },
           {
             label: dict.laboratory,
-            value: translateOther(
+            value: translateSentinel(
               sample?.laboratory,
               "option.laboratory.other",
               optionDict.laboratory.other,
@@ -148,7 +141,7 @@ const AccountSampleModal = ({
           },
           {
             label: dict.healthService,
-            value: translateOther(
+            value: translateSentinel(
               sample?.health_service,
               "option.healthService.other",
               optionDict.healthService.other,
@@ -161,9 +154,21 @@ const AccountSampleModal = ({
         title={detailDict.personalInfo}
         rows={[
           { label: dict.gender, value: sample?.gender },
-          { label: dict.dateOfBirth, value: formatDate(sample?.date_of_birth, lang) },
+          {
+            label: dict.dateOfBirth,
+            value: sample?.date_of_birth
+              ? formatDate(sample.date_of_birth, lang)
+              : "",
+          },
           { label: dict.country, value: sample?.country_code },
-          { label: dict.city, value: translateOther(sample?.city, "Other", optionDict.city.other) },
+          {
+            label: dict.city,
+            value: translateSentinel(
+              sample?.city,
+              "Other",
+              optionDict.city.other,
+            ),
+          },
           { label: dict.originCode, value: sample?.origin_code },
         ]}
       />
@@ -180,4 +185,4 @@ const AccountSampleModal = ({
   );
 };
 
-export default AccountSampleModal;
+export default SampleDetailModal;

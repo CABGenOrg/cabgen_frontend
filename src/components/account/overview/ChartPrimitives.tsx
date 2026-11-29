@@ -1,0 +1,214 @@
+"use client";
+
+import React from "react";
+import {
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+} from "recharts";
+
+export type ChartDatum = { name: string; value: number; fill: string };
+export type DurationDatum = { name: string; avg: number; p95: number };
+export type MonthDatum = { name: string; value: number };
+
+export const STATUS_COLORS: Record<string, string> = {
+  pending: "#FCD34D",
+  running: "#60A5FA",
+  done: "#34D399",
+  failed: "#F87171",
+};
+
+export const TYPE_COLORS = ["#0A6354", "#59A5D8", "#34B290"];
+
+export const BAR_COLORS = [
+  "#0A6354",
+  "#59A5D8",
+  "#34B290",
+  "#F59E0B",
+  "#8B5CF6",
+  "#EC4899",
+  "#14B8A6",
+  "#F97316",
+  "#6366F1",
+  "#84CC16",
+  "#A855F7",
+];
+
+export const ChartCard: React.FC<{
+  title: string;
+  children: React.ReactNode;
+}> = ({ title, children }) => (
+  <div className="bg-card rounded-lg shadow-md border border-border p-5 animate-fade-in-up">
+    <h2 className="text-lg font-semibold text-foreground mb-4">{title}</h2>
+    <div className="h-[300px] md:h-[350px]">{children}</div>
+  </div>
+);
+
+export const DonutChartCard: React.FC<{
+  title: string;
+  data: ChartDatum[];
+  innerRadius?: string | number;
+}> = ({ title, data, innerRadius = "50%" }) => (
+  <ChartCard title={title}>
+    <ResponsiveContainer width="100%" height="100%">
+      <PieChart>
+        <Pie
+          data={data}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          innerRadius={innerRadius}
+          outerRadius="80%"
+          paddingAngle={2}
+          label={({ name, percent }) =>
+            `${name} ${(percent * 100).toFixed(0)}%`
+          }
+        >
+          {data.map((entry, i) => (
+            <Cell key={`cell-${i}`} fill={entry.fill} />
+          ))}
+        </Pie>
+        <Tooltip formatter={(value: number, name: string) => [value, name]} />
+        <Legend iconType="circle" />
+      </PieChart>
+    </ResponsiveContainer>
+  </ChartCard>
+);
+
+export const HorizontalBarChartCard: React.FC<{
+  title: string;
+  data: ChartDatum[];
+  yAxisWidth?: number;
+  countLabel?: string;
+  tickFormatter?: (v: number) => string;
+  tooltipFormatter?: (val: number) => [string | number] | [string | number, string];
+  allowDecimals?: boolean;
+}> = ({
+  title,
+  data,
+  yAxisWidth = 110,
+  countLabel,
+  tickFormatter,
+  tooltipFormatter,
+  allowDecimals = false,
+}) => (
+  <ChartCard title={title}>
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart
+        data={data}
+        layout="vertical"
+        margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="#e5e7eb"
+          horizontal={false}
+        />
+        <XAxis
+          type="number"
+          allowDecimals={allowDecimals}
+          tickFormatter={tickFormatter}
+        />
+        <YAxis
+          dataKey="name"
+          type="category"
+          width={yAxisWidth}
+          tick={{ fontSize: 12 }}
+        />
+        <Tooltip
+          cursor={{ fill: "#f3f4f6" }}
+          formatter={(val: number) =>
+            tooltipFormatter
+              ? tooltipFormatter(val)
+              : [val, countLabel ?? ""]
+          }
+        />
+        <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+          {data.map((entry, i) => (
+            <Cell key={`cell-${i}`} fill={entry.fill} />
+          ))}
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  </ChartCard>
+);
+
+export const DurationBarChartCard: React.FC<{
+  title: string;
+  data: DurationDatum[];
+  avgLabel: string;
+  p95Label: string;
+  fmtMin: (v: number) => string;
+  fmtDur: (v: number) => string;
+}> = ({ title, data, avgLabel, p95Label, fmtMin, fmtDur }) => (
+  <ChartCard title={title}>
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart
+        data={data}
+        layout="vertical"
+        margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="#e5e7eb"
+          horizontal={false}
+        />
+        <XAxis type="number" tickFormatter={(v: number) => fmtMin(v)} />
+        <YAxis dataKey="name" type="category" width={90} tick={{ fontSize: 12 }} />
+        <Tooltip
+          cursor={{ fill: "#f3f4f6" }}
+          formatter={(val: number, name: string) => [
+            fmtDur(Number(val)),
+            name === "avg" ? avgLabel : p95Label,
+          ]}
+        />
+        <Legend
+          formatter={(value: string) =>
+            value === "avg" ? avgLabel : p95Label
+          }
+          iconType="circle"
+        />
+        <Bar dataKey="avg" name="avg" fill="#0A6354" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="p95" name="p95" fill="#F59E0B" radius={[4, 4, 0, 0]} />
+      </BarChart>
+    </ResponsiveContainer>
+  </ChartCard>
+);
+
+export const MonthlyLineChartCard: React.FC<{
+  title: string;
+  data: MonthDatum[];
+  countLabel: string;
+}> = ({ title, data, countLabel }) => (
+  <ChartCard title={title}>
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart
+        data={data}
+        margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+        <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 12 }} />
+        <Tooltip formatter={(val: number) => [val, countLabel]} />
+        <Line
+          type="monotone"
+          dataKey="value"
+          stroke="#0A6354"
+          strokeWidth={2}
+          dot={{ r: 3 }}
+        />
+      </LineChart>
+    </ResponsiveContainer>
+  </ChartCard>
+);
