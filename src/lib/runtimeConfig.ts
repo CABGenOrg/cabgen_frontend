@@ -3,6 +3,9 @@ const readRuntimeEnv = (key: string): string => process.env[key]?.trim() ?? "";
 export const getServerApiUrl = (): string =>
   readRuntimeEnv("API_URL") || readRuntimeEnv("NEXT_PUBLIC_API_URL");
 
+export const getInternalApiUrl = (): string =>
+  readRuntimeEnv("INTERNAL_API_URL") || getServerApiUrl();
+
 export interface PublicRuntimeConfig {
   apiUrl: string;
   officialUrl: string;

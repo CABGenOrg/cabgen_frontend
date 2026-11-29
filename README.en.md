@@ -93,6 +93,7 @@ The API URL (`API_URL` or `NEXT_PUBLIC_API_URL`) and the remaining application s
 ```env
 # Runtime (read by the Next.js server)
 API_URL=                # API URL used by the browser and SSR. E.g.: http://localhost:8080/api (also accepts NEXT_PUBLIC_API_URL)
+INTERNAL_API_URL=       # Optional: internal container-to-container URL for SSR calls on the Docker/Podman network (e.g.: http://api:8080/api). Falls back to API_URL
 BACKEND_MAINTENANCE=    # "true" enables global maintenance mode (middleware)
 BLOCKED_URLS=           # Comma-separated list of blocked URLs (middleware)
 MICROREACT_URL=         # URL of the Microreact dashboard used on the Dashboard page
