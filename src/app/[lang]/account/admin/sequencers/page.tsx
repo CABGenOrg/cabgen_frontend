@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
-import AdminSequencers from "@/components/Account/Admin/AdminSequencers";
+import AdminSequencers from "@/components/account/admin/sequencers/AdminSequencers";
 
 export async function generateMetadata({
   params,

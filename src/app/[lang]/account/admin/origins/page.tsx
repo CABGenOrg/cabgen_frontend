@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
-import AdminOrigins from "@/components/Account/Admin/AdminOrigins";
+import AdminOrigins from "@/components/account/admin/origins/AdminOrigins";
 
 export async function generateMetadata({
   params,

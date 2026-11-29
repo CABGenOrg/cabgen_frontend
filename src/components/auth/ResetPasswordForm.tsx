@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { formatApiError } from "@/utils/formatApiError";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -135,9 +136,7 @@ const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
           <div className="mt-3">
             <Message
               msg={
-                typeof error === "string" && error === "internalServer"
-                  ? Errors[error]
-                  : String(error)
+                formatApiError(error, Errors) ?? ""
               }
               type="error"
             />

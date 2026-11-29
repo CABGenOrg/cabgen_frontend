@@ -11,8 +11,8 @@ import {
   LockIcon,
   Menu,
 } from "lucide-react";
-import { Sidebar, SidebarItem } from "@/components/Account/Sidebar";
-import AdminNav from "@/components/Account/Admin/AdminNav";
+import { Sidebar, SidebarItem } from "@/components/account/Sidebar";
+import AdminNav from "@/components/account/admin/AdminNav";
 import { useAuth } from "@/providers/AuthContext";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";

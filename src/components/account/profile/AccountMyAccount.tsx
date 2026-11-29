@@ -1,0 +1,246 @@
+"use client";
+
+import React, { useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { useForm, SubmitHandler } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { UserCog } from "lucide-react";
+import { Form } from "@/components/ui/form";
+import { section_btn } from "@/styles/tailwind_classes";
+import TextField from "@/components/forms/TextField";
+import SelectField from "@/components/forms/SelectField";
+import Message from "@/components/common/Message";
+import ErrorState from "@/components/common/ErrorState";
+import Loading from "@/components/common/Loading";
+import LoadingButton from "@/components/forms/LoadingButton";
+import { toast } from "@/hooks/use-toast";
+import { useGetCountriesQuery } from "@/redux/services/countries/countriesService";
+import { useGetEnumSelectOptionsQuery } from "@/redux/services/select_options/selectOptionsService";
+import {
+  useGetProfileQuery,
+  useUpdateProfileMutation,
+} from "@/redux/services/users/usersService";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { emptyToNull } from "@/utils/zodHelpers";
+import { getChangedFields } from "@/utils/getChangedFields";
+import { sortOptionsByLabel } from "@/utils/formatters";
+import { formatApiError } from "@/utils/formatApiError";
+import { i18n } from "@/i18n/i18n.config";
+
+const AccountMyAccount = () => {
+  const lang = useLanguage();
+  const router = useRouter();
+  const {
+    dictionary: { Account: AccountDict, Errors },
+  } = getTranslateClient(lang);
+  const dict = AccountDict.myAccount;
+
+  const {
+    data: profile,
+    isLoading: loadingProfile,
+    error: profileError,
+    refetch: refetchProfile,
+  } = useGetProfileQuery();
+  const { data: countries } = useGetCountriesQuery(lang);
+  const { data: enumOptions } = useGetEnumSelectOptionsQuery(lang);
+
+  const [updateProfile, { isLoading: updating, error: updateError }] =
+    useUpdateProfileMutation();
+
+  const countryOptions = useMemo(
+    () => sortOptionsByLabel(countries ?? []),
+    [countries],
+  );
+  const languageOptions = enumOptions?.languages ?? [];
+
+  const profileSchema = z.object({
+    name: emptyToNull,
+    username: emptyToNull,
+    country_code: emptyToNull,
+    institution: emptyToNull,
+    role: emptyToNull,
+    interest: emptyToNull,
+    language: emptyToNull,
+  });
+
+  type ProfileFormData = z.infer<typeof profileSchema>;
+
+  const profileValues = useMemo(() => {
+    if (!profile) return undefined;
+    return {
+      name: profile.name ?? "",
+      username: profile.username ?? "",
+      country_code: profile.country_code ?? "",
+      institution: profile.institution ?? "",
+      role: profile.role ?? "",
+      interest: profile.interest ?? "",
+      language: profile.language ?? "",
+    };
+  }, [profile]);
+
+  const form = useForm<ProfileFormData>({
+    resolver: zodResolver(profileSchema),
+    values: profileValues,
+  });
+
+  const onSubmit: SubmitHandler<ProfileFormData> = async (data) => {
+    try {
+      const changed = getChangedFields(
+        profileValues ?? ({} as ProfileFormData),
+        data,
+      );
+      if (Object.keys(changed).length === 0) return;
+      await updateProfile(changed as Record<string, string | null>).unwrap();
+      const newLang = data.language;
+      if (newLang && newLang !== lang) {
+        document.cookie = `NEXT_LOCALE=${newLang}; path=/; max-age=31536000`;
+        router.replace(
+          newLang === i18n.defaultLocale
+            ? "/account/my-account"
+            : `/${newLang}/account/my-account`,
+        );
+        router.refresh();
+        return;
+      }
+      toast({ description: dict.saveSuccess });
+    } catch {}
+  };
+
+  if (loadingProfile || !countries || !enumOptions) {
+    return (
+      <div className="flex justify-center py-16">
+        <Loading />
+      </div>
+    );
+  }
+
+  if (profileError) {
+    return (
+      <ErrorState
+        title={Errors.loadErrorTitle}
+        description={Errors.loadErrorDescription}
+        retryLabel={Errors.retry}
+        onRetry={refetchProfile}
+      />
+    );
+  }
+
+  const roleBadge =
+    profile?.user_role === "Admin"
+      ? "bg-blue-100 text-blue-700"
+      : profile?.user_role === "Collaborator"
+        ? "bg-green-100 text-green-700"
+        : "bg-cabgen-100/20 text-cabgen-700 dark:text-cabgen-300";
+
+  const roleLabel =
+    profile?.user_role === "Admin"
+      ? dict.roleAdmin
+      : profile?.user_role === "Collaborator"
+        ? dict.roleCollaborator
+        : (profile?.user_role ?? "");
+
+  const errorMessage = formatApiError(updateError, Errors);
+
+  return (
+    <div className="max-w-2xl mx-auto">
+      <h1 className="text-2xl font-semibold mb-5 flex items-center gap-2">
+        <UserCog className="text-cabgen-400" size={24} />
+        <span className="bg-gradient-to-r from-cabgen-700 to-cabgen-400 bg-clip-text text-transparent">
+          {dict.title}
+        </span>
+      </h1>
+
+      {profile && (
+        <div className="bg-card rounded-lg shadow-md border border-border p-6 mb-6">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <span className="text-sm text-muted-foreground">{dict.email}</span>
+              <p className="font-medium">{profile.email}</p>
+            </div>
+            <div>
+              <span className="text-sm text-muted-foreground">{dict.role}</span>
+              <p>
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded-full text-base font-medium ${roleBadge}`}
+                >
+                  {roleLabel}
+                </span>
+              </p>
+            </div>
+            <div>
+              <span className="text-sm text-muted-foreground">
+                {dict.network}
+              </span>
+              <p>
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded-full text-base font-medium ${
+                    profile.is_part_of_network
+                      ? "bg-green-100 text-green-700"
+                      : "bg-red-100 text-red-700"
+                  }`}
+                >
+                  {profile.is_part_of_network
+                    ? AccountDict.admin.activeValues.yes
+                    : AccountDict.admin.activeValues.no}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="bg-card rounded-lg shadow-md border border-border p-6">
+        <h2 className="text-lg font-medium mb-4">{dict.editProfile}</h2>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)}>
+            <div className="grid sm:grid-cols-2 grid-cols-1 gap-x-6 gap-y-4">
+              <TextField name="name" label={dict.name} form={form} />
+              <TextField name="username" label={dict.username} form={form} />
+              <SelectField
+                name="country_code"
+                label={dict.country}
+                form={form}
+                options={countryOptions}
+                placeholder={dict.selectPlaceholder}
+              />
+              <TextField
+                name="institution"
+                label={dict.institution}
+                form={form}
+              />
+              <TextField name="role" label={dict.position} form={form} />
+              <TextField name="interest" label={dict.interest} form={form} />
+              <SelectField
+                name="language"
+                label={dict.language}
+                form={form}
+                options={languageOptions}
+                placeholder={dict.selectPlaceholder}
+              />
+            </div>
+
+            {errorMessage && (
+              <div className="mt-4">
+                <Message msg={errorMessage} type="error" />
+              </div>
+            )}
+
+            <div className="flex justify-end mt-6">
+              <LoadingButton
+                type="submit"
+                className={section_btn}
+                loading={updating}
+              >
+                {dict.save}
+              </LoadingButton>
+            </div>
+          </form>
+        </Form>
+      </div>
+    </div>
+  );
+};
+
+export default AccountMyAccount;

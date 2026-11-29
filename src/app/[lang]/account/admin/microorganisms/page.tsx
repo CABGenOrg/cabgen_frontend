@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale } from "@/i18n/i18n.config";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
-import AdminMicroorganisms from "@/components/Account/Admin/AdminMicroorganisms";
+import AdminMicroorganisms from "@/components/account/admin/microorganisms/AdminMicroorganisms";
 
 export async function generateMetadata({
   params,

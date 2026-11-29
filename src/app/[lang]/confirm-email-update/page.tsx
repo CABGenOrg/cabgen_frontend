@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { formatApiError } from "@/utils/formatApiError";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useConfirmEmailUpdateMutation } from "@/redux/services/users/usersService";
@@ -59,9 +60,7 @@ const ConfirmEmailUpdate = () => {
               msg={
                 !token
                   ? dict.confirmEmailError
-                  : typeof error === "string" && error === "internalServer"
-                    ? Errors[error]
-                    : String(error)
+                  : formatApiError(error, Errors) ?? ""
               }
               type="error"
             />

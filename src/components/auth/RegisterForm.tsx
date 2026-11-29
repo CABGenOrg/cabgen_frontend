@@ -4,36 +4,21 @@ import React from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  section_btn,
-  input_class,
-  label_class,
-} from "@/styles/tailwind_classes";
+import { section_btn } from "@/styles/tailwind_classes";
 import CustomLink from "@/components/common/CustomLink";
 import OptimizedImage from "@/components/common/OptimizedImage";
 import LoadingButton from "@/components/forms/LoadingButton";
+import TextField from "@/components/forms/TextField";
+import SelectField from "@/components/forms/SelectField";
+import BinaryToggleField from "@/components/forms/BinaryToggleField";
+import Message from "@/components/common/Message";
+import { Form } from "@/components/ui/form";
 import { useLanguage } from "@/providers/LanguageContext";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Form,
-  FormItem,
-  FormLabel,
-  FormMessage,
-  FormControl,
-  FormField,
-} from "@/components/ui/form";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { useGetCountriesQuery } from "@/redux/services/countries/countriesService";
 import { useRegisterMutation } from "@/redux/services/auth/authService";
-import Message from "@/components/common/Message";
-import PasswordInput from "@/components/forms/PasswordInput";
+import { formatApiError } from "@/utils/formatApiError";
 import { toast } from "@/hooks/use-toast";
-import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 const RegisterForm = () => {
   const lang = useLanguage();
@@ -105,7 +90,7 @@ const RegisterForm = () => {
   });
 
   const { data: countries = [] } = useGetCountriesQuery(lang);
-  const [register, { data, isLoading, error, isSuccess }] = useRegisterMutation();
+  const [register, { isLoading, error }] = useRegisterMutation();
 
   const onSubmit: SubmitHandler<FormData> = async (registerData) => {
     const { is_part_of_network, ...rest } = registerData;
@@ -118,6 +103,8 @@ const RegisterForm = () => {
       toast({ description: Register.success });
     } catch {}
   };
+
+  const errorMessage = formatApiError(error, Errors);
 
   return (
     <div className="mx-5 py-5 px-3 2xl:w-[40%] lg:w-[60%] md:w-[75%] bg-muted rounded-lg">
@@ -139,258 +126,81 @@ const RegisterForm = () => {
             onSubmit={form.handleSubmit(onSubmit)}
           >
             <div className="grid sm:grid-cols-2 grid-cols-1 gap-x-6 gap-y-4">
-              <FormField
-                control={form.control}
+              <TextField
                 name="name"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.nameField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <input type="text" className={input_class} {...field} />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.nameField}
+                form={form}
+                required
               />
-              <FormField
-                control={form.control}
+              <SelectField
                 name="country_code"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.countryField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        value={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="text-foreground focus-visible:ring-2 focus-visible:ring-cabgen-200 focus-visible:outline-none 2xl:text-lg sm:text-base">
-                            <SelectValue
-                              placeholder={Register.countryFieldLabel}
-                              className={input_class}
-                            />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className={input_class}>
-                          {countries.map(({ value, label }) => (
-                            <SelectItem key={value} value={value}>
-                              {label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.countryField}
+                form={form}
+                options={countries}
+                placeholder={Register.countryFieldLabel}
+                required
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="username"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.usernameField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <input type="text" className={input_class} {...field} />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.usernameField}
+                form={form}
+                required
               />
-              <FormField
-                control={form.control}
+              <BinaryToggleField
                 name="is_part_of_network"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.networkField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <div
-                          role="group"
-                          className="inline-flex rounded-md border border-border overflow-hidden"
-                        >
-                          <button
-                            type="button"
-                            aria-pressed={field.value === "yes"}
-                            onClick={() => field.onChange("yes")}
-                            className={`px-5 py-2 text-base transition-colors ${
-                              field.value === "yes"
-                                ? "bg-cabgen-200 text-white"
-                                : "bg-card text-foreground hover:bg-accent"
-                            }`}
-                          >
-                            {Register.networkYes}
-                          </button>
-                          <button
-                            type="button"
-                            aria-pressed={field.value === "no"}
-                            onClick={() => field.onChange("no")}
-                            className={`px-5 py-2 text-base border-l border-border transition-colors ${
-                              field.value === "no"
-                                ? "bg-cabgen-200 text-white"
-                                : "bg-card text-foreground hover:bg-accent"
-                            }`}
-                          >
-                            {Register.networkNo}
-                          </button>
-                        </div>
-                      </FormControl>
-                      <p className="text-xs text-muted-foreground">
-                        {Register.networkHint}
-                      </p>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.networkField}
+                form={form}
+                yesLabel={Register.networkYes}
+                noLabel={Register.networkNo}
+                hint={Register.networkHint}
+                required
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="interest"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.interestField}
-                      </FormLabel>
-                      <FormControl>
-                        <input type="text" className={input_class} {...field} />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.interestField}
+                form={form}
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="institution"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.institutionField}
-                      </FormLabel>
-                      <FormControl>
-                        <input type="text" className={input_class} {...field} />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.institutionField}
+                form={form}
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="email"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.emailField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <input
-                          type="email"
-                          className={input_class}
-                          autoComplete="email"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.emailField}
+                form={form}
+                type="email"
+                autoComplete="email"
+                required
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="confirm_email"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.confirmEmailField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <input
-                          type="email"
-                          className={input_class}
-                          autoComplete="email"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.confirmEmailField}
+                form={form}
+                type="email"
+                autoComplete="email"
+                required
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="password"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.passwordField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <PasswordInput field={field} autoComplete="new-password" />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.passwordField}
+                form={form}
+                type="password"
+                autoComplete="new-password"
+                required
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="confirm_password"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.confirmPasswordField}
-                        <span className="text-red-500 ml-0.5">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <PasswordInput field={field} autoComplete="new-password" />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.confirmPasswordField}
+                form={form}
+                type="password"
+                autoComplete="new-password"
+                required
               />
-              <FormField
-                control={form.control}
+              <TextField
                 name="role"
-                render={({ field }) => {
-                  return (
-                    <FormItem>
-                      <FormLabel className={label_class}>
-                        {Register.roleField}
-                      </FormLabel>
-                      <FormControl>
-                        <input type="text" className={input_class} {...field} />
-                      </FormControl>
-                      <FormMessage className="text-red-600" />
-                    </FormItem>
-                  );
-                }}
+                label={Register.roleField}
+                form={form}
               />
             </div>
             <div className="flex justify-center items-center mt-6">
@@ -412,16 +222,7 @@ const RegisterForm = () => {
                   {Register.formFooter2}
                 </CustomLink>
               </p>
-              {error && (
-                <Message
-                  msg={
-                    typeof error === "string" && error === "internalServer"
-                      ? Errors[error]
-                      : String(error)
-                  }
-                  type="error"
-                />
-              )}
+              {errorMessage && <Message msg={errorMessage} type="error" />}
             </div>
           </form>
         </Form>
