@@ -15,24 +15,36 @@ const localePrefixRegex = new RegExp(
   `^/(${nonDefaultLocales.join("|")})(?=/|$)`,
 );
 
+const escapeRegex = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+let cachedRaw = "";
+let cachedRegex: RegExp | null = null;
+
+const getBlockedRegex = (raw: string): RegExp | null => {
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    const patterns = raw
+      .split(",")
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map(escapeRegex);
+    cachedRegex = patterns.length > 0 ? new RegExp(patterns.join("|"), "i") : null;
+  }
+  return cachedRegex;
+};
+
 const blockedURLsMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
   return async (request: NextRequest, _next: NextFetchEvent) => {
     const blockedURLs = process.env.BLOCKED_URLS || "";
+    const regex = getBlockedRegex(blockedURLs);
 
-    if (blockedURLs) {
-      const patterns = blockedURLs
-        .split(",")
-        .map((p) => p.trim())
-        .filter(Boolean);
+    if (regex) {
+      const pathWithoutLocale =
+        request.nextUrl.pathname.replace(localePrefixRegex, "") || "/";
 
-      if (patterns.length > 0) {
-        const regex = new RegExp(patterns.join("|"), "i");
-        const pathWithoutLocale =
-          request.nextUrl.pathname.replace(localePrefixRegex, "") || "/";
-
-        if (regex.test(pathWithoutLocale)) {
-          return NextResponse.redirect(buildURLWithLanguage(request, "/"));
-        }
+      if (regex.test(pathWithoutLocale)) {
+        return NextResponse.redirect(buildURLWithLanguage(request, "/"));
       }
     }
 

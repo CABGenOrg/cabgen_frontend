@@ -12,8 +12,9 @@ const middlewares = [
   maintenanceMiddleware,
   languageMiddleware,
 ];
-const middleware = chain(middlewares);
-export default middleware;
+
+export const proxy = chain(middlewares);
+export default proxy;
 
 export const config = {
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],

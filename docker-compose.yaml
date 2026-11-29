@@ -7,6 +7,14 @@ services:
     restart: unless-stopped
     env_file:
       .env
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1001,gid=1001
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     networks:
       - proxy-network
     labels:
