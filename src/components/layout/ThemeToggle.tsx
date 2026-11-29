@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { useLanguage } from "@/providers/LanguageContext";
+
+const emptySubscribe = () => () => {};
 
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
@@ -12,9 +14,11 @@ const ThemeToggle = () => {
   const {
     dictionary: { General },
   } = getTranslateClient(lang);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
     return <span className="h-9 w-9" aria-hidden="true" />;

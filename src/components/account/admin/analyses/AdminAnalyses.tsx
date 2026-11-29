@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Search, Eye, Pencil, Trash2, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -78,11 +78,6 @@ const AdminAnalyses = () => {
   const data = useMemo(() => paged?.data ?? [], [paged]);
   const totalPages = paged?.total_pages ?? 1;
 
-  useEffect(() => {
-    if (!loadingAnalyses && data.length === 0 && page > totalPages)
-      setPage(Math.max(1, totalPages));
-  }, [loadingAnalyses, data.length, page, totalPages]);
-
   const { data: userSelectOptions } = useGetUsernamesQuery();
   const usernameOptions = [
     { label: analysisDict.filterAll, value: ALL_USERNAME },
@@ -94,6 +89,7 @@ const AdminAnalyses = () => {
   const handleDelete = async () => {
     try {
       await deleteAnalysis(modal.analysis?.id ?? "").unwrap();
+      if (data.length === 1 && page > 1) setPage((p) => p - 1);
       closeModal();
     } catch {}
   };

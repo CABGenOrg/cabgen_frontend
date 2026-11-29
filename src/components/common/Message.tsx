@@ -27,17 +27,19 @@ const Message = ({
   type: MsgTypes;
   timeout?: boolean;
 }) => {
-  const [messageStyle, setMessageStyle] = useState(msgTypesStyles[type]);
+  const currentKey = `${type}:${msg}`;
+  const [dismissedKey, setDismissedKey] = useState<string | null>(null);
 
   useEffect(() => {
-    setMessageStyle(msgTypesStyles[type]);
-    if (timeout) {
-      const id = setTimeout(() => {
-        setMessageStyle(msgTypesStyles.hidden);
-      }, MSG_DURATION);
-      return () => clearTimeout(id);
-    }
-  }, [msg, type, timeout]);
+    if (!timeout) return;
+    const id = setTimeout(() => {
+      setDismissedKey(currentKey);
+    }, MSG_DURATION);
+    return () => clearTimeout(id);
+  }, [currentKey, timeout]);
+
+  const messageStyle =
+    dismissedKey === currentKey ? msgTypesStyles.hidden : msgTypesStyles[type];
 
   return (
     <div className={messageStyle} role="alert">

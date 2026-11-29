@@ -8,7 +8,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { SmartSelect } from "@/components/forms/SmartSelect";
+import { SmartSelect } from "./SmartSelect";
 import { label_class } from "@/styles/tailwind_classes";
 
 interface SelectFieldProps<TFieldValues extends FieldValues> {

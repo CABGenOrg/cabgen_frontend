@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { formatApiError } from "@/utils/formatApiError";
 import { Users, Pencil, Trash2, Power } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -55,10 +55,6 @@ const AdminUsers = () => {
     setDebouncedSearch(value);
   };
 
-  useEffect(() => {
-    if (!loadingUsers && data.length === 0 && page > totalPages)
-      setPage(Math.max(1, totalPages));
-  }, [loadingUsers, data.length, page, totalPages]);
   const [deleteUser, { isLoading: deleting, error: deleteError }] =
     useDeleteUserMutation();
   const [activateUser, { isLoading: togglingActive }] =
@@ -68,6 +64,7 @@ const AdminUsers = () => {
   const handleDelete = async () => {
     try {
       await deleteUser(modal.user?.id ?? "").unwrap();
+      if (data.length === 1 && page > 1) setPage((p) => p - 1);
       closeModal();
     } catch {}
   };

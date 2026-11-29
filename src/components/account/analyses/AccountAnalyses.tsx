@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Eye, Trash2, Search, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -66,11 +66,6 @@ const AccountAnalyses = () => {
   const data = useMemo(() => paged?.data ?? [], [paged]);
   const totalPages = paged?.total_pages ?? 1;
 
-  useEffect(() => {
-    if (!loadingAnalyses && data.length === 0 && page > totalPages)
-      setPage(Math.max(1, totalPages));
-  }, [loadingAnalyses, data.length, page, totalPages]);
-
   const [deleteAnalysis, { isLoading: deleting, error: deleteError }] =
     useDeleteAnalysisMutation();
 
@@ -80,6 +75,7 @@ const AccountAnalyses = () => {
   const handleDelete = async () => {
     try {
       await deleteAnalysis(modal.analysis?.id ?? "").unwrap();
+      if (data.length === 1 && page > 1) setPage((p) => p - 1);
       closeModal();
     } catch {}
   };

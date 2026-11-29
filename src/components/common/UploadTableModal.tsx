@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Modal from "@/components/common/Modal";
 import Message from "@/components/common/Message";
@@ -41,14 +41,13 @@ const UploadTableModal = ({
   const userOptions = dict.userOptions;
   const needsUser = userOptions !== undefined;
 
-  useEffect(() => {
-    if (open) {
-      setFile(null);
-      setUserId("");
-      setError(null);
-      setSubmitting(false);
-    }
-  }, [open]);
+  const handleClose = () => {
+    setFile(null);
+    setUserId("");
+    setError(null);
+    setSubmitting(false);
+    onClose();
+  };
 
   const validate = (): string | null => {
     if (!file) return dict.required;
@@ -70,7 +69,7 @@ const UploadTableModal = ({
       fd.append("table", file as File);
       if (needsUser) fd.append("user_id", userId);
       await onSubmit(fd);
-      onClose();
+      handleClose();
     } catch (err) {
       const message = typeof err === "string" ? err : "internalServer";
       setError(
@@ -84,7 +83,7 @@ const UploadTableModal = ({
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={dict.title}>
+    <Modal open={open} onClose={handleClose} title={dict.title}>
       <div className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">{dict.hint}</p>
 
@@ -151,7 +150,7 @@ const UploadTableModal = ({
           <Button
             type="button"
             variant="outline"
-            onClick={onClose}
+            onClick={handleClose}
             className="px-6 py-2 text-base"
           >
             {dict.cancel}

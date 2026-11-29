@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Dna, Pencil, Trash2, Upload, Eye, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
@@ -75,11 +75,6 @@ const AdminSamples = () => {
     setDebouncedSearch(value);
   };
 
-  useEffect(() => {
-    if (!tableLoading && data.length === 0 && page > totalPages)
-      setPage(Math.max(1, totalPages));
-  }, [tableLoading, data.length, page, totalPages]);
-
   const { data: usersPaged } = useGetUsersQuery({ input: "" });
   const userOptions = useMemo(
     () =>
@@ -114,6 +109,7 @@ const AdminSamples = () => {
   const handleDelete = async () => {
     try {
       await deleteSample(modal.sample?.id ?? "").unwrap();
+      if (data.length === 1 && page > 1) setPage((p) => p - 1);
       closeModal();
     } catch {}
   };

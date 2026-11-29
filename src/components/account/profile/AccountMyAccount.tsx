@@ -27,6 +27,7 @@ import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { sortOptionsByLabel } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
+import { setLocaleCookie } from "@/utils/cookies";
 import { i18n } from "@/i18n/i18n.config";
 
 const AccountMyAccount = () => {
@@ -95,7 +96,7 @@ const AccountMyAccount = () => {
       await updateProfile(changed as Record<string, string | null>).unwrap();
       const newLang = data.language;
       if (newLang && newLang !== lang) {
-        document.cookie = `NEXT_LOCALE=${newLang}; path=/; max-age=31536000`;
+        setLocaleCookie(newLang);
         router.replace(
           newLang === i18n.defaultLocale
             ? "/account/my-account"

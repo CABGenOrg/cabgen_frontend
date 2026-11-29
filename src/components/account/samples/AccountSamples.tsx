@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Upload, Pencil, Trash2, Dna, Eye, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
@@ -61,11 +61,6 @@ const AccountSamples = () => {
     setDebouncedSearch(value);
   };
 
-  useEffect(() => {
-    if (!loadingSamples && data.length === 0 && page > totalPages)
-      setPage(Math.max(1, totalPages));
-  }, [loadingSamples, data.length, page, totalPages]);
-
   const [createSamplesFromTable] = useCreateSamplesFromTableMutation();
   const [downloadTemplate, { isLoading: downloadingTemplate }] =
     useDownloadTemplateMutation();
@@ -91,6 +86,7 @@ const AccountSamples = () => {
   const handleDelete = async () => {
     try {
       await deleteSample(modal.sample?.id ?? "").unwrap();
+      if (data.length === 1 && page > 1) setPage((p) => p - 1);
       closeModal();
     } catch {}
   };
