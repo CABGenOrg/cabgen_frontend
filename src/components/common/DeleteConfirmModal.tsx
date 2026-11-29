@@ -41,11 +41,9 @@ const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         </p>
       </div>
     </div>
-    <div className="flex justify-end gap-3 mt-6">
-      {error && typeof error === "string" && error !== "undefined" && (
-        <Message msg={error} type="error" />
-      )}
+    <div className="flex items-center justify-end gap-3 mt-6">
       <Button
+        type="button"
         variant="outline"
         onClick={onClose}
         className="px-6 py-2 text-base"
@@ -53,6 +51,7 @@ const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         {dict.cancel}
       </Button>
       <LoadingButton
+        type="button"
         className="bg-red-600 hover:bg-red-700 rounded-lg px-6 py-2 text-base text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2"
         onClick={onDelete}
         loading={deleting}
@@ -60,6 +59,11 @@ const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         {dict.delete}
       </LoadingButton>
     </div>
+    {error && typeof error === "string" && error !== "undefined" && (
+      <div className="mt-4">
+        <Message msg={error} type="error" />
+      </div>
+    )}
   </Modal>
 );
 

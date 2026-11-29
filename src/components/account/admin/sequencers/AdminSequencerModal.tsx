@@ -110,17 +110,6 @@ const AdminSequencerModal: React.FC<{
             </div>
           </div>
 
-          {error && (
-            <div className="mt-4">
-              <Message
-                msg={
-                  formatApiError(error, errorsDict) ?? ""
-                }
-                type="error"
-              />
-            </div>
-          )}
-
           <div className="flex justify-end gap-3 mt-4">
             <Button
               type="button"
@@ -138,6 +127,17 @@ const AdminSequencerModal: React.FC<{
               {isEdit ? dict.save : dict.createSequencer}
             </LoadingButton>
           </div>
+
+          {error && (
+            <div className="mt-4">
+              <Message
+                msg={
+                  formatApiError(error, errorsDict) ?? ""
+                }
+                type="error"
+              />
+            </div>
+          )}
         </form>
       </Form>
     </Modal>

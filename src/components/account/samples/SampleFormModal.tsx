@@ -351,12 +351,6 @@ const SampleFormModalBody: React.FC<SampleFormModalBodyProps> = ({
             />
           </div>
 
-          {errorMessage && (
-            <div className="mt-4">
-              <Message msg={errorMessage} type="error" />
-            </div>
-          )}
-
           <div className="flex justify-end gap-3 mt-4">
             <Button
               type="button"
@@ -374,6 +368,12 @@ const SampleFormModalBody: React.FC<SampleFormModalBodyProps> = ({
               {submitLabel}
             </LoadingButton>
           </div>
+
+          {errorMessage && (
+            <div className="mt-4">
+              <Message msg={errorMessage} type="error" />
+            </div>
+          )}
         </form>
       </Form>
     </Modal>

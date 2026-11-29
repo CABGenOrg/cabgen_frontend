@@ -182,12 +182,6 @@ const SampleUploadModal: React.FC<SampleUploadModalProps> = ({
           </div>
         )}
 
-        {errorMessage && (
-          <div className="mt-4">
-            <Message msg={errorMessage} type="error" />
-          </div>
-        )}
-
         <div className="flex justify-end gap-3 mt-6">
           <Button
             type="button"
@@ -206,6 +200,12 @@ const SampleUploadModal: React.FC<SampleUploadModalProps> = ({
             {dict.upload}
           </button>
         </div>
+
+        {errorMessage && (
+          <div className="mt-4">
+            <Message msg={errorMessage} type="error" />
+          </div>
+        )}
       </form>
     </Modal>
   );

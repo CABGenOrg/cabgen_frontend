@@ -150,12 +150,6 @@ export const AdminAnalysisCreateForm: React.FC<
           />
         </div>
 
-        {errorMessage && (
-          <div className="mt-4">
-            <Message msg={errorMessage} type="error" />
-          </div>
-        )}
-
         <div className="flex justify-end gap-3 mt-6">
           <Button
             type="button"
@@ -174,6 +168,12 @@ export const AdminAnalysisCreateForm: React.FC<
             {labels.createAnalysis}
           </LoadingButton>
         </div>
+
+        {errorMessage && (
+          <div className="mt-4">
+            <Message msg={errorMessage} type="error" />
+          </div>
+        )}
       </form>
     </Form>
   );

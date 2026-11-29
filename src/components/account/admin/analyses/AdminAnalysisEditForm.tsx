@@ -296,12 +296,6 @@ export const AdminAnalysisEditForm: React.FC<AdminAnalysisEditFormProps> = ({
           />
         </div>
 
-        {errorMessage && (
-          <div className="mt-4">
-            <Message msg={errorMessage} type="error" />
-          </div>
-        )}
-
         <div className="flex justify-end gap-3 mt-6">
           <Button
             type="button"
@@ -320,6 +314,12 @@ export const AdminAnalysisEditForm: React.FC<AdminAnalysisEditFormProps> = ({
             {adminDict.save}
           </LoadingButton>
         </div>
+
+        {errorMessage && (
+          <div className="mt-4">
+            <Message msg={errorMessage} type="error" />
+          </div>
+        )}
       </form>
     </Form>
   );

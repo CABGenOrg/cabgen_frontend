@@ -98,12 +98,6 @@ const DeleteAccountCard: React.FC<DeleteAccountCardProps> = ({
           )}
         </div>
 
-        {!isNetworkMember && errorMessage && (
-          <div className="mt-4">
-            <Message msg={errorMessage} type="error" />
-          </div>
-        )}
-
         <div className="flex justify-end gap-3 mt-6">
           <Button variant="outline" onClick={() => setShowDeleteModal(false)}>
             {dict.cancel}
@@ -125,6 +119,12 @@ const DeleteAccountCard: React.FC<DeleteAccountCardProps> = ({
             </LoadingButton>
           )}
         </div>
+
+        {!isNetworkMember && errorMessage && (
+          <div className="mt-4">
+            <Message msg={errorMessage} type="error" />
+          </div>
+        )}
       </Modal>
     </>
   );

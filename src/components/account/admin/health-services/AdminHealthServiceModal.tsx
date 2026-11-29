@@ -160,17 +160,6 @@ const AdminHealthServiceModalBody: React.FC<{
             </div>
           </div>
 
-          {error && (
-            <div className="mt-4">
-              <Message
-                msg={
-                  formatApiError(error, errorsDict) ?? ""
-                }
-                type="error"
-              />
-            </div>
-          )}
-
           <div className="flex justify-end gap-3 mt-4">
             <Button
               type="button"
@@ -188,6 +177,17 @@ const AdminHealthServiceModalBody: React.FC<{
               {isEdit ? dict.save : dict.createHealthService}
             </LoadingButton>
           </div>
+
+          {error && (
+            <div className="mt-4">
+              <Message
+                msg={
+                  formatApiError(error, errorsDict) ?? ""
+                }
+                type="error"
+              />
+            </div>
+          )}
         </form>
       </Form>
     </Modal>

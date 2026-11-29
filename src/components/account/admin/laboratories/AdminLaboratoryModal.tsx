@@ -120,17 +120,6 @@ const AdminLaboratoryModal: React.FC<{
             </div>
           </div>
 
-          {error && (
-            <div className="mt-4">
-              <Message
-                msg={
-                  formatApiError(error, errorsDict) ?? ""
-                }
-                type="error"
-              />
-            </div>
-          )}
-
           <div className="flex justify-end gap-3 mt-4">
             <Button
               type="button"
@@ -148,6 +137,17 @@ const AdminLaboratoryModal: React.FC<{
               {isEdit ? dict.save : dict.createLaboratory}
             </LoadingButton>
           </div>
+
+          {error && (
+            <div className="mt-4">
+              <Message
+                msg={
+                  formatApiError(error, errorsDict) ?? ""
+                }
+                type="error"
+              />
+            </div>
+          )}
         </form>
       </Form>
     </Modal>

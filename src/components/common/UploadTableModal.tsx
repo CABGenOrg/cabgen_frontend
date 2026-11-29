@@ -144,9 +144,7 @@ const UploadTableModal = ({
           </div>
         )}
 
-        {error && <Message msg={error} type="error" timeout={false} />}
-
-        <div className="flex justify-end gap-3">
+        <div className="flex items-center justify-end gap-3">
           <Button
             type="button"
             variant="outline"
@@ -168,6 +166,8 @@ const UploadTableModal = ({
             </Button>
           )}
         </div>
+
+        {error && <Message msg={error} type="error" timeout={false} />}
       </div>
     </Modal>
   );
