@@ -21,7 +21,7 @@ import { SmartSelect } from "@/components/forms/SmartSelect";
 import { MultiSelect } from "@/components/forms/MultiSelect";
 import { label_class } from "@/styles/tailwind_classes";
 import { formatApiError } from "@/utils/formatApiError";
-import { sortOptionsByLabel } from "@/utils/formatters";
+import { formatDate, sortOptionsByLabel } from "@/utils/formatters";
 import { useCreateAnalysesBatchMutation } from "@/redux/services/analyses/analysesService";
 import { useGetEnumSelectOptionsQuery } from "@/redux/services/select_options/selectOptionsService";
 import {
@@ -57,10 +57,22 @@ const CreateAnalysisModal: React.FC<CreateAnalysisModalProps> = ({
 
   const { data: enumOptions, isLoading: loadingEnums } =
     useGetEnumSelectOptionsQuery(lang);
-  const { data: samplesPaged, isLoading: loadingSamples } = useGetSamplesQuery({
-    input: "",
-    lang,
-  });
+  const { data: samplesPaged, isLoading: loadingSamples } =
+    useGetSamplesQuery({ input: "", lang });
+
+  const sampleOptions = useMemo(
+    () =>
+      sortOptionsByLabel(
+        (samplesPaged?.data ?? []).map((s: SampleResponse) => ({
+          value: s.id,
+          label: `${s.origin_code} — ${s.microorganism} (${formatDate(
+            s.collection_date,
+            lang,
+          )})`,
+        })),
+      ),
+    [samplesPaged?.data, lang],
+  );
 
   const createSchema = useMemo(
     () =>
@@ -81,16 +93,6 @@ const CreateAnalysisModal: React.FC<CreateAnalysisModalProps> = ({
   });
 
   const analysisTypeOptions = enumOptions?.analysis_types ?? [];
-  const sampleOptions = useMemo(
-    () =>
-      sortOptionsByLabel(
-        (samplesPaged?.data ?? []).map((s: SampleResponse) => ({
-          value: s.id,
-          label: s.origin_code,
-        })),
-      ),
-    [samplesPaged?.data],
-  );
 
   const onSubmit: SubmitHandler<CreateFormData> = async (data) => {
     try {
