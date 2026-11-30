@@ -26,7 +26,6 @@ const CabgenDescription = ({ lang }: { lang: Locale }) => {
             width={600}
             height={300}
             sizes="(max-width: 768px) 83vw, 50vw"
-            priority
             className={section_image}
           />
         </div>

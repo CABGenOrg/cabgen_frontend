@@ -43,7 +43,7 @@ const Footer = ({ lang }: { lang: Locale }) => {
           ))}
         </div>
       </div>
-      <div className="bg-cabgen-300 text-opacity-70 text-muted-foreground text-center 2xl:text-lg sm:text-base text-sm px-1.5 py-3">
+      <div className="bg-cabgen-300 text-slate-900 dark:bg-cabgen-700 dark:text-white/85 text-center 2xl:text-lg sm:text-base text-sm px-1.5 py-3">
         Copyright ©{new Date().getFullYear()} All rights reserved | PROCC - FIOCRUZ
       </div>
     </footer>

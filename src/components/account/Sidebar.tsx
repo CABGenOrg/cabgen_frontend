@@ -59,6 +59,7 @@ const Sidebar: FC<SidebarProps> = ({
       >
         <div className="p-3 pb-2 flex items-center gap-2 border-b border-cabgen-200/30 md:hidden">
           <button
+            type="button"
             onClick={onMobileClose}
             className="p-1.5 rounded-lg text-white dark:text-black bg-cabgen-200 hover:bg-cabgen-100 transition-colors"
             aria-label={General.closeMenu}
@@ -102,12 +103,17 @@ const SidebarItem: FC<SidebarItemProps> = ({
       : normalizedPath === href || normalizedPath.startsWith(`${href}/`);
 
   return (
-    <CustomLink href={href} disabled={disabled}>
-      <li
+    <li>
+      <CustomLink
+        href={href}
+        disabled={disabled}
         onClick={ctx?.onMobileClose}
+        aria-current={isActive ? "page" : undefined}
+        aria-label={text}
         className={`
           relative flex items-center py-2 px-2 rounded
           transition-colors duration-150 group
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white
           ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
           ${indent ? "pl-10" : "md:justify-center"}
           ${
@@ -138,8 +144,8 @@ const SidebarItem: FC<SidebarItemProps> = ({
         >
           {text}
         </div>
-      </li>
-    </CustomLink>
+      </CustomLink>
+    </li>
   );
 };
 

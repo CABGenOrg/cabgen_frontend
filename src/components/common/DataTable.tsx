@@ -154,24 +154,51 @@ const DataTable = <TData,>({
                 )}
                 {hg.headers.map((h) => {
                   const sorted = h.column.getIsSorted();
+                  const canSort = h.column.getCanSort();
                   return (
                     <th
                       key={h.id}
-                      className={`px-2 py-2.5 sm:px-3 text-left font-semibold text-muted-foreground whitespace-nowrap cursor-pointer select-none hover:bg-accent transition-colors ${h.column.columnDef.meta?.responsive ?? ""}`}
-                      onClick={h.column.getToggleSortingHandler()}
+                      aria-sort={
+                        canSort
+                          ? sorted === "asc"
+                            ? "ascending"
+                            : sorted === "desc"
+                              ? "descending"
+                              : "none"
+                          : undefined
+                      }
+                      className={`px-2 py-2.5 sm:px-3 text-left font-semibold text-muted-foreground whitespace-nowrap select-none ${
+                        canSort ? "hover:bg-accent transition-colors" : ""
+                      } ${h.column.columnDef.meta?.responsive ?? ""}`}
                       style={{ width: h.getSize() }}
                     >
-                      <span className="inline-flex items-center gap-1">
-                        {flexRender(
-                          h.column.columnDef.header,
-                          h.getContext(),
-                        )}
-                        {sorted && (
-                          <span className="text-cabgen-200 dark:text-cabgen-300">
-                            {sorted === "asc" ? "\u2191" : "\u2193"}
-                          </span>
-                        )}
-                      </span>
+                      {canSort ? (
+                        <button
+                          type="button"
+                          onClick={h.column.getToggleSortingHandler()}
+                          className="w-full inline-flex items-center gap-1 text-left font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 rounded"
+                        >
+                          {flexRender(
+                            h.column.columnDef.header,
+                            h.getContext(),
+                          )}
+                          {sorted && (
+                            <span
+                              className="text-cabgen-200 dark:text-cabgen-300"
+                              aria-hidden="true"
+                            >
+                              {sorted === "asc" ? "\u2191" : "\u2193"}
+                            </span>
+                          )}
+                        </button>
+                      ) : (
+                        <span className="inline-flex items-center gap-1">
+                          {flexRender(
+                            h.column.columnDef.header,
+                            h.getContext(),
+                          )}
+                        </span>
+                      )}
                     </th>
                   );
                 })}

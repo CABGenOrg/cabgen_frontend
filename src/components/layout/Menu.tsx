@@ -19,18 +19,16 @@ import { MenuIcon, XIcon } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { Locale } from "@/i18n/i18n.config";
 import { useAuth } from "@/providers/AuthContext";
 import { useLogoutMutation } from "@/redux/services/auth/authService";
-import { useRouter } from "next/navigation";
 
 const Menu = ({ lang }: { lang: Locale }) => {
   const {
-    dictionary: { Menu: Navbar },
+    dictionary: { Menu: Navbar, General },
   } = getTranslateClient(lang);
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,7 +38,6 @@ const Menu = ({ lang }: { lang: Locale }) => {
 
   const { isAuthenticated } = useAuth();
   const [logout] = useLogoutMutation();
-  const router = useRouter();
 
   const handleLogout = async () => {
     await logout(undefined);
@@ -73,150 +70,165 @@ const Menu = ({ lang }: { lang: Locale }) => {
         {/* Menu */}
         <ul className="hidden md:flex md:flex-row md:justify-center md:items-center md:gap-5">
           {items.map(({ link, name, icon }, idx) => (
-            <TooltipProvider key={idx}>
+            <li key={idx}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <li>
-                    <CustomLink
-                      href={link}
-                      lang={lang}
-                      className="fill-white dark:fill-black hover:fill-cabgen-300"
-                    >
-                      {icon}
-                    </CustomLink>
-                  </li>
+                  <CustomLink
+                    href={link}
+                    lang={lang}
+                    aria-label={name}
+                    className="fill-white dark:fill-black hover:fill-cabgen-300 inline-flex items-center"
+                  >
+                    {icon}
+                  </CustomLink>
                 </TooltipTrigger>
                 <TooltipContent>{name}</TooltipContent>
               </Tooltip>
-            </TooltipProvider>
+            </li>
           ))}
           {isAuthenticated ? (
             <>
-              <TooltipProvider>
+              <li>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <li>
-                      <CustomLink
-                        href="/account"
-                        lang={lang}
-                        className="fill-white dark:fill-black hover:fill-cabgen-300"
-                      >
-                        <AccountIcon />
-                      </CustomLink>
-                    </li>
+                    <CustomLink
+                      href="/account"
+                      lang={lang}
+                      aria-label={Navbar.account}
+                      className="fill-white dark:fill-black hover:fill-cabgen-300 inline-flex items-center"
+                    >
+                      <AccountIcon />
+                    </CustomLink>
                   </TooltipTrigger>
                   <TooltipContent>{Navbar.account}</TooltipContent>
                 </Tooltip>
-              </TooltipProvider>
-              <TooltipProvider>
+              </li>
+              <li>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <li>
-                      <button
-                        onClick={handleLogout}
-                        className="fill-white dark:fill-black hover:fill-cabgen-300 cursor-pointer"
-                      >
-                        <LogoutIcon />
-                      </button>
-                    </li>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      aria-label={Navbar.logout}
+                      className="fill-white dark:fill-black hover:fill-cabgen-300 cursor-pointer inline-flex items-center"
+                    >
+                      <LogoutIcon />
+                    </button>
                   </TooltipTrigger>
                   <TooltipContent>{Navbar.logout}</TooltipContent>
                 </Tooltip>
-              </TooltipProvider>
+              </li>
             </>
           ) : (
-            <TooltipProvider>
+            <li>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <li>
-                    <CustomLink
-                      href="/login"
-                      lang={lang}
-                      className="fill-white dark:fill-black hover:fill-cabgen-300"
-                    >
-                      <LoginIcon />
-                    </CustomLink>
-                  </li>
+                  <CustomLink
+                    href="/login"
+                    lang={lang}
+                    aria-label={Navbar.login}
+                    className="fill-white dark:fill-black hover:fill-cabgen-300 inline-flex items-center"
+                  >
+                    <LoginIcon />
+                  </CustomLink>
                 </TooltipTrigger>
                 <TooltipContent>{Navbar.login}</TooltipContent>
               </Tooltip>
-            </TooltipProvider>
+            </li>
           )}
-          <div className="flex items-center gap-1">
+          <li className="flex items-center gap-1">
             <LanguageSelector />
             <ThemeToggle />
-          </div>
+          </li>
         </ul>
         {/* Menu Icon */}
-        <div onClick={handleMenu} className="md:hidden cursor-pointer pl-24">
-          <MenuIcon className="h-9 w-9 text-white dark:text-black" />
-        </div>
+        <button
+          type="button"
+          onClick={handleMenu}
+          aria-label={General.openMenu}
+          aria-expanded={menuOpen}
+          className="md:hidden inline-flex items-center justify-center p-1.5 rounded-lg text-white dark:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <MenuIcon className="h-9 w-9" />
+        </button>
       </div>
       {/* Hidden Menu */}
       <div
+        aria-hidden={!menuOpen}
         className={
           menuOpen
             ? "fixed left-0 top-0 h-auto md:hidden w-full bg-cabgen-400 px-10 py-5 ease-in-out duration-300"
-            : "fixed left-0 top-[-1500%] w-screen px-10 py-5 ease-in-out duration-300"
+            : "fixed left-0 top-[-1500%] w-screen px-10 py-5 ease-in-out duration-300 invisible pointer-events-none"
         }
       >
         <div className="flex w-full items-center justify-between">
-          <CustomLink href="/">
+          <CustomLink href="/" onClick={() => setMenuOpen(false)}>
             <Image
               src="/Menu/fiocruz_logo.png"
               alt="FioCruz logo"
               width={500}
               height={250}
-              className="w-auto h-[75%] cursor-pointer"
+              className="w-auto h-10 cursor-pointer"
             />
           </CustomLink>
-          <div onClick={handleMenu} className="cursor-pointer">
-            <XIcon className="w-9 h-9 text-white dark:text-black" />
-          </div>
+          <button
+            type="button"
+            onClick={handleMenu}
+            aria-label={General.closeMenu}
+            className="inline-flex items-center justify-center p-1.5 rounded-lg text-white dark:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <XIcon className="w-9 h-9" />
+          </button>
         </div>
         <div className="flex-col py-3">
           <ul>
             {items.map(({ link, name, icon }, idx) => (
-              <CustomLink href={link} key={idx}>
-                <li
+              <li key={idx}>
+                <CustomLink
+                  href={link}
                   onClick={() => setMenuOpen(false)}
                   className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
                 >
                   {icon} {name}
-                </li>
-              </CustomLink>
+                </CustomLink>
+              </li>
             ))}
             {isAuthenticated ? (
               <>
-                <CustomLink href="/account">
-                  <li
+                <li>
+                  <CustomLink
+                    href="/account"
                     onClick={() => setMenuOpen(false)}
                     className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
                   >
                     <AccountIcon /> {Navbar.account}
-                  </li>
-                </CustomLink>
-                <li
-                  onClick={handleLogout}
-                  className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
-                >
-                  <LogoutIcon /> {Navbar.logout}
+                  </CustomLink>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
+                  >
+                    <LogoutIcon /> {Navbar.logout}
+                  </button>
                 </li>
               </>
             ) : (
-              <CustomLink href="/login">
-                <li
+              <li>
+                <CustomLink
+                  href="/login"
                   onClick={() => setMenuOpen(false)}
                   className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
                 >
                   <LoginIcon /> {Navbar.login}
-                </li>
-              </CustomLink>
+                </CustomLink>
+              </li>
             )}
-            <div className="flex items-center gap-1">
+            <li className="flex items-center gap-1">
               <LanguageSelector />
               <ThemeToggle />
-            </div>
+            </li>
           </ul>
         </div>
       </div>

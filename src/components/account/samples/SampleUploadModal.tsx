@@ -188,6 +188,7 @@ const SampleUploadModal: React.FC<SampleUploadModalProps> = ({
             variant="outline"
             onClick={onClose}
             disabled={isBusy}
+            className="px-6 py-2 text-base"
           >
             {dict.cancel}
           </Button>

@@ -99,7 +99,12 @@ const DeleteAccountCard: React.FC<DeleteAccountCardProps> = ({
         </div>
 
         <div className="flex justify-end gap-3 mt-6">
-          <Button variant="outline" onClick={() => setShowDeleteModal(false)}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setShowDeleteModal(false)}
+            className="px-6 py-2 text-base"
+          >
             {dict.cancel}
           </Button>
           {isNetworkMember ? (
