@@ -77,7 +77,7 @@ const BoxInfo = () => {
             height={200}
             sizes="(max-width: 768px) 120px, 200px"
             loading="eager"
-            className="2xl:h-3/5 sm:h-1/2 h-2/5 object-contain"
+            className="w-auto 2xl:h-3/5 sm:h-1/2 h-2/5 object-contain"
           />
 
           <div className="text-center 2xl:text-lg md:text-lg text-lg mt-2 px-1">
