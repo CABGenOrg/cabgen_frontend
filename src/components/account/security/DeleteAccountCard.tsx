@@ -38,8 +38,8 @@ const DeleteAccountCard: React.FC<DeleteAccountCardProps> = ({
   const handleDelete = async () => {
     try {
       await deleteProfile().unwrap();
+      window.location.href = "/";
     } catch {}
-    window.location.href = "/";
   };
 
   const errorMessage = formatApiError(deleteError, errorsDict);

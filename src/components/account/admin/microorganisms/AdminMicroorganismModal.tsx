@@ -208,18 +208,23 @@ const AdminMicroorganismModal: React.FC<{
   errorsDict: Record<string, string>;
 }> = ({ open, onClose, initial, errorsDict }) => {
   const lang = useLanguage();
+  const {
+    dictionary: { Account: AccountDict, Errors },
+  } = getTranslateClient(lang);
   const { data: enumOptions, error: enumOptionsError } =
     useGetEnumSelectOptionsQuery(lang);
 
   const taxonOptions = enumOptions?.taxons ?? [];
 
   const isEdit = !!initial;
-  const title = isEdit ? "Edit Microorganism" : "New Microorganism";
+  const title = isEdit
+    ? AccountDict.admin.editMicroorganism
+    : AccountDict.admin.newMicroorganism;
 
   if (enumOptionsError) {
     return (
       <Modal open={open} onClose={onClose} title={title}>
-        <Message msg={"Failed to load options"} type="error" />
+        <Message msg={Errors.optionsLoadError} type="error" />
       </Modal>
     );
   }

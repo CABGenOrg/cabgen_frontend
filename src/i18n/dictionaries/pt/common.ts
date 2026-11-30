@@ -32,6 +32,9 @@ export const common = {
     toggleToDark: "Ativar modo escuro",
     toggleToLight: "Ativar modo claro",
     selectAll: "Selecionar todas",
+    selectRow: "Selecionar linha",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
     clear: "Limpar",
     selected: "{count} selecionadas",
     pagination: {
@@ -56,6 +59,11 @@ export const common = {
     loadErrorDescription:
       "Não foi possível carregar as informações. Tente novamente.",
     retry: "Tentar novamente",
+    serviceUnavailableTitle: "Serviço temporariamente indisponível",
+    serviceUnavailableDescription:
+      "Não foi possível conectar ao servidor. Tente novamente mais tarde.",
+    optionsLoadError:
+      "Não foi possível carregar as opções do formulário. Tente recarregar a página.",
   },
   Maintenance: {
     sectionTitle: "Manutenção em andamento",

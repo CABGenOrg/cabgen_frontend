@@ -5,6 +5,11 @@ import { ReactNode, FC, useContext, createContext } from "react";
 import { usePathname } from "next/navigation";
 import CustomLink from "@/components/common/CustomLink";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n.config";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
+
+const localePrefixRegex = new RegExp(`^/(${i18n.locales.join("|")})(?=/|$)`);
 
 interface SidebarContextProps {
   onMobileClose?: () => void;
@@ -25,6 +30,11 @@ const Sidebar: FC<SidebarProps> = ({
   mobileOpen = false,
   onMobileClose,
 }) => {
+  const lang = useLanguage();
+  const {
+    dictionary: { General },
+  } = getTranslateClient(lang);
+
   return (
     <>
       <div
@@ -39,7 +49,7 @@ const Sidebar: FC<SidebarProps> = ({
       />
       <aside
         className={cn(
-          "fixed md:sticky top-24 left-0 bottom-0 md:bottom-auto md:h-auto bg-cabgen-400 z-40 flex flex-col",
+          "fixed md:sticky top-20 left-0 bottom-0 md:bottom-auto md:h-auto bg-cabgen-400 z-40 flex flex-col",
           "transition-transform duration-200 ease-in-out",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
           "md:translate-x-0",
@@ -51,7 +61,7 @@ const Sidebar: FC<SidebarProps> = ({
           <button
             onClick={onMobileClose}
             className="p-1.5 rounded-lg text-white dark:text-black bg-cabgen-200 hover:bg-cabgen-100 transition-colors"
-            aria-label="Fechar menu"
+            aria-label={General.closeMenu}
           >
             <X size={20} />
           </button>
@@ -85,7 +95,11 @@ const SidebarItem: FC<SidebarItemProps> = ({
 }) => {
   const pathname = usePathname();
   const ctx = useContext(SidebarContext);
-  const isActive = pathname.endsWith(href);
+  const normalizedPath = pathname.replace(localePrefixRegex, "") || "/";
+  const isActive =
+    href === "/account"
+      ? normalizedPath === "/account"
+      : normalizedPath === href || normalizedPath.startsWith(`${href}/`);
 
   return (
     <CustomLink href={href} disabled={disabled}>

@@ -174,7 +174,6 @@ const AdminOriginModal: React.FC<{
   errorsDict: Record<string, string>;
 }> = ({ open, onClose, initial, errorsDict }) => {
   const isEdit = !!initial;
-  const title = isEdit ? "Edit Origin" : "New Origin";
 
   if (isEdit) {
     return (

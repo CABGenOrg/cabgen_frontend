@@ -29,7 +29,7 @@ const AdminAnalysisModal: React.FC<AdminAnalysisModalProps> = ({
 }) => {
   const lang = useLanguage();
   const {
-    dictionary: { Account: AccountDict },
+    dictionary: { Account: AccountDict, Errors },
   } = getTranslateClient(lang);
   const analysisDict = AccountDict.analyses;
   const adminDict = AccountDict.admin;
@@ -75,7 +75,7 @@ const AdminAnalysisModal: React.FC<AdminAnalysisModalProps> = ({
   if (enumError || samplesError || usersError) {
     return (
       <Modal open={open} onClose={onClose} title={title}>
-        <Message msg={"Failed to load options"} type="error" />
+        <Message msg={Errors.optionsLoadError} type="error" />
       </Modal>
     );
   }

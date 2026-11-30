@@ -200,9 +200,6 @@ const AdminSampleSourceModal: React.FC<{
   initial?: AdminSampleSourceDetailResponse;
   errorsDict: Record<string, string>;
 }> = ({ open, onClose, initial, errorsDict }) => {
-  const isEdit = !!initial;
-  const title = isEdit ? "Edit Sample Source" : "New Sample Source";
-
   return (
     <AdminSampleSourceModalBody
       open={open}

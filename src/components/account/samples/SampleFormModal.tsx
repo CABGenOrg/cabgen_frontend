@@ -411,14 +411,7 @@ const SampleFormModal: React.FC<SampleFormModalProps> = ({
   if (countriesError || citiesError || formOptionsError) {
     return (
       <Modal open={open} onClose={onClose} title={title}>
-        <Message
-          msg={
-            scope === "admin"
-              ? "Failed to load options"
-              : seqDict.optionsLoadError
-          }
-          type="error"
-        />
+        <Message msg={seqDict.optionsLoadError} type="error" />
       </Modal>
     );
   }

@@ -201,6 +201,10 @@ const AdminHealthServiceModal: React.FC<{
   initial?: AdminHealthServiceTableResponse;
   errorsDict: Record<string, string>;
 }> = ({ open, onClose, lang, initial, errorsDict }) => {
+  const locale = useLanguage();
+  const {
+    dictionary: { Account: AccountDict, Errors },
+  } = getTranslateClient(locale);
   const { data: countries, error: countriesError } = useGetCountriesQuery(lang);
   const { data: enumOptions, error: enumOptionsError } =
     useGetEnumSelectOptionsQuery(lang);
@@ -209,12 +213,14 @@ const AdminHealthServiceModal: React.FC<{
   const typeOptions = enumOptions?.health_service_types ?? [];
 
   const isEdit = !!initial;
-  const title = isEdit ? "Edit Health Service" : "New Health Service";
+  const title = isEdit
+    ? AccountDict.admin.editHealthService
+    : AccountDict.admin.newHealthService;
 
   if (loadFailed) {
     return (
       <Modal open={open} onClose={onClose} title={title}>
-        <Message msg={"Failed to load options"} type="error" />
+        <Message msg={Errors.optionsLoadError} type="error" />
       </Modal>
     );
   }

@@ -228,6 +228,10 @@ const AdminUserModal: React.FC<{
   initial?: AdminUserResponse;
   errorsDict: Record<string, string>;
 }> = ({ open, onClose, lang, initial, errorsDict }) => {
+  const locale = useLanguage();
+  const {
+    dictionary: { Account: AccountDict, Errors },
+  } = getTranslateClient(locale);
   const { data: countries, error: countriesError } = useGetCountriesQuery(lang);
   const { data: enumOptions, error: enumOptionsError } =
     useGetEnumSelectOptionsQuery(lang);
@@ -236,12 +240,12 @@ const AdminUserModal: React.FC<{
   const roleOptions = enumOptions?.roles ?? [];
 
   const isEdit = !!initial;
-  const title = isEdit ? "Edit User" : "New User";
+  const title = isEdit ? AccountDict.admin.editUser : AccountDict.admin.newUser;
 
   if (loadFailed) {
     return (
       <Modal open={open} onClose={onClose} title={title}>
-        <Message msg={"Failed to load options"} type="error" />
+        <Message msg={Errors.optionsLoadError} type="error" />
       </Modal>
     );
   }

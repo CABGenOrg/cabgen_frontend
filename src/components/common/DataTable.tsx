@@ -18,6 +18,8 @@ import EmptyState from "@/components/common/EmptyState";
 import ErrorState from "@/components/common/ErrorState";
 import Pagination from "@/components/common/Pagination";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useLanguage } from "@/providers/LanguageContext";
+import { getTranslateClient } from "@/i18n/getTranslateClient";
 
 interface DataTableProps<TData> {
   data: TData[];
@@ -66,6 +68,10 @@ const DataTable = <TData,>({
   totalPages,
   onPageChange,
 }: DataTableProps<TData>) => {
+  const lang = useLanguage();
+  const {
+    dictionary: { General },
+  } = getTranslateClient(lang);
   const [sorting, setSorting] = useState<SortingState>([]);
 
   const defaultColumn: Partial<ColumnDef<TData, any>> = {
@@ -128,7 +134,7 @@ const DataTable = <TData,>({
                   >
                     <div className="flex h-6 items-center">
                       <Checkbox
-                        aria-label="Select all"
+                        aria-label={General.selectAll}
                         checked={
                           table.getIsAllPageRowsSelected()
                             ? true
@@ -230,7 +236,7 @@ const DataTable = <TData,>({
                       >
                         <div className="flex h-6 items-center">
                           <Checkbox
-                            aria-label="Select row"
+                            aria-label={General.selectRow}
                             checked={row.getIsSelected()}
                             disabled={
                               !row.getCanSelect() ||

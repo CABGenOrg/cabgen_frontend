@@ -36,7 +36,7 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
   const searchParams = useSearchParams();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const {
-    dictionary: { Account: AccountDict },
+    dictionary: { Account: AccountDict, General, Errors },
   } = getTranslateClient(lang);
   const {
     user,
@@ -166,17 +166,15 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
         className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center"
       >
         <h1 className="text-xl font-semibold">
-          Serviço temporariamente indisponível
+          {Errors.serviceUnavailableTitle}
         </h1>
-        <p>
-          Não foi possível conectar ao servidor. Tente novamente mais tarde.
-        </p>
+        <p>{Errors.serviceUnavailableDescription}</p>
         <button
           type="button"
           onClick={refetchMe}
           className="rounded-lg bg-cabgen-400 px-4 py-2 text-white hover:bg-cabgen-300 transition-colors"
         >
-          Tentar novamente
+          {Errors.retry}
         </button>
       </div>
     );
@@ -191,7 +189,7 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
           type="button"
           onClick={() => setMobileMenuOpen(true)}
           className="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-cabgen-400 text-white hover:bg-cabgen-300 active:bg-cabgen-400 transition-colors"
-          aria-label="Abrir menu"
+          aria-label={General.openMenu}
         >
           <Menu size={22} />
         </button>

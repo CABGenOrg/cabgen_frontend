@@ -31,6 +31,9 @@ export const common = {
     toggleToDark: "Enable dark mode",
     toggleToLight: "Enable light mode",
     selectAll: "Select all",
+    selectRow: "Select row",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     clear: "Clear",
     selected: "{count} selected",
     pagination: {
@@ -55,6 +58,11 @@ export const common = {
     loadErrorTitle: "Error loading data",
     loadErrorDescription: "Unable to load the information. Please try again.",
     retry: "Try again",
+    serviceUnavailableTitle: "Service temporarily unavailable",
+    serviceUnavailableDescription:
+      "Unable to connect to the server. Please try again later.",
+    optionsLoadError:
+      "Could not load form options. Please try reloading the page.",
   },
   Maintenance: {
     sectionTitle: "Maintenance in Progress",
