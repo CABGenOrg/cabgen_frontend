@@ -27,7 +27,7 @@ export const MutationsCell = ({
       {mutations.map((m, idx) => (
         <div
           key={`${m.raw}-${idx}`}
-          className={`rounded-md border p-3 text-sm ${
+          className={`min-w-0 break-words rounded-md border p-3 text-sm ${
             highlight
               ? "border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/30"
               : "border-border bg-muted/30"

@@ -92,8 +92,35 @@ const CLASS_ORDER: AmrClassKey[] = [
   "other",
 ];
 
+const GENE_PREFIX_TO_CLASS: [RegExp, AmrClassKey][] = [
+  [/^(bla|ampc|mec[ac])/, "beta_lactam"],
+  [/^(aac|aph|ant|aad|arm|rmt)/, "aminoglycoside"],
+  [/^(qnr|oqx|qep|cat|cml|flo|fex)/, "quinolone_phenicol"],
+  [/^(erm|mph|msr|mef|lnu|lsa|vga|vat|ere)/, "mls"],
+  [/^(sul|dfr)/, "folate_pathway"],
+  [/^fos/, "fosfomycin"],
+  [/^tet/, "tetracycline"],
+  [/^mcr/, "polymyxin"],
+  [/^van/, "glycopeptide"],
+  [/^(cfr|optr|poxt)/, "oxazolidinone"],
+];
+
+const inferClassFromGene = (lowerGene: string): AmrClassKey | undefined =>
+  GENE_PREFIX_TO_CLASS.find(([pattern]) => pattern.test(lowerGene))?.[1];
+
+const detectAlert = (
+  lowerGene: string,
+  lowerDrugs: string,
+): AmrAlertType | undefined =>
+  lowerDrugs.includes("carbapenem") ||
+  /^bla(ndm|kpc|vim|imp|oxa-48)/.test(lowerGene)
+    ? "carbapenemase"
+    : /^blactx-m/.test(lowerGene)
+      ? "esbl"
+      : undefined;
+
 const ENTRY_REGEX =
-  /^(\S+)\s+\(resistance to ([^)]+)\)\s*\(allele confidence\s+([\d.]+)\)/i;
+  /^(\S+)(?:\s+\(resistance to ([^)]+)\))?\s*\(allele confidence:?\s+([\d.]+)%?\)/i;
 
 const toResistanceEntries = (value: unknown): string[] => {
   if (!value) return [];
@@ -132,6 +159,7 @@ export function groupAcquiredResistance(value: unknown): GroupedResistanceClass[
   const parsed: ParsedResistanceGene[] = entries.map((raw) => {
     const match = raw.match(ENTRY_REGEX);
     if (!match) {
+      const lowerRaw = raw.toLowerCase();
       return {
         raw,
         fullGene: raw,
@@ -139,7 +167,8 @@ export function groupAcquiredResistance(value: unknown): GroupedResistanceClass[
         allele: null,
         drugs: [],
         confidence: null,
-        classKey: "other",
+        classKey: inferClassFromGene(lowerRaw) ?? "other",
+        alert: detectAlert(lowerRaw, ""),
       };
     }
 
@@ -148,24 +177,24 @@ export function groupAcquiredResistance(value: unknown): GroupedResistanceClass[
     const allele = parts.length > 1 ? parts.pop() ?? null : null;
     const gene = parts.join("_");
     const drugs = drugsStr
-      .split("/")
-      .map((d) => d.trim())
-      .filter(Boolean);
+      ? drugsStr
+          .split("/")
+          .map((d) => d.trim())
+          .filter(Boolean)
+      : [];
 
+    const lowerGene = gene.toLowerCase();
     const classKey =
       drugs
         .map((d) => DRUG_TO_CLASS[d.toLowerCase()])
-        .find((k): k is AmrClassKey => Boolean(k)) ?? "other";
+        .find((k): k is AmrClassKey => Boolean(k)) ??
+      inferClassFromGene(lowerGene) ??
+      "other";
 
-    const lowerGene = gene.toLowerCase();
     const lowerDrugs = drugs.join(" ").toLowerCase();
-    const alert: AmrAlertType | undefined =
-      lowerDrugs.includes("carbapenem") ||
-      /^bla(ndm|kpc|vim|imp|oxa-48)/.test(lowerGene)
-        ? "carbapenemase"
-        : /^blactx-m/.test(lowerGene)
-          ? "esbl"
-          : undefined;
+    const alert = detectAlert(lowerGene, lowerDrugs);
+    const parsedConf = Number.parseFloat(confStr);
+    const confidence = Number.isNaN(parsedConf) ? null : parsedConf;
 
     return {
       raw,
@@ -173,7 +202,7 @@ export function groupAcquiredResistance(value: unknown): GroupedResistanceClass[
       gene,
       allele,
       drugs,
-      confidence: Number.parseFloat(confStr),
+      confidence,
       classKey,
       alert,
     };

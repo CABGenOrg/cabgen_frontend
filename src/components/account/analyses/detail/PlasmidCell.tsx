@@ -21,7 +21,7 @@ export const PlasmidCell = ({
       {plasmids.map((p) => (
         <div
           key={p.raw}
-          className="rounded-md border border-border bg-muted/30 p-3 text-sm"
+          className="min-w-0 break-words rounded-md border border-border bg-muted/30 p-3 text-sm"
         >
           <div className="font-mono font-medium text-foreground break-words">
             {p.name}

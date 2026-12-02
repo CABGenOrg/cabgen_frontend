@@ -181,16 +181,16 @@ export const AcquiredResistanceCell = ({
           {dict.virulenceUi.noResults}
         </p>
       ) : viewMode === "byClass" ? (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           {filteredGroups.map((group) => (
             <div
               key={group.classKey}
-              className="rounded-lg border border-border bg-card p-4"
+              className="rounded-lg border border-border bg-card p-4 min-w-0"
             >
               <h4 className="mb-3 text-sm font-semibold text-foreground">
                 {dict.amrClasses[group.classKey]} ({group.genes.length})
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2 gap-2">
                 {group.genes.map((gene) => (
                   <GeneChip key={gene.raw} gene={gene} dict={dict} />
                 ))}

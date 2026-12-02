@@ -42,7 +42,7 @@ export const ConfidenceBadge = ({
 }) => {
   if (confidence === null) {
     return (
-      <span className="inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
+      <span className="inline-flex items-center max-w-full break-words rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
         {label}: —
       </span>
     );
@@ -56,7 +56,7 @@ export const ConfidenceBadge = ({
       : "bg-yellow-100 text-yellow-700 border-yellow-200";
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${color}`}
+      className={`inline-flex items-center max-w-full break-words rounded-full border px-2 py-0.5 text-xs font-medium ${color}`}
     >
       {label}: {confidence.toFixed(2)}%
     </span>
@@ -82,13 +82,13 @@ export const AlertBadge = ({
       <Tooltip>
         <TooltipTrigger asChild>
           <span
-            className={`inline-flex cursor-help items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${
+            className={`inline-flex max-w-full break-words cursor-help items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${
               isCarba
                 ? "bg-red-100 text-red-700 border-red-200"
                 : "bg-yellow-100 text-yellow-700 border-yellow-200"
             }`}
           >
-            <AlertTriangle size={12} />
+            <AlertTriangle size={12} className="shrink-0" />
             {label}
           </span>
         </TooltipTrigger>
@@ -134,13 +134,13 @@ export const ClinicalAlerts = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <span
-                  className={`inline-flex cursor-help items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${
+                  className={`inline-flex max-w-full break-words cursor-help items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${
                     isCarba
                       ? "bg-red-100 text-red-700 border-red-200"
                       : "bg-yellow-100 text-yellow-700 border-yellow-200"
                   }`}
                 >
-                  <AlertTriangle size={12} />
+                  <AlertTriangle size={12} className="shrink-0" />
                   {label} ({geneNames.length})
                 </span>
               </TooltipTrigger>
@@ -163,9 +163,9 @@ export const GeneChip = ({
   gene: ParsedResistanceGene;
   dict: MetricsDict;
 }) => (
-  <div className="rounded-md border border-border bg-muted/30 p-2.5 text-sm">
+  <div className="min-w-0 rounded-md border border-border bg-muted/30 p-2.5 text-sm">
     <div className="flex flex-wrap items-center gap-2">
-      <span className="font-mono font-semibold text-foreground">
+      <span className="font-mono font-semibold text-foreground break-all">
         {gene.gene}
       </span>
       {gene.allele && (
