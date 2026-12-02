@@ -197,6 +197,8 @@ export const account = {
             locus: "Locus",
             organism: "Organismo",
             description: "Descrição",
+            vfdbSearchPlaceholder: "Buscar gene, classe, VF ID ou organismo…",
+            uncategorized: "Sem classificação",
             expandAll: "Expandir tudo",
             collapseAll: "Recolher tudo",
           },

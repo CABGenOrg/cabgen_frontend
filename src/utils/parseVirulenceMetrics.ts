@@ -69,6 +69,9 @@ export function parsePlasmids(value: unknown): ParsedPlasmid[] {
   });
 }
 
+const escapeRegExp = (str: string): string =>
+  str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const VFDB_NEW_REGEX =
   /^(.+?)\s+Locus:\s*(\S+)\s+(.+?)\s*\[([^\]]+)\]\s*\[([^\]]+)\]/;
 const VFDB_OLD_REGEX = /^([^:]+):\s*(.+?)\s*\[([^\]]+)\]\s*\[([^\]]+)\]/;
@@ -113,9 +116,10 @@ export function parseVfdb(value: unknown): ParsedVfdbEntry[] {
     }
 
     const cleanGene = gene.trim();
+    const escapedGene = escapeRegExp(cleanGene);
     const cleanDescription = description
-      .replace(new RegExp(`^\\(\\(${cleanGene}\\)\\s*`, "i"), "")
-      .replace(new RegExp(`^\\(${cleanGene}\\)\\s*`, "i"), "")
+      .replace(new RegExp(`^\\(\\(${escapedGene}\\)\\s*`, "i"), "")
+      .replace(new RegExp(`^\\(${escapedGene}\\)\\s*`, "i"), "")
       .trim();
 
     const detailMatch = detailBlock.match(VFDB_DETAIL_REGEX);
@@ -144,4 +148,84 @@ export function parseVfdb(value: unknown): ParsedVfdbEntry[] {
       organism: organism.trim(),
     };
   });
+}
+
+export interface GroupedVfdbGene {
+  key: string;
+  gene: string;
+  locus: string;
+  items: ParsedVfdbEntry[];
+}
+
+export interface GroupedVfdbCategory {
+  category: string;
+  vfcIds: string[];
+  genes: GroupedVfdbGene[];
+}
+
+export function groupVfdbByCategory(
+  entries: ParsedVfdbEntry[],
+): GroupedVfdbCategory[] {
+  const byCategory = new Map<string, ParsedVfdbEntry[]>();
+  for (const entry of entries) {
+    const cat = entry.category.trim();
+    const list = byCategory.get(cat) ?? [];
+    list.push(entry);
+    byCategory.set(cat, list);
+  }
+
+  return Array.from(byCategory.entries())
+    .map(([category, catEntries]) => {
+      const vfcIds = Array.from(
+        new Set(catEntries.map((e) => e.vfcId).filter(Boolean)),
+      ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+      const byGene = new Map<string, ParsedVfdbEntry[]>();
+      for (const entry of catEntries) {
+        const key = `${entry.gene || entry.raw}::${entry.locus || ""}`;
+        const list = byGene.get(key) ?? [];
+        list.push(entry);
+        byGene.set(key, list);
+      }
+
+      const genes: GroupedVfdbGene[] = Array.from(byGene.entries())
+        .sort(([a], [b]) =>
+          a.localeCompare(b, undefined, {
+            numeric: true,
+            sensitivity: "base",
+          }),
+        )
+        .map(([key, items]) => {
+          const first = items[0];
+          const seen = new Set<string>();
+          const unique = items
+            .filter((item) => {
+              const sig = `${item.description}::${item.vfId}::${item.vfcId}::${item.organism}`;
+              if (seen.has(sig)) return false;
+              seen.add(sig);
+              return true;
+            })
+            .sort((a, b) =>
+              a.vfId.localeCompare(b.vfId, undefined, { numeric: true }),
+            );
+          return {
+            key,
+            gene: first.gene || first.raw,
+            locus: first.locus,
+            items: unique,
+          };
+        });
+
+      return { category, vfcIds, genes };
+    })
+    .sort((a, b) => {
+      if (!a.category && b.category) return 1;
+      if (a.category && !b.category) return -1;
+      return (
+        b.genes.length - a.genes.length ||
+        a.category.localeCompare(b.category, undefined, {
+          sensitivity: "base",
+        })
+      );
+    });
 }
