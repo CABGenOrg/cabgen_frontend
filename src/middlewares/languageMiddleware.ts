@@ -10,6 +10,32 @@ import { match as matchLocale } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 
 const PUBLIC_FILE = /\.(.*)$/;
+const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+const getLocaleCookieOptions = (request: NextRequest) => ({
+  path: "/",
+  maxAge: LOCALE_COOKIE_MAX_AGE,
+  sameSite: "lax" as const,
+  secure:
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https",
+});
+
+const withRequestLocaleCookie = (request: NextRequest, locale: string) => {
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-locale", locale);
+  const filteredCookie = (request.headers.get("cookie") ?? "")
+    .split(/;\s*/)
+    .filter((c) => c && !c.startsWith("NEXT_LOCALE="))
+    .join("; ");
+  requestHeaders.set(
+    "cookie",
+    filteredCookie
+      ? `NEXT_LOCALE=${locale}; ${filteredCookie}`
+      : `NEXT_LOCALE=${locale}`,
+  );
+  return requestHeaders;
+};
 
 export const getLocale = (request: NextRequest): string | undefined => {
   const negotiatorHeaders: Record<string, string> = {};
@@ -46,17 +72,13 @@ const languageMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
       const search = request.nextUrl.search;
 
       if (locale === i18n.defaultLocale) {
-        const newURL = new URL(`/${locale}${pathname}${search}`, request.url);
-        const requestHeaders = new Headers(request.headers);
-        requestHeaders.set("x-locale", locale);
+        const targetPath = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
+        const newURL = new URL(`${targetPath}${search}`, request.url);
+        const requestHeaders = withRequestLocaleCookie(request, locale);
         const res = NextResponse.rewrite(newURL, {
           request: { headers: requestHeaders },
         });
-        res.cookies.set("NEXT_LOCALE", locale, {
-          path: "/",
-          sameSite: "lax",
-          secure: process.env.NODE_ENV === "production",
-        });
+        res.cookies.set("NEXT_LOCALE", locale, getLocaleCookieOptions(request));
         res.headers.set("x-locale", locale);
         return res;
       }
@@ -65,7 +87,9 @@ const languageMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
         `/${locale}${pathname.startsWith("/") ? "" : "/"}${pathname}${search}`,
         request.url,
       );
-      return NextResponse.redirect(newURL);
+      const res = NextResponse.redirect(newURL);
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
     }
 
     const defaultLocalePrefix = `/${i18n.defaultLocale}`;
@@ -74,26 +98,18 @@ const languageMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
       pathname.startsWith(`${defaultLocalePrefix}/`)
     ) {
       const strippedPath = pathname.slice(defaultLocalePrefix.length) || "/";
-
-      const cookieLocale = request.cookies.get("NEXT_LOCALE")?.value;
-      const preferredLocale =
-        cookieLocale && i18n.locales.includes(cookieLocale as Locale)
-          ? cookieLocale
-          : i18n.defaultLocale;
-
-      if (preferredLocale !== i18n.defaultLocale) {
-        const newURL = new URL(
-          `/${preferredLocale}${strippedPath === "/" ? "" : strippedPath}${request.nextUrl.search}`,
-          request.url,
-        );
-        return NextResponse.redirect(newURL);
-      }
-
       const newURL = new URL(
         `${strippedPath}${request.nextUrl.search}`,
         request.url,
       );
-      return NextResponse.redirect(newURL);
+      const res = NextResponse.redirect(newURL);
+      res.cookies.set(
+        "NEXT_LOCALE",
+        i18n.defaultLocale,
+        getLocaleCookieOptions(request),
+      );
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
     }
 
     // Path has locale prefix (e.g. /en/..., /es/...) — last middleware: propagate locale
@@ -102,24 +118,13 @@ const languageMiddleware: MiddlewareFactory = (next: NextMiddleware) => {
     // server components and the not-found boundary read it via cookies().
     const localeFromPath = pathname.split("/")[1];
     if ((i18n.locales as readonly string[]).includes(localeFromPath)) {
-      const requestHeaders = new Headers(request.headers);
-      requestHeaders.set("x-locale", localeFromPath);
-      const filteredCookie = (request.headers.get("cookie") ?? "")
-        .split(/;\s*/)
-        .filter((c) => c && !c.startsWith("NEXT_LOCALE="))
-        .join("; ");
-      requestHeaders.set(
-        "cookie",
-        filteredCookie
-          ? `NEXT_LOCALE=${localeFromPath}; ${filteredCookie}`
-          : `NEXT_LOCALE=${localeFromPath}`,
-      );
+      const requestHeaders = withRequestLocaleCookie(request, localeFromPath);
       const res = NextResponse.next({ request: { headers: requestHeaders } });
-      res.cookies.set("NEXT_LOCALE", localeFromPath, {
-        path: "/",
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-      });
+      res.cookies.set(
+        "NEXT_LOCALE",
+        localeFromPath,
+        getLocaleCookieOptions(request),
+      );
       res.headers.set("x-locale", localeFromPath);
       return res;
     }

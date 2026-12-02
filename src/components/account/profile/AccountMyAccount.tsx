@@ -102,7 +102,6 @@ const AccountMyAccount = () => {
             ? "/account/my-account"
             : `/${newLang}/account/my-account`,
         );
-        router.refresh();
         return;
       }
       toast({ description: dict.saveSuccess });

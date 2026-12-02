@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import {
   Select,
@@ -17,13 +17,18 @@ const LanguageSelector = () => {
   const { lang } = useParams();
   const router = useRouter();
   const pathName = usePathname();
-  const currentLocale = Array.isArray(lang)
-    ? lang[0]
-    : (lang ?? i18n.defaultLocale);
-  const [language, setLanguage] = useState(currentLocale);
+  const currentLocale = (
+    Array.isArray(lang) ? lang[0] : (lang ?? i18n.defaultLocale)
+  ) as Locale;
 
   const redirectedPathName = (newLocale: string) => {
-    if (!pathName) return "/";
+    const search =
+      typeof window !== "undefined" ? window.location.search : "";
+    if (!pathName) {
+      return newLocale === i18n.defaultLocale
+        ? `/${search}`
+        : `/${newLocale}${search}`;
+    }
 
     const segments = pathName.split("/");
     const firstSegment = segments[1];
@@ -36,18 +41,16 @@ const LanguageSelector = () => {
     const rest = pathWithoutLocale.join("/");
 
     if (newLocale === i18n.defaultLocale) {
-      return `/${rest}`;
+      return `/${rest}${search}`;
     }
-    return `/${newLocale}${rest ? `/${rest}` : ""}`;
+    return `/${newLocale}${rest ? `/${rest}` : ""}${search}`;
   };
 
   const changeLanguageURL = (newLanguage: Locale) => {
+    if (newLanguage === currentLocale) return;
     const url = redirectedPathName(newLanguage);
-    setLanguage(newLanguage);
     setLocaleCookie(newLanguage);
-    
     router.replace(url);
-    router.refresh();
   };
 
   const languages = [
@@ -95,7 +98,7 @@ const LanguageSelector = () => {
   return (
     <Select
       onValueChange={changeLanguageURL}
-      value={Array.isArray(language) ? language[0] : language}
+      value={currentLocale}
     >
       <SelectTrigger className="w-[138px] text-foreground focus-visible:ring-transparent">
         <SelectValue />
