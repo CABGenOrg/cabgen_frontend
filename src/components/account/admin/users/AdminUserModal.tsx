@@ -83,6 +83,19 @@ const AdminUserModalBody: React.FC<{
   const form = useForm<UserFormData>({
     resolver: zodResolver(userSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      name: "",
+      username: "",
+      email: "",
+      password: "",
+      country_code: "",
+      user_role: "",
+      interest: "",
+      role: "",
+      institution: "",
+      is_part_of_network: false,
+    },
   });
 
   const [createUser, { isLoading: creating, error: createError }] =

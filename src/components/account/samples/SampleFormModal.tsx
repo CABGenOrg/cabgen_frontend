@@ -184,6 +184,24 @@ const SampleFormModalBody: React.FC<SampleFormModalBodyProps> = ({
   const form = useForm<SampleFormData>({
     resolver: zodResolver(sampleSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      collection_date: "",
+      run_number: "",
+      run_date: "",
+      city: "",
+      origin_code: "",
+      in_network: "",
+      gender: "",
+      date_of_birth: "",
+      country_code: "",
+      origin_id: "",
+      sample_source_id: "",
+      microorganism_id: "",
+      sequencer_id: "",
+      laboratory_id: "",
+      health_service_id: "",
+    },
   });
 
   const [createUserSample, userCreateState] = useCreateSampleMutation();

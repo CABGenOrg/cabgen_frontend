@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { getChangedFields } from "../getChangedFields";
+
+describe("getChangedFields", () => {
+  it("returns only changed keys", () => {
+    const initial = { name: "Ana", email: "ana@x.com", age: 30 };
+    const current = { name: "Ana Maria", email: "ana@x.com", age: 30 };
+
+    expect(getChangedFields(initial, current)).toEqual({ name: "Ana Maria" });
+  });
+
+  it("returns empty object when nothing changed", () => {
+    const initial = { a: 1, b: "two" };
+    const current = { a: 1, b: "two" };
+
+    expect(getChangedFields(initial, current)).toEqual({});
+  });
+
+  it("ignores keys with undefined current value", () => {
+    const initial = { name: "Ana" };
+    const current = { name: undefined } as unknown as { name: string };
+
+    expect(getChangedFields(initial, current)).toEqual({});
+  });
+
+  it("includes keys changed to falsy values like false or 0", () => {
+    const initial = { active: true, count: 5 };
+    const current = { active: false, count: 0 };
+
+    expect(getChangedFields(initial, current)).toEqual({
+      active: false,
+      count: 0,
+    });
+  });
+
+  it("handles empty objects", () => {
+    expect(getChangedFields({}, {})).toEqual({});
+  });
+});
