@@ -9,7 +9,10 @@ import { getTranslateClient } from "@/i18n/getTranslateClient";
 const PasswordInput: React.FC<{
   field: Record<string, unknown>;
   autoComplete?: string;
-}> = ({ field, autoComplete }) => {
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean | "true" | "false";
+}> = ({ field, autoComplete, id, ...rest }) => {
   const [show, setShow] = useState(false);
   const lang = useLanguage();
   const gen = getTranslateClient(lang).dictionary.General;
@@ -19,6 +22,8 @@ const PasswordInput: React.FC<{
         type={show ? "text" : "password"}
         className={`${input_class} pr-11`}
         autoComplete={autoComplete}
+        id={id}
+        {...rest}
         {...field}
       />
       <button
