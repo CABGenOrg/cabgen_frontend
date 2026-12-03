@@ -21,6 +21,10 @@
         "name": "next"
       }
     ],
+    "types": [
+      "@testing-library/jest-dom",
+      "vitest/globals"
+    ],
     "paths": {
       "@/*": [
         "./src/*"
