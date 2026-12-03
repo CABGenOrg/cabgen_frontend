@@ -3,9 +3,9 @@ import chain, { MiddlewareFactory } from "../chain";
 import { event, makeRequest } from "./makeRequest";
 
 const makeTracing = (order: string[], name: string): MiddlewareFactory => {
-  return (next) => async (request) => {
+  return (next) => async (request, nextEvent) => {
     order.push(`${name}:in`);
-    const response = await next(request);
+    const response = await next(request, nextEvent);
     order.push(`${name}:out`);
     return response;
   };

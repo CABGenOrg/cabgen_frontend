@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import type { NextResponse } from "next/server";
 import languageMiddleware, { getLocale } from "../languageMiddleware";
 import { event, makeNext, makeRequest } from "./makeRequest";
+
+// middleware return type is Response | NextResponse; only NextResponse has cookies
+const cookiesOf = (response: unknown) => (response as NextResponse).cookies;
 
 describe("languageMiddleware", () => {
   it("returns no response for public files", async () => {
@@ -21,7 +25,7 @@ describe("languageMiddleware", () => {
     );
     expect(response?.headers.get("location")).toBeNull();
     expect(response?.headers.get("x-locale")).toBe("pt");
-    expect(response?.cookies.get("NEXT_LOCALE")?.value).toBe("pt");
+    expect(cookiesOf(response).get("NEXT_LOCALE")?.value).toBe("pt");
   });
 
   it("redirects to the negotiated non-default locale", async () => {
@@ -73,7 +77,7 @@ describe("languageMiddleware", () => {
     const response = await middleware(makeRequest("/pt"), event);
 
     expect(response?.headers.get("location")).toBe("http://localhost:3000/");
-    expect(response?.cookies.get("NEXT_LOCALE")?.value).toBe("pt");
+    expect(cookiesOf(response).get("NEXT_LOCALE")?.value).toBe("pt");
     expect(response?.headers.get("Cache-Control")).toBe("private, no-store");
   });
 
@@ -95,7 +99,7 @@ describe("languageMiddleware", () => {
 
     expect(next).not.toHaveBeenCalled();
     expect(response?.headers.get("x-locale")).toBe("es");
-    expect(response?.cookies.get("NEXT_LOCALE")?.value).toBe("es");
+    expect(cookiesOf(response).get("NEXT_LOCALE")?.value).toBe("es");
     expect(
       response?.headers.get("x-middleware-request-cookie"),
     ).toContain("NEXT_LOCALE=es");
