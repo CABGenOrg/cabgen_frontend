@@ -48,6 +48,7 @@ const ChangeEmailCard: React.FC<ChangeEmailCardProps> = ({
 
   const form = useForm<EmailFormData>({
     resolver: zodResolver(emailSchema),
+    defaultValues: { new_email: "", confirm_new_email: "" },
   });
 
   const onSubmit: SubmitHandler<EmailFormData> = async (data) => {

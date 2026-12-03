@@ -58,6 +58,11 @@ const ChangePasswordCard: React.FC<ChangePasswordCardProps> = ({
 
   const form = useForm<PasswordFormData>({
     resolver: zodResolver(passwordSchema),
+    defaultValues: {
+      current_password: "",
+      new_password: "",
+      confirm_password: "",
+    },
   });
 
   const onSubmit: SubmitHandler<PasswordFormData> = async (data) => {
