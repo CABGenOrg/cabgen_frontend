@@ -20,7 +20,7 @@ export type ResetPasswordInput = {
   confirm_password: string;
 };
 
-const authService = apiSlice.injectEndpoints({
+export const authService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getMe: builder.query<UserToken, void>({
       query: () => requestConfig(AUTH_ENDPOINTS.ME, "GET"),
