@@ -217,6 +217,7 @@ describe("AdminOverview", () => {
 
   it("renders title, nav cards and stat values", async () => {
     render(<AdminOverview />);
+    await screen.findByTestId("admin-overview-charts");
     expect(
       screen.getByRole("heading", { name: "Visão geral do admin" }),
     ).toBeTruthy();
@@ -240,6 +241,7 @@ describe("AdminOverview", () => {
   it("navigates when a nav card is clicked", async () => {
     const user = userEvent.setup();
     render(<AdminOverview />);
+    await screen.findByTestId("admin-overview-charts");
     await user.click(screen.getByText("Usuários"));
     expect(mocks.push).toHaveBeenCalledWith("/account/admin/users");
     await user.click(screen.getByText("Todas as análises"));

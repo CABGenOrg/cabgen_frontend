@@ -5,9 +5,15 @@ import userEvent from "@testing-library/user-event";
 import ContactForm from "../ContactForm";
 
 vi.mock("next/image", () => ({
-  default: (props: Record<string, unknown>) => {
+  default: (rawProps: Record<string, unknown>) => {
+    const imgProps = { ...rawProps };
+    delete imgProps.blurDataURL;
+    delete imgProps.placeholder;
+    delete imgProps.priority;
+    delete imgProps.quality;
+    delete imgProps.fill;
     // eslint-disable-next-line @next/next/no-img-element
-    return <img {...props} alt={props.alt as string} />;
+    return <img {...imgProps} alt={imgProps.alt as string} />;
   },
 }));
 

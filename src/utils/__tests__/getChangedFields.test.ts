@@ -52,4 +52,13 @@ describe("getChangedFields", () => {
       names: { pt: "Água tratada" },
     });
   });
+
+  it("treats nested objects with different undefined keys as changed", () => {
+    const initial = { meta: { x: undefined } as Record<string, unknown> };
+    const current = { meta: { y: undefined } as Record<string, unknown> };
+
+    expect(getChangedFields(initial, current)).toEqual({
+      meta: { y: undefined },
+    });
+  });
 });

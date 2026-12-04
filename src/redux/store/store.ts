@@ -1,4 +1,4 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, isPlain } from "@reduxjs/toolkit";
 import { apiSlice, type StoreExtra } from "../api/apiSlice";
 
 export const makeStore = (apiUrl: string) =>
@@ -10,6 +10,12 @@ export const makeStore = (apiUrl: string) =>
       getDefaultMiddleware({
         thunk: {
           extraArgument: { apiUrl } satisfies StoreExtra,
+        },
+        serializableCheck: {
+          isSerializable: (value: unknown) =>
+            (typeof Blob !== "undefined" && value instanceof Blob) ||
+            Object.prototype.toString.call(value) === "[object Blob]" ||
+            isPlain(value),
         },
       }).concat(apiSlice.middleware),
   });

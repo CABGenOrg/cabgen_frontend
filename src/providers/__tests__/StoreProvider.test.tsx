@@ -21,7 +21,7 @@ describe("StoreProvider", () => {
   beforeEach(() => {
     mocks.makeStore.mockReset();
     mocks.makeStore.mockImplementation(
-      () => configureStore({ reducer: {} }), // real store so react-redux Provider accepts it
+      () => configureStore({ reducer: { dummy: (state = null) => state } }), // real store so react-redux Provider accepts it
     );
   });
 

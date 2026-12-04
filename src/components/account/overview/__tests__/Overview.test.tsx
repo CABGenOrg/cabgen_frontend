@@ -187,8 +187,9 @@ describe("Overview", () => {
     expect(mocks.refetchMetrics).toHaveBeenCalledTimes(1);
   });
 
-  it("renders title, welcome card and stat counts", () => {
+  it("renders title, welcome card and stat counts", async () => {
     render(<Overview />);
+    await screen.findByTestId("overview-charts");
     expect(screen.getByText("Painel")).toBeTruthy();
     expect(screen.getByText("Bem-vinda, ana")).toBeTruthy();
     expect(screen.getByText("Administrador")).toBeTruthy();
@@ -203,6 +204,7 @@ describe("Overview", () => {
   it("navigates when stat cards are clicked", async () => {
     const user = userEvent.setup();
     render(<Overview />);
+    await screen.findByTestId("overview-charts");
     await user.click(screen.getByText("Amostras totais"));
     expect(mocks.push).toHaveBeenCalledWith("/account/sequences");
     await user.click(screen.getByText("Análises realizadas"));
