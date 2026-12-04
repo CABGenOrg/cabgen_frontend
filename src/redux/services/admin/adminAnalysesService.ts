@@ -42,7 +42,7 @@ export type AdminAnalysisUpdateInput = {
   data: Partial<AdminAnalysisUpdateData>;
 };
 
-const analysesService = apiSlice.injectEndpoints({
+export const analysesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getAdminAnalyses: builder.query<
       Paged<AnalysisResponse[]>,

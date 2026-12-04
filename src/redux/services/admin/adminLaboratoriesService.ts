@@ -21,7 +21,7 @@ export type AdminLaboratoryUpdateInput = {
   data: Partial<AdminLaboratoryInput>;
 };
 
-const adminLaboratoriesService = apiSlice.injectEndpoints({
+export const adminLaboratoriesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getLaboratories: builder.query<AdminLaboratoryTableResponse[], void>({
       query: () => requestConfig(ADMIN_ENDPOINTS.LABORATORIES, "GET"),

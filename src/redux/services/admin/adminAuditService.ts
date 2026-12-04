@@ -27,7 +27,7 @@ export type AdminAuditSelectOptionsResponse = {
   users: SelectOption[];
 };
 
-const auditService = apiSlice.injectEndpoints({
+export const auditService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getAudit: builder.query<AdminAuditResponse[], AdminAuditFilters>({
       query: (filters = {}) => {

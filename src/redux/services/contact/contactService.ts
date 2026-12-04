@@ -3,7 +3,7 @@ import { requestConfig } from "@/lib/apiConfig";
 import handleError from "@/utils/handleError";
 import { CONTACT_ENDPOINTS } from "./contactEndpoints";
 
-const contactService = apiSlice.injectEndpoints({
+export const contactService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     contact: builder.mutation<ApiMessage, Record<string, string>>({
       query: (contactData) =>

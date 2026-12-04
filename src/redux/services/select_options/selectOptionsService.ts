@@ -27,7 +27,7 @@ export type FormSelectsResponse = {
   sample_sources: SelectOption[];
 };
 
-const selectOptionsService = apiSlice.injectEndpoints({
+export const selectOptionsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getEnumSelectOptions: builder.query<EnumSelectsResponse, string>({
       query: (lang) => requestConfig(SELECT_OPTIONS_ENDPOINTS.ENUM, "GET"),

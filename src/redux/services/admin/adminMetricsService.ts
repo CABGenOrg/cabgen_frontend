@@ -65,7 +65,7 @@ export type AdminMetricsResponse = {
   species_breakdown: SpeciesMetric[];
 };
 
-const metricsService = apiSlice.injectEndpoints({
+export const metricsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getAdminMetrics: builder.query<AdminMetricsResponse, void>({
       query: () => requestConfig(ADMIN_ENDPOINTS.METRICS, "GET"),

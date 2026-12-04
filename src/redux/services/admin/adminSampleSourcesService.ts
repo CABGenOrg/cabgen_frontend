@@ -29,7 +29,7 @@ export type AdminSampleSourceUpdateInput = {
   data: Partial<AdminSampleSourceInput>;
 };
 
-const adminSampleSourcesService = apiSlice.injectEndpoints({
+export const adminSampleSourcesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getSampleSources: builder.query<AdminSampleSourceTableResponse[], string>({
       query: (lang) => requestConfig(ADMIN_ENDPOINTS.SAMPLE_SOURCES, "GET"),

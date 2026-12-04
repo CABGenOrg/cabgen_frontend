@@ -31,7 +31,7 @@ export type AdminHealthServiceUpdateInput = {
   data: Partial<AdminHealthServiceInput>;
 };
 
-const adminHealthServicesService = apiSlice.injectEndpoints({
+export const adminHealthServicesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getHealthServices: builder.query<AdminHealthServiceTableResponse[], void>({
       query: () => requestConfig(ADMIN_ENDPOINTS.HEALTH_SERVICES, "GET"),

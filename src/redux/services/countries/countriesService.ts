@@ -6,7 +6,7 @@ import { SelectOption } from "../select_options/selectOptionsService";
 
 export type Country = SelectOption;
 
-const countriesService = apiSlice.injectEndpoints({
+export const countriesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getCountries: builder.query<Country[], string>({
       query: (lang) => requestConfig(COUNTRIES_ENDPOINTS.DEFAULT, "GET"),

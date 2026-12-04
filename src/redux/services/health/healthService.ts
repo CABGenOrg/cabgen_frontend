@@ -7,7 +7,7 @@ export type HealthResponse = {
   message: string;
 };
 
-const healthService = apiSlice.injectEndpoints({
+export const healthService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getHealth: builder.query<HealthResponse, void>({
       query: () => requestConfig(HEALTH_ENDPOINTS.DEFAULT, "GET"),

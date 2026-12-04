@@ -21,7 +21,7 @@ export type AdminSequencerUpdateInput = {
   data: Partial<AdminSequencerInput>;
 };
 
-const adminSequencersService = apiSlice.injectEndpoints({
+export const adminSequencersService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getSequencers: builder.query<AdminSequencerTableResponse[], void>({
       query: () => requestConfig(ADMIN_ENDPOINTS.SEQUENCERS, "GET"),

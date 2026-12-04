@@ -21,7 +21,7 @@ export type TicketFilter = {
   adminID: string;
 };
 
-const adminTicketsService = apiSlice.injectEndpoints({
+export const adminTicketsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getTickets: builder.query<TicketResponse[], TicketFilter>({
       query: ({ status, adminID }) => {
