@@ -62,7 +62,7 @@ const AccountAnalysisDetail = () => {
   const [getUserZip, { isLoading: userZipLoading }] =
     useLazyGetAnalysisZipQuery();
   const [getAdminFastQC] = useLazyGetAdminAnalysisFastQCQuery();
-  const [getUserFastQC] = useLazyGetAdminAnalysisFastQCQuery();
+  const [getUserFastQC] = useLazyGetAnalysisFastQCQuery();
 
   const getZip = isAdmin ? getAdminZip : getUserZip;
   const getFastQC = isAdmin ? getAdminFastQC : getUserFastQC;
