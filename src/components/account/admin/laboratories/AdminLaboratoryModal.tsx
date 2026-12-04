@@ -56,6 +56,12 @@ const AdminLaboratoryModal: React.FC<{
   const form = useForm<LaboratoryFormData>({
     resolver: zodResolver(laboratorySchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      name: "",
+      abbreviation: "",
+      is_active: false,
+    },
   });
 
   const [createLaboratory, { isLoading: creating, error: createError }] =

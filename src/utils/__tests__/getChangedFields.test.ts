@@ -36,4 +36,20 @@ describe("getChangedFields", () => {
   it("handles empty objects", () => {
     expect(getChangedFields({}, {})).toEqual({});
   });
+
+  it("treats nested objects with same content as unchanged", () => {
+    const initial = { names: { pt: "Água", en: "Water" }, active: true };
+    const current = { names: { pt: "Água", en: "Water" }, active: true };
+
+    expect(getChangedFields(initial, current)).toEqual({});
+  });
+
+  it("flags only the changed nested object", () => {
+    const initial = { names: { pt: "Água" }, groups: { pt: "Grupo" } };
+    const current = { names: { pt: "Água tratada" }, groups: { pt: "Grupo" } };
+
+    expect(getChangedFields(initial, current)).toEqual({
+      names: { pt: "Água tratada" },
+    });
+  });
 });

@@ -56,6 +56,12 @@ const AdminSequencerModal: React.FC<{
   const form = useForm<SequencerFormData>({
     resolver: zodResolver(sequencerSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      brand: "",
+      model: "",
+      is_active: false,
+    },
   });
 
   const [createSequencer, { isLoading: creating, error: createError }] =
