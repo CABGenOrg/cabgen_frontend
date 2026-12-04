@@ -25,7 +25,7 @@ export type UserMetricsResponse = {
   samples_by_month: MonthMetric[];
 };
 
-const metricsService = apiSlice.injectEndpoints({
+export const metricsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getMetrics: builder.query<MetricsResponse, void>({
       query: () => requestConfig(METRICS_ENDPOINTS.DEFAULT, "GET"),

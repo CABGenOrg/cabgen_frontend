@@ -64,7 +64,7 @@ export type AnalysisFilters = {
   page?: number;
 };
 
-const analysesService = apiSlice.injectEndpoints({
+export const analysesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getAnalyses: builder.query<Paged<AnalysisResponse[]>, AnalysisFilters>({
       query: (filters = {}) => {

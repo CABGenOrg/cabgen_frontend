@@ -43,7 +43,7 @@ export type ConfirmEmailUpdateInput = {
   token: string;
 };
 
-const usersService = apiSlice.injectEndpoints({
+export const usersService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getProfile: builder.query<UserResponse, void>({
       query: () => requestConfig(USERS_ENDPOINTS.DEFAULT, "GET"),

@@ -33,7 +33,7 @@ export type AdminSampleUpdateInput = {
   data: Partial<AdminSampleInput>;
 };
 
-const adminSamplesService = apiSlice.injectEndpoints({
+export const adminSamplesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getAdminSamples: builder.query<
       Paged<SampleResponse[]>,

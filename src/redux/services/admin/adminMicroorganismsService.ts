@@ -32,7 +32,7 @@ export type AdminMicroorganismUpdateInput = {
   data: Partial<AdminMicroorganismInput>;
 };
 
-const adminMicroorganismsService = apiSlice.injectEndpoints({
+export const adminMicroorganismsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getMicroorganisms: builder.query<AdminMicroorganismTableResponse[], string>({
       query: (lang) => requestConfig(ADMIN_ENDPOINTS.MICROORGANISMS, "GET"),

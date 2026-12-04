@@ -44,7 +44,7 @@ export type SampleInput = {
   health_service: string;
 };
 
-const samplesService = apiSlice.injectEndpoints({
+export const samplesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getSamples: builder.query<
       Paged<SampleResponse[]>,

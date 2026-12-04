@@ -49,7 +49,7 @@ export type AdminUserUpdateInput = {
   data: Partial<AdminUserInput>;
 };
 
-const adminUsersService = apiSlice.injectEndpoints({
+export const adminUsersService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getUsers: builder.query<
       Paged<AdminUserResponse[]>,

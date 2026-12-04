@@ -26,7 +26,7 @@ export type AdminOriginUpdateInput = {
   data: Partial<AdminOriginInput>;
 };
 
-const adminOriginsService = apiSlice.injectEndpoints({
+export const adminOriginsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getOrigins: builder.query<AdminOriginTableResponse[], string>({
       query: (lang) => requestConfig(ADMIN_ENDPOINTS.ORIGINS, "GET"),
