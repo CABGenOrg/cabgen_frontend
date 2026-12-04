@@ -63,6 +63,11 @@ const AdminOriginModalBody: React.FC<{
   const form = useForm<OriginFormData>({
     resolver: zodResolver(originSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      names: { pt: "", en: "", es: "" },
+      is_active: false,
+    },
   });
 
   const [createOrigin, { isLoading: creating, error: createError }] =

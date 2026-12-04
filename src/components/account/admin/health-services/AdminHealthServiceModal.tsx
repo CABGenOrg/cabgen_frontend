@@ -75,6 +75,17 @@ const AdminHealthServiceModalBody: React.FC<{
   const form = useForm<HealthServiceFormData>({
     resolver: zodResolver(healthServiceSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      name: "",
+      type: "",
+      country_code: "",
+      city: "",
+      contactant: "",
+      contact_email: "",
+      contact_phone: "",
+      is_active: false,
+    },
   });
 
   const [createHealthService, { isLoading: creating, error: createError }] =

@@ -80,6 +80,13 @@ const AdminMicroorganismModalBody: React.FC<{
   const form = useForm<MicroorganismFormData>({
     resolver: zodResolver(microorganismSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      taxon: "",
+      species: "",
+      variety: { pt: "", en: "", es: "" },
+      is_active: false,
+    },
   });
 
   const [createMicroorganism, { isLoading: creating, error: createError }] =

@@ -72,6 +72,12 @@ const AdminSampleSourceModalBody: React.FC<{
   const form = useForm<SampleSourceFormData>({
     resolver: zodResolver(sampleSourceSchema),
     values: initialValues,
+    // Create mode has no `values`; defaults avoid zod raw "undefined" errors
+    defaultValues: {
+      names: { pt: "", en: "", es: "" },
+      groups: { pt: "", en: "", es: "" },
+      is_active: false,
+    },
   });
 
   const [createSampleSource, { isLoading: creating, error: createError }] =
