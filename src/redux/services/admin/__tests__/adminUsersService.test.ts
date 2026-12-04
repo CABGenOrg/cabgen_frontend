@@ -120,7 +120,8 @@ describe("adminUsersService", () => {
   });
 
   it("activateUser PATCHes the activate endpoint", async () => {
-    fetchMock.mockResolvedValue(jsonResponse(200, { message: "activated" }));
+    // real backend: 204 No Content with an empty body
+    fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
 
     const result = await makeTestStore().dispatch(
       endpoints.activateUser.initiate("u1"),
@@ -135,7 +136,8 @@ describe("adminUsersService", () => {
   });
 
   it("deactivateUser PATCHes the deactivate endpoint", async () => {
-    fetchMock.mockResolvedValue(jsonResponse(200, { message: "deactivated" }));
+    // real backend: 204 No Content with an empty body
+    fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
 
     const result = await makeTestStore().dispatch(
       endpoints.deactivateUser.initiate("u1"),
