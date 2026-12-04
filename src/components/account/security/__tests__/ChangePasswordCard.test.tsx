@@ -62,8 +62,7 @@ describe("ChangePasswordCard", () => {
   beforeEach(() => {
     mocks.updatePassword.mockReset();
     mocks.toast.mockReset();
-    // component calls updatePassword(...).unwrap(): mock must return an
-    // object with unwrap, not a Promise (mockResolvedValue would break .unwrap)
+    // mutation mock returns { unwrap }, not a Promise
     mocks.updatePassword.mockImplementation(() => ({
       unwrap: () => Promise.resolve(),
     }));

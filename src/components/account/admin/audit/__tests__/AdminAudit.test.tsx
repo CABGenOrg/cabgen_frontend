@@ -62,8 +62,7 @@ vi.mock("@/i18n/getTranslateClient", () => ({
   }),
 }));
 
-// Combobox (react-window List) renders no rows in jsdom; stub the wrapper and
-// echo the props the page passes through
+// Combobox (react-window) renders no rows in jsdom; stub echoes page props
 vi.mock("@/components/forms/SmartSelect", () => ({
   SmartSelect: (props: {
     value: string;
@@ -202,8 +201,7 @@ describe("AdminAudit", () => {
   });
 
   it("debounces text filters, then clears all filters", async () => {
-    // fireEvent instead of userEvent: the fake clock deadlocks userEvent's
-    // internal waits
+    // fireEvent: the fake clock deadlocks userEvent's internal waits
     vi.useFakeTimers();
     renderPage();
 

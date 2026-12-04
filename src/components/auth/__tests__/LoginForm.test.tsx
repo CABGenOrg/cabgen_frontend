@@ -120,7 +120,7 @@ describe("LoginForm", () => {
   });
 
   it("redirects to account page on success", async () => {
-    // Component redirects via useEffect when isSuccess is true
+    // effect-driven redirect; no submit needed
     mocks.state.isSuccess = true;
     render(<LoginForm />);
 

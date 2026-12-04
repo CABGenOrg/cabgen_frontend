@@ -96,10 +96,6 @@ describe("AdminLaboratoryModal", () => {
     expect(screen.getByText("Salvar")).toBeTruthy();
   });
 
-  // KNOWN COMPONENT BUG: useForm has no defaultValues (unlike AdminUserModal),
-  // so untouched fields submit as undefined and zod's English default message
-  // ("Invalid input: expected string, received undefined") renders instead of
-  // dict.validation.required. Fails until the component is fixed.
   it("shows required validation errors on empty submit", async () => {
     const user = userEvent.setup();
     render(<AdminLaboratoryModal open onClose={() => {}} errorsDict={{}} />);
@@ -170,8 +166,7 @@ describe("AdminLaboratoryModal", () => {
 
     await user.click(screen.getByText("Salvar"));
 
-    // flush the async submit pipeline (resolver + onSubmit) before
-    // asserting that no mutation was ever called
+    // flush resolver + onSubmit before asserting no mutation was called
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });

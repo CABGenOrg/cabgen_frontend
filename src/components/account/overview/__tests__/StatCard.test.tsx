@@ -17,7 +17,7 @@ describe("StatCard", () => {
     const { container } = render(
       <StatCard icon={<span>Icon</span>} value={1} label="Total" onClick={onClick} />,
     );
-    expect(container.firstChild?.className).toContain("cursor-pointer");
+    expect(container.firstElementChild?.className).toContain("cursor-pointer");
     await user.click(screen.getByText("Total"));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
@@ -26,6 +26,6 @@ describe("StatCard", () => {
     const { container } = render(
       <StatCard icon={<span>Icon</span>} value={1} label="Total" />,
     );
-    expect(container.firstChild?.className).not.toContain("cursor-pointer");
+    expect(container.firstElementChild?.className).not.toContain("cursor-pointer");
   });
 });

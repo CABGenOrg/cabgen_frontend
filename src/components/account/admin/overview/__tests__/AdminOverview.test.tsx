@@ -249,31 +249,28 @@ describe("AdminOverview", () => {
   it("renders charts with mapped data", async () => {
     render(<AdminOverview />);
     await screen.findByTestId("admin-overview-charts");
-    // chart titles
     expect(screen.getByText("Análises por status")).toBeTruthy();
     expect(screen.getByText("Análises por tipo")).toBeTruthy();
     expect(screen.getByText("Duração das análises")).toBeTruthy();
     expect(screen.getByText("Espera na fila")).toBeTruthy();
     expect(screen.getByText("Principais países")).toBeTruthy();
-    // statuses: zero count filtered, labels from dict
+    // zero-count status filtered out
     const status = within(screen.getByTestId("status-data"));
     expect(status.getByText("Concluídas")).toBeTruthy();
     expect(status.getByText("Em andamento")).toBeTruthy();
     expect(status.getByText("Falhas")).toBeTruthy();
     expect(status.queryByText("Pendentes")).toBeNull();
-    // type label from dict, zero-count type filtered
+    // zero-count type filtered out
     const type = within(screen.getByTestId("type-data"));
     expect(type.getByText("ARIBA")).toBeTruthy();
     expect(type.queryByText("MyDB")).toBeNull();
-    // duration shares the type label
+    // duration uses the same type labels
     expect(
       within(screen.getByTestId("duration-data")).getByText("ARIBA"),
     ).toBeTruthy();
-    // queue wait names
     const queue = within(screen.getByTestId("queue-data"));
     expect(queue.getByText("Espera média")).toBeTruthy();
     expect(queue.getByText("P95")).toBeTruthy();
-    // country, species and gene names mapped
     expect(
       within(screen.getByTestId("country-data")).getByText("Brasil"),
     ).toBeTruthy();
@@ -283,7 +280,6 @@ describe("AdminOverview", () => {
     expect(
       within(screen.getByTestId("gene-data")).getByText("blaNDM-7"),
     ).toBeTruthy();
-    // network labels from activeValues
     const samplesNetwork = within(
       screen.getByTestId("samples-network-data"),
     );

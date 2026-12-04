@@ -163,11 +163,6 @@ describe("AdminSampleSourceModal", () => {
     await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
 
-  // KNOWN COMPONENT BUG: zodResolver returns zod-parsed values, whose nested
-  // objects are always NEW references; getChangedFields compares top-level
-  // keys by reference, so update always sends both names and groups (full
-  // objects) even when only names.pt changed. Fails until the component is
-  // fixed.
   it("updates only the changed names in edit mode", async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
@@ -196,9 +191,6 @@ describe("AdminSampleSourceModal", () => {
     await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
 
-  // KNOWN COMPONENT BUG: same reference-comparison issue as above — an
-  // unchanged submit still calls update with the full names/groups payload
-  // instead of returning early. Fails until the component is fixed.
   it("does not update when nothing changed in edit mode", async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
@@ -213,8 +205,7 @@ describe("AdminSampleSourceModal", () => {
 
     await user.click(screen.getByText("Salvar"));
 
-    // flush the async submit pipeline (resolver + onSubmit) before
-    // asserting that no mutation was ever called
+    // flush resolver + onSubmit before asserting no mutation was called
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });

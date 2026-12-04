@@ -201,7 +201,6 @@ describe("UploadTableModal - Close", () => {
     uploadFile(makeFile("data.xlsx"));
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onClose).toHaveBeenCalledTimes(1);
-    // File selection reset back to placeholder
     expect(screen.getByText(".xlsx")).toBeTruthy();
   });
 

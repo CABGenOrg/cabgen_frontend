@@ -78,8 +78,7 @@ vi.mock("@/redux/services/admin/adminHealthServicesService", () => ({
   ],
 }));
 
-// Fully populated record: empty optionals would be turned into null by
-// emptyToNull and always count as "changed" (see bug report).
+// fully populated: empty optionals → null would always count as changed
 const initial: AdminHealthServiceTableResponse = {
   id: "hs-1",
   name: "Hospital Clemente Ferreira",

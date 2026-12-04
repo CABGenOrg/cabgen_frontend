@@ -29,7 +29,6 @@ describe("EmptyState - Rendering", () => {
       <EmptyState icon={<span data-testid="custom-icon" />} title="No data" />,
     );
     expect(screen.getByTestId("custom-icon")).toBeTruthy();
-    // Default Inbox icon replaced
     expect(container.querySelector("svg.lucide-inbox")).toBeNull();
   });
 });

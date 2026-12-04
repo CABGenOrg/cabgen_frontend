@@ -48,8 +48,7 @@ describe("ChangeEmailCard", () => {
   beforeEach(() => {
     mocks.requestEmailUpdate.mockReset();
     mocks.toast.mockReset();
-    // component calls requestEmailUpdate(...).unwrap(): mock must return an
-    // object with unwrap, not a Promise (mockResolvedValue would break .unwrap)
+    // mutation mock returns { unwrap }, not a Promise
     mocks.requestEmailUpdate.mockImplementation(() => ({
       unwrap: () => Promise.resolve(),
     }));
@@ -82,8 +81,7 @@ describe("ChangeEmailCard", () => {
   it("shows invalid email error", async () => {
     const user = userEvent.setup();
     render(<ChangeEmailCard dict={dict} errorsDict={{}} />);
-    // "a@b.c" passes HTML5 email constraint (jsdom blocks submit otherwise)
-    // but fails the stricter zod email format
+    // "a@b.c" passes HTML5 email but fails the stricter zod format
     await fillEmails(user, "a@b.c", "a@b.c");
     await user.click(screen.getByText("Enviar Verificação"));
     expect(await screen.findByText("Endereço de e-mail inválido")).toBeTruthy();

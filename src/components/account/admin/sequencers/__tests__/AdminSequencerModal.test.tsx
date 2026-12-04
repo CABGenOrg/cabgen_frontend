@@ -166,7 +166,7 @@ describe("AdminSequencerModal", () => {
     );
 
     await user.click(screen.getByText("Salvar"));
-    // give the async submit handler a chance to run
+    // let the async handler run before asserting no mutation was called
     await new Promise((resolve) => setTimeout(resolve, 100));
 
     expect(mocks.update).not.toHaveBeenCalled();

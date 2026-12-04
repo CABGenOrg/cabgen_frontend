@@ -216,7 +216,6 @@ describe("SampleFormModal", () => {
       (screen.getByLabelText(/código de origem/i) as HTMLInputElement).value,
     ).toBe("ORIGIN-42");
     expect(screen.getByText("Editar amostra")).toBeTruthy();
-    // in_network true → "Sim" pressed
     const yesButton = screen.getByRole("button", { name: "Sim" });
     expect(yesButton.getAttribute("aria-pressed")).toBe("true");
   });

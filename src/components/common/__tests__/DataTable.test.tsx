@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { createColumnHelper, type ColumnDef } from "@tanstack/react-table";
 import DataTable from "../DataTable";
 
-// Mock language + dictionary
 vi.mock("@/providers/LanguageContext", () => ({
   useLanguage: () => "pt",
 }));
@@ -187,7 +186,6 @@ describe("DataTable - Row Selection", () => {
       />,
     );
     const checkboxes = screen.getAllByLabelText("Selecionar linha") as HTMLButtonElement[];
-    // First row (status done) enabled, others disabled
     expect(checkboxes[0].disabled).toBe(false);
     expect(checkboxes[1].disabled).toBe(true);
     expect(checkboxes[2].disabled).toBe(true);
@@ -205,7 +203,6 @@ describe("DataTable - Row Selection", () => {
       />,
     );
     const checkboxes = screen.getAllByLabelText("Selecionar linha") as HTMLButtonElement[];
-    // Row 2 disabled because maxSelection reached
     expect(checkboxes[2].disabled).toBe(true);
   });
 });
@@ -231,15 +228,12 @@ describe("DataTable - Sorting", () => {
     const th = nameButton.closest("th");
     expect(th).toBeTruthy();
 
-    // Click 1: asc
     await user.click(nameButton);
     expect(th?.getAttribute("aria-sort")).toBe("ascending");
 
-    // Click 2: desc
     await user.click(nameButton);
     expect(th?.getAttribute("aria-sort")).toBe("descending");
 
-    // Click 3: none
     await user.click(nameButton);
     expect(th?.getAttribute("aria-sort")).toBe("none");
   });

@@ -43,8 +43,7 @@ const openModal = async (user: ReturnType<typeof userEvent.setup>) => {
 describe("DeleteAccountCard", () => {
   beforeEach(() => {
     mocks.deleteProfile.mockReset();
-    // component calls deleteProfile(...).unwrap(): mock must return an
-    // object with unwrap, not a Promise (mockResolvedValue would break .unwrap)
+    // mutation mock returns { unwrap }, not a Promise
     mocks.deleteProfile.mockImplementation(() => ({
       unwrap: () => Promise.resolve(),
     }));
@@ -78,8 +77,7 @@ describe("DeleteAccountCard", () => {
     render(<DeleteAccountCard isNetworkMember={false} dict={dict} errorsDict={{}} />);
     await openModal(user);
     await user.click(screen.getByRole("button", { name: "Excluir" }));
-    // shortcut: redirect via window.location.href="/" is not assertable, jsdom
-    // cannot navigate; deleteProfile call is the contract
+    // jsdom cannot navigate; deleteProfile call is the contract
     await waitFor(() => expect(mocks.deleteProfile).toHaveBeenCalled());
   });
 

@@ -130,8 +130,7 @@ describe("AccountMyAccount", () => {
     mocks.profileState.error = null;
     mocks.profileState.refetch.mockReset();
     mocks.update.mockReset();
-    // component calls updateProfile(...).unwrap() directly: mock must return
-    // an object with unwrap, not a Promise (mockResolvedValue would break .unwrap)
+    // mutation mock returns { unwrap }, not a Promise
     mocks.update.mockImplementation(() => ({
       unwrap: () => Promise.resolve(),
     }));

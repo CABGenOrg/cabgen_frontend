@@ -129,8 +129,7 @@ const rowB: AdminSampleSourceTableResponse = {
   is_active: false,
 };
 
-// distinct from rowA.name so the edit-modal test proves the initial
-// prop comes from the by-ID query, not from the table row
+// distinct from rowA.name: edit-modal initial comes from the by-ID query, not the table row
 const detail: AdminSampleSourceDetailResponse = {
   id: "ss-1",
   names: { pt: "Água Mineral", en: "Mineral Water", es: "Agua Mineral" },

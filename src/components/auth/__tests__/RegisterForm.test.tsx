@@ -97,8 +97,7 @@ describe("RegisterForm", () => {
   beforeEach(() => {
     mocks.register.mockClear();
     mocks.toast.mockClear();
-    // component calls register(...).unwrap() directly: mock must return an
-    // object with unwrap, not a Promise (mockResolvedValue would break .unwrap)
+    // mutation mock returns { unwrap }, not a Promise
     mocks.register.mockImplementation(() => ({
       unwrap: () => Promise.resolve(),
     }));

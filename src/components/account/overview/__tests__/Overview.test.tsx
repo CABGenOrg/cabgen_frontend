@@ -212,19 +212,17 @@ describe("Overview", () => {
   it("renders charts with mapped data", async () => {
     render(<Overview />);
     await screen.findByTestId("overview-charts");
-    // chart titles
     expect(screen.getByText("Análises por status")).toBeTruthy();
     expect(screen.getByText("Análises por tipo")).toBeTruthy();
     expect(screen.getByText("Amostras por mês")).toBeTruthy();
-    // mapped data: statuses with zero count filtered, labels from dict
+    // zero-count status filtered out
     expect(screen.getByText("Concluídas")).toBeTruthy();
     expect(screen.getByText("Em andamento")).toBeTruthy();
     expect(screen.getByText("Falhas")).toBeTruthy();
     expect(screen.queryByText("Pendentes")).toBeNull();
-    // type label from dict, zero-count type filtered
+    // zero-count type filtered out
     expect(screen.getByText("ARIBA")).toBeTruthy();
     expect(screen.queryByText("MyDB")).toBeNull();
-    // species and gene names mapped
     expect(screen.getByText("Escherichia coli")).toBeTruthy();
     expect(screen.getByText("blaNDM-7")).toBeTruthy();
   });

@@ -68,8 +68,7 @@ vi.mock("@/redux/services/admin/adminMicroorganismsService", () => ({
 const fillRequiredFields = async (
   user: ReturnType<typeof userEvent.setup>,
 ) => {
-  // SmartSelect drops the FormControl id, so selects are reachable only
-  // via the combobox role (see AdminUserModal test).
+  // SmartSelect drops the FormControl id; reach selects via combobox role
   await user.click(screen.getByRole("combobox"));
   await user.click(await screen.findByRole("option", { name: "Bactéria" }));
   await user.type(screen.getByLabelText(/^espécie/i), "Klebsiella pneumoniae");
@@ -155,8 +154,7 @@ describe("AdminMicroorganismModal", () => {
       <AdminMicroorganismModal open onClose={() => {}} errorsDict={{}} />,
     );
     await user.click(screen.getByText("Criar Microrganismo"));
-    // variety fields default to "" and parse to null, so only taxon and
-    // species show the required message
+    // variety fields parse "" to null, so only taxon and species show required
     expect(
       (await screen.findAllByText("Este campo é obrigatório")).length,
     ).toBe(2);
@@ -221,7 +219,7 @@ describe("AdminMicroorganismModal", () => {
     );
 
     await user.click(screen.getByText("Salvar"));
-    // give the async submit handler a chance to run
+    // let the async handler run before asserting no mutation was called
     await new Promise((resolve) => setTimeout(resolve, 100));
 
     expect(mocks.update).not.toHaveBeenCalled();

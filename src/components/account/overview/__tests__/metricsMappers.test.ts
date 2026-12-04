@@ -12,6 +12,7 @@ import {
 } from "../metricsMappers";
 import { BAR_COLORS, STATUS_COLORS } from "../ChartPrimitives";
 import type {
+  AnalysesByStatus,
   AnalysisTypeMetric,
   CountryMetric,
   GeneMetric,
@@ -30,17 +31,20 @@ const analysisType = (
   p95_duration_seconds: p95,
 });
 
+// fixtures are partial/unknown keys by design: the mapper iterates Object.entries
+const status = (counts: Record<string, number>) => counts as AnalysesByStatus;
+
 describe("mapStatusData", () => {
   const statusValues = { done: "Concluídas", failed: "Falhas" };
 
   it("keeps only positive counts with dict label and status color", () => {
-    expect(mapStatusData({ done: 3, failed: 0 }, statusValues)).toEqual([
+    expect(mapStatusData(status({ done: 3, failed: 0 }), statusValues)).toEqual([
       { name: "Concluídas", value: 3, fill: STATUS_COLORS.done },
     ]);
   });
 
   it("capitalizes unknown keys and falls back to failed color", () => {
-    expect(mapStatusData({ queued: 2 }, statusValues)).toEqual([
+    expect(mapStatusData(status({ queued: 2 }), statusValues)).toEqual([
       { name: "Queued", value: 2, fill: STATUS_COLORS.failed },
     ]);
   });
