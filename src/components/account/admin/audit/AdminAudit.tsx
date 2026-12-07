@@ -87,6 +87,20 @@ const AdminAudit = () => {
     resetParams();
   };
 
+  const clearSingleTextFilter = (key: "source" | "status") => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setInputs((v) => ({ ...v, [key]: "" }));
+    setParams({ [key]: "" });
+  };
+
+  const activeFilterCount = [
+    Boolean(inputs.source || filters.source),
+    Boolean(inputs.status || filters.status),
+    Boolean(inputs.date || filters.date),
+    Boolean(filters.user_id),
+    Boolean(filters.event),
+  ].filter(Boolean).length;
+
   const {
     data = [],
     isLoading,
@@ -174,9 +188,19 @@ const AdminAudit = () => {
             type="text"
             value={inputs.source}
             placeholder={auditDict.filterBySource}
-            className={`${input_class} pl-9`}
+            className={`${input_class} pl-9 ${inputs.source ? "pr-9" : ""}`}
             onChange={(e) => handleFilterChange("source", e.target.value)}
           />
+          {inputs.source && (
+            <button
+              type="button"
+              onClick={() => clearSingleTextFilter("source")}
+              aria-label={`Clear ${auditDict.filterBySource}`}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
@@ -184,9 +208,19 @@ const AdminAudit = () => {
             type="text"
             value={inputs.status}
             placeholder={auditDict.filterByStatus}
-            className={`${input_class} pl-9`}
+            className={`${input_class} pl-9 ${inputs.status ? "pr-9" : ""}`}
             onChange={(e) => handleFilterChange("status", e.target.value)}
           />
+          {inputs.status && (
+            <button
+              type="button"
+              onClick={() => clearSingleTextFilter("status")}
+              aria-label={`Clear ${auditDict.filterByStatus}`}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
         <div className="sm:w-48 sm:flex-none">
           <input
@@ -222,11 +256,13 @@ const AdminAudit = () => {
         <Button
           type="button"
           variant="outline"
+          disabled={activeFilterCount === 0}
           onClick={clearFilters}
-          className="sm:w-48 sm:flex-none"
+          className="sm:w-48 sm:flex-none flex items-center gap-1.5"
         >
           <X size={16} />
           {auditDict.clearFilters}
+          {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
         </Button>
       </div>
 

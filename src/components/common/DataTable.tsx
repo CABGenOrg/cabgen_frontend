@@ -11,7 +11,7 @@ import {
   type OnChangeFn,
   type Row,
 } from "@tanstack/react-table";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { TableSkeleton } from "@/components/common/Skeletons";
 import EmptyState from "@/components/common/EmptyState";
@@ -104,6 +104,12 @@ const DataTable = <TData,>({
     Object.keys(rowSelection).length >= maxSelection;
 
   const tableContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (page !== undefined && tableContainerRef.current) {
+      tableContainerRef.current.scrollTop = 0;
+    }
+  }, [page]);
   const rows = table.getRowModel().rows;
   const rowVirtualizer = useVirtualizer({
     count: rows.length,

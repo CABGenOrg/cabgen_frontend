@@ -1,10 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useParams, useSearchParams } from "next/navigation";
-import { ArrowLeft, Download, Loader2 } from "lucide-react";
-import CustomLink from "@/components/common/CustomLink";
-import { sanitizeReturnTo } from "@/hooks/useUrlQueryState";
+import { useParams } from "next/navigation";
+import { Download, Loader2 } from "lucide-react";
 import { section_btn } from "@/styles/tailwind_classes";
 import { saveBlob } from "@/utils/downloadFile";
 import { toast } from "@/hooks/use-toast";
@@ -38,13 +36,7 @@ import {
 const AccountAnalysisDetail = () => {
   const lang = useLanguage();
   const params = useParams();
-  const searchParams = useSearchParams();
   const id = params.id as string;
-  const fromAdmin = searchParams?.get("from") === "admin";
-  const backHref = sanitizeReturnTo(
-    searchParams?.get("returnTo"),
-    fromAdmin ? "/account/admin/analyses" : "/account/analysis",
-  );
 
   const {
     dictionary: { Account: AccountDict, Errors },
@@ -187,14 +179,7 @@ const AccountAnalysisDetail = () => {
 
   if (error || !analysis) {
     return (
-      <div className="w-full space-y-4">
-        <CustomLink
-          href={backHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-cabgen-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 rounded"
-        >
-          <ArrowLeft size={16} />
-          {detailDict.back || "Back"}
-        </CustomLink>
+      <div className="w-full">
         <Message
           msg={error ? String(error) : detailDict.title}
           type="error"
@@ -206,15 +191,6 @@ const AccountAnalysisDetail = () => {
 
   return (
     <div className="w-full">
-      <div className="mb-3">
-        <CustomLink
-          href={backHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-cabgen-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 rounded"
-        >
-          <ArrowLeft size={16} />
-          {detailDict.back || "Back"}
-        </CustomLink>
-      </div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">

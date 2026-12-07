@@ -149,6 +149,19 @@ describe("DataTable - Pagination", () => {
     await user.click(screen.getByLabelText(/anterior/i));
     expect(onPageChange).toHaveBeenCalledWith(2);
   });
+
+  it("resets table scrollTop to 0 when page changes", () => {
+    const { container, rerender } = render(
+      <DataTable {...paginationProps} page={1} onPageChange={() => {}} />,
+    );
+    const scrollContainer = container.querySelector(".overflow-auto") as HTMLElement;
+    scrollContainer.scrollTop = 240;
+
+    rerender(
+      <DataTable {...paginationProps} page={2} onPageChange={() => {}} />,
+    );
+    expect(scrollContainer.scrollTop).toBe(0);
+  });
 });
 
 describe("DataTable - Row Selection", () => {

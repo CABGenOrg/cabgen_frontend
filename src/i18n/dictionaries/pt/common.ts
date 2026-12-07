@@ -38,8 +38,10 @@ export const common = {
     clear: "Limpar",
     selected: "{count} selecionadas",
     pagination: {
+      first: "Primeira página",
       previous: "Página anterior",
       next: "Próxima página",
+      last: "Última página",
       page: "Página {page} de {total}",
     },
   },

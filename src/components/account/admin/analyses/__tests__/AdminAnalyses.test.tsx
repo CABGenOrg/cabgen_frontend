@@ -432,7 +432,13 @@ describe("AdminAnalyses", () => {
     const input = screen.getByPlaceholderText("Buscar por amostra...");
     expect(input).toHaveValue("ORIGIN");
 
-    const clearBtn = screen.getByRole("button", { name: "Limpar filtros" });
+    const sampleLink = screen.getByRole("link", { name: "ORIGIN-42" });
+    expect(sampleLink).toHaveAttribute(
+      "href",
+      `/account/analysis/analysis-1?from=admin&returnTo=${encodeURIComponent("/account/admin/analyses?q=ORIGIN&type=pangolin&username=ana&page=2")}`,
+    );
+
+    const clearBtn = screen.getByRole("button", { name: "Limpar filtros (3)" });
     expect(clearBtn).not.toBeDisabled();
     await user.click(clearBtn);
 
@@ -446,6 +452,20 @@ describe("AdminAnalyses", () => {
       username: "",
       page: 1,
     });
-    expect(clearBtn).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Limpar filtros" })).toBeDisabled();
+  });
+
+  it("clears search text immediately via inline clear button", async () => {
+    const user = userEvent.setup();
+    mocks.search = "q=ORIGIN";
+    renderPage();
+
+    await user.click(
+      screen.getByRole("button", { name: "Clear Buscar por amostra..." }),
+    );
+    expect(screen.getByPlaceholderText("Buscar por amostra...")).toHaveValue("");
+    expect(mocks.replace).toHaveBeenCalledWith("/account/admin/analyses", {
+      scroll: false,
+    });
   });
 });

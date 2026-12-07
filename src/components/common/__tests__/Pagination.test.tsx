@@ -13,9 +13,11 @@ vi.mock("@/i18n/getTranslateClient", () => ({
     dictionary: {
       General: {
         pagination: {
+          first: "Primeira página",
           page: "Página {page} de {total}",
           previous: "Anterior",
           next: "Próximo",
+          last: "Última página",
         },
       },
     },
@@ -86,7 +88,37 @@ describe("Pagination - Navigation", () => {
 describe("Pagination - Disabled prop", () => {
   it("disables both buttons when disabled prop set", () => {
     render(<Pagination {...baseProps} page={3} disabled />);
+    expect(screen.getByRole("button", { name: "Primeira página" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Anterior" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Próximo" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Última página" })).toBeDisabled();
+  });
+});
+
+describe("Pagination - Page numbers, first/last, and ellipsis", () => {
+  it("navigates to first and last page", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Pagination page={3} totalPages={10} onChange={onChange} />);
+
+    await user.click(screen.getByRole("button", { name: "Primeira página" }));
+    expect(onChange).toHaveBeenCalledWith(1);
+
+    await user.click(screen.getByRole("button", { name: "Última página" }));
+    expect(onChange).toHaveBeenCalledWith(10);
+  });
+
+  it("renders ellipsis when totalPages exceeds 7 and marks current page", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Pagination page={5} totalPages={10} onChange={onChange} />);
+
+    expect(screen.getAllByText("...")).toHaveLength(2);
+    const currentBtn = screen.getByRole("button", { name: "5" });
+    expect(currentBtn).toHaveAttribute("aria-current", "page");
+    expect(currentBtn).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "6" }));
+    expect(onChange).toHaveBeenCalledWith(6);
   });
 });

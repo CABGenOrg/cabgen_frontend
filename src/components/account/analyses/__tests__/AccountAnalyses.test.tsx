@@ -390,7 +390,13 @@ describe("AccountAnalyses", () => {
     const input = screen.getByPlaceholderText("Buscar...");
     expect(input).toHaveValue("ORIGIN-42");
 
-    const clearBtn = screen.getByRole("button", { name: "Limpar filtros" });
+    const sampleLink = screen.getByRole("link", { name: "ORIGIN-42" });
+    expect(sampleLink).toHaveAttribute(
+      "href",
+      `/account/analysis/analysis-1?returnTo=${encodeURIComponent("/account/analysis?q=ORIGIN-42&type=fastqc&page=2")}`,
+    );
+
+    const clearBtn = screen.getByRole("button", { name: "Limpar filtros (2)" });
     expect(clearBtn).not.toBeDisabled();
     await user.click(clearBtn);
 
@@ -399,6 +405,18 @@ describe("AccountAnalyses", () => {
       scroll: false,
     });
     expect(lastQueryArgs()).toEqual({ originCode: "", type: "", page: 1 });
-    expect(clearBtn).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Limpar filtros" })).toBeDisabled();
+  });
+
+  it("clears search text immediately via inline clear button", async () => {
+    const user = userEvent.setup();
+    mocks.search = "q=ORIGIN-42";
+    renderPage();
+
+    await user.click(screen.getByRole("button", { name: "Clear Buscar..." }));
+    expect(screen.getByPlaceholderText("Buscar...")).toHaveValue("");
+    expect(mocks.replace).toHaveBeenCalledWith("/account/analysis", {
+      scroll: false,
+    });
   });
 });

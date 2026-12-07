@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { Eye, Trash2, Search, Download, X } from "lucide-react";
 import {
   useUrlQueryState,
@@ -104,7 +104,18 @@ const AccountAnalyses = () => {
     ...(enumOptions?.analysis_types ?? []),
   ];
 
-  const hasActiveFilters = Boolean(searchInput || params.q || params.type);
+  const activeFilterCount = [
+    Boolean(searchInput || params.q),
+    Boolean(params.type),
+  ].filter(Boolean).length;
+  const hasActiveFilters = activeFilterCount > 0;
+
+  const handleClearSearch = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setSearchInput("");
+    setParams({ q: "", page: "1" });
+    setRowSelection({});
+  };
 
   const handleClearFilters = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -129,6 +140,14 @@ const AccountAnalyses = () => {
     ? buildReturnToHref("/account/analysis", queryString)
     : "";
 
+  const getDetailHref = useCallback(
+    (analysis: AnalysisResponse) =>
+      returnToHref
+        ? `/account/analysis/${analysis.id}?returnTo=${encodeURIComponent(returnToHref)}`
+        : `/account/analysis/${analysis.id}`,
+    [returnToHref],
+  );
+
   const columns = useMemo(
     () =>
       createAnalysisColumns({
@@ -137,17 +156,14 @@ const AccountAnalyses = () => {
         lang,
         hasRunning,
         actionsHeader: dict.actions,
+        getDetailHref,
         renderActions: (analysis) => (
           <div className="flex items-center gap-1.5">
             <IconButton
               variant="primary"
               label={dict.view}
               icon={<Eye size={18} />}
-              href={
-                returnToHref
-                  ? `/account/analysis/${analysis.id}?returnTo=${encodeURIComponent(returnToHref)}`
-                  : `/account/analysis/${analysis.id}`
-              }
+              href={getDetailHref(analysis)}
             />
             <IconButton
               variant="danger"
@@ -158,7 +174,7 @@ const AccountAnalyses = () => {
           </div>
         ),
       }),
-    [dict, lang, returnToHref, analysisTypeDict, hasRunning],
+    [dict, lang, getDetailHref, analysisTypeDict, hasRunning],
   );
 
   const [downloadBatchAnalysisTSVs, { isLoading: downloading }] =
@@ -204,9 +220,19 @@ const AccountAnalyses = () => {
             type="text"
             value={searchInput}
             placeholder={dict.search}
-            className={`${input_class} pl-9`}
+            className={`${input_class} pl-9 ${searchInput ? "pr-9" : ""}`}
             onChange={(e) => handleFilterChange(e.target.value)}
           />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={handleClearSearch}
+              aria-label={`Clear ${dict.search}`}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
         <div className="sm:w-48 sm:flex-none">
           <SmartSelect
@@ -231,6 +257,7 @@ const AccountAnalyses = () => {
         >
           <X size={16} />
           {dict.clearFilters}
+          {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
         </Button>
       </div>
 

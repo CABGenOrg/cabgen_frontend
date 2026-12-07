@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { Search, Eye, Pencil, Trash2, Download, X } from "lucide-react";
 import {
   useUrlQueryState,
@@ -93,9 +93,19 @@ const AdminAnalyses = () => {
     ...(enumOptions?.analysis_types ?? []),
   ];
 
-  const hasActiveFilters = Boolean(
-    searchInput || params.q || params.type || params.username,
-  );
+  const activeFilterCount = [
+    Boolean(searchInput || params.q),
+    Boolean(params.type),
+    Boolean(params.username),
+  ].filter(Boolean).length;
+  const hasActiveFilters = activeFilterCount > 0;
+
+  const handleClearSearch = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setSearchInput("");
+    setParams({ q: "", page: "1" });
+    setRowSelection({});
+  };
 
   const handleClearFilters = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -185,6 +195,14 @@ const AdminAnalyses = () => {
     ? buildReturnToHref("/account/admin/analyses", queryString)
     : "";
 
+  const getDetailHref = useCallback(
+    (analysis: AnalysisResponse) =>
+      returnToHref
+        ? `/account/analysis/${analysis.id}?from=admin&returnTo=${encodeURIComponent(returnToHref)}`
+        : `/account/analysis/${analysis.id}?from=admin`,
+    [returnToHref],
+  );
+
   const columns = useMemo(
     () =>
       createAnalysisColumns({
@@ -194,17 +212,14 @@ const AdminAnalyses = () => {
         hasRunning,
         actionsHeader: adminDict.actions,
         userHeader: adminDict.user,
+        getDetailHref,
         renderActions: (analysis) => (
           <div className="flex items-center gap-1.5">
             <IconButton
               variant="primary"
               label={analysisDict.view}
               icon={<Eye size={18} />}
-              href={
-                returnToHref
-                  ? `/account/analysis/${analysis.id}?from=admin&returnTo=${encodeURIComponent(returnToHref)}`
-                  : `/account/analysis/${analysis.id}?from=admin`
-              }
+              href={getDetailHref(analysis)}
             />
             <IconButton
               label={adminDict.edit}
@@ -220,7 +235,7 @@ const AdminAnalyses = () => {
           </div>
         ),
       }),
-    [adminDict, analysisDict, analysisTypeDict, lang, returnToHref, hasRunning],
+    [adminDict, analysisDict, analysisTypeDict, lang, getDetailHref, hasRunning],
   );
 
   return (
@@ -242,9 +257,19 @@ const AdminAnalyses = () => {
             type="text"
             value={searchInput}
             placeholder={analysisDict.filterBySample}
-            className={`${input_class} pl-9`}
+            className={`${input_class} pl-9 ${searchInput ? "pr-9" : ""}`}
             onChange={(e) => handleFilterChange(e.target.value)}
           />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={handleClearSearch}
+              aria-label={`Clear ${analysisDict.filterBySample}`}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
         <div className="sm:w-48 sm:flex-none">
           <SmartSelect
@@ -284,6 +309,7 @@ const AdminAnalyses = () => {
         >
           <X size={16} />
           {analysisDict.clearFilters}
+          {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
         </Button>
       </div>
 

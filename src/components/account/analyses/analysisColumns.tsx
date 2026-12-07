@@ -1,6 +1,7 @@
 import React from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
+import CustomLink from "@/components/common/CustomLink";
 import { formatDate, formatDuration } from "@/utils/formatters";
 import type { AnalysisResponse } from "@/redux/services/analyses/analysesService";
 
@@ -22,6 +23,7 @@ interface AnalysisColumnsConfig {
   hasRunning: boolean;
   actionsHeader: string;
   userHeader?: string;
+  getDetailHref?: (analysis: AnalysisResponse) => string;
   renderActions: (analysis: AnalysisResponse) => React.ReactNode;
 }
 
@@ -32,19 +34,34 @@ export const createAnalysisColumns = ({
   hasRunning,
   actionsHeader,
   userHeader,
+  getDetailHref,
   renderActions,
 }: AnalysisColumnsConfig) => [
   columnHelper.accessor("sample", {
     header: analysisDict.sample,
     size: 130,
-    cell: (info) => (
-      <span
-        title={info.getValue()}
-        className="line-clamp-2 sm:truncate sm:block"
-      >
-        {info.getValue() || "-"}
-      </span>
-    ),
+    cell: (info) => {
+      const value = info.getValue();
+      if (getDetailHref && value) {
+        return (
+          <CustomLink
+            href={getDetailHref(info.row.original)}
+            title={value}
+            className="line-clamp-2 sm:truncate sm:block font-medium text-foreground hover:text-cabgen-200 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 rounded"
+          >
+            {value}
+          </CustomLink>
+        );
+      }
+      return (
+        <span
+          title={value}
+          className="line-clamp-2 sm:truncate sm:block"
+        >
+          {value || "-"}
+        </span>
+      );
+    },
   }),
   ...(userHeader
     ? [

@@ -37,8 +37,10 @@ export const common = {
     clear: "Clear",
     selected: "{count} selected",
     pagination: {
+      first: "First page",
       previous: "Previous page",
       next: "Next page",
+      last: "Last page",
       page: "Page {page} of {total}",
     },
   },

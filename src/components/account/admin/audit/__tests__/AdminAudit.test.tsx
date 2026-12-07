@@ -170,7 +170,7 @@ describe("AdminAudit", () => {
     expect(screen.getByLabelText("Filtrar por data")).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Limpar filtros" }),
-    ).toBeTruthy();
+    ).toBeDisabled();
     expect(screen.getByText("LOGIN")).toBeTruthy();
     expect(screen.getByText("UPLOAD")).toBeTruthy();
     expect(screen.getByText("ana")).toBeTruthy();
@@ -224,7 +224,9 @@ describe("AdminAudit", () => {
     });
     expect(lastQueryArgs()?.date).toBe("2026-02-20");
 
-    fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
+    const clearBtn = screen.getByRole("button", { name: "Limpar filtros (2)" });
+    expect(clearBtn).toBeEnabled();
+    fireEvent.click(clearBtn);
     expect(lastQueryArgs()).toEqual({
       source: "",
       status: "",
@@ -239,6 +241,19 @@ describe("AdminAudit", () => {
     expect(
       (screen.getByLabelText("Filtrar por data") as HTMLInputElement).value,
     ).toBe("");
+  });
+
+  it("clears text input via inline clear button", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    const sourceInput = screen.getByPlaceholderText("Filtrar por origem");
+    await user.type(sourceInput, "lab");
+    await user.click(
+      screen.getByRole("button", { name: "Clear Filtrar por origem" }),
+    );
+    expect(sourceInput).toHaveValue("");
+    expect(lastQueryArgs()?.source).toBe("");
   });
 
   it("captures user and event select filters", async () => {

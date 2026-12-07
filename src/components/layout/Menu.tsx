@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import CustomLink from "@/components/common/CustomLink";
+import { stripLocalePrefix } from "@/hooks/useUrlQueryState";
 import Image from "next/image";
 import {
   HomeIcon,
@@ -30,6 +32,27 @@ const Menu = ({ lang }: { lang: Locale }) => {
   const {
     dictionary: { Menu: Navbar, General },
   } = getTranslateClient(lang);
+
+  const pathname = usePathname() ?? "/";
+  const normalizedPath = stripLocalePrefix(pathname);
+  const isRouteActive = (link: string) =>
+    link === "/"
+      ? normalizedPath === "/"
+      : normalizedPath === link || normalizedPath.startsWith(`${link}/`);
+
+  const desktopLinkClass = (active: boolean) =>
+    `inline-flex items-center p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+      active
+        ? "fill-cabgen-200 dark:fill-cabgen-700 bg-white/15"
+        : "fill-white dark:fill-black hover:fill-cabgen-300"
+    }`;
+
+  const mobileLinkClass = (active: boolean) =>
+    `flex flex-row justify-start items-center gap-2 h-12 px-2 py-2 rounded-lg cursor-pointer transition-colors ${
+      active
+        ? "bg-cabgen-300/30 font-semibold text-white dark:text-black fill-cabgen-200 dark:fill-cabgen-700"
+        : "fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300"
+    }`;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const handleMenu = () => {
@@ -69,23 +92,27 @@ const Menu = ({ lang }: { lang: Locale }) => {
         </CustomLink>
         {/* Menu */}
         <ul className="hidden md:flex md:flex-row md:justify-center md:items-center md:gap-5">
-          {items.map(({ link, name, icon }, idx) => (
-            <li key={idx}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <CustomLink
-                    href={link}
-                    lang={lang}
-                    aria-label={name}
-                    className="fill-white dark:fill-black hover:fill-cabgen-300 inline-flex items-center"
-                  >
-                    {icon}
-                  </CustomLink>
-                </TooltipTrigger>
-                <TooltipContent>{name}</TooltipContent>
-              </Tooltip>
-            </li>
-          ))}
+          {items.map(({ link, name, icon }, idx) => {
+            const active = isRouteActive(link);
+            return (
+              <li key={idx}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <CustomLink
+                      href={link}
+                      lang={lang}
+                      aria-label={name}
+                      aria-current={active ? "page" : undefined}
+                      className={desktopLinkClass(active)}
+                    >
+                      {icon}
+                    </CustomLink>
+                  </TooltipTrigger>
+                  <TooltipContent>{name}</TooltipContent>
+                </Tooltip>
+              </li>
+            );
+          })}
           {isAuthenticated ? (
             <>
               <li>
@@ -95,7 +122,8 @@ const Menu = ({ lang }: { lang: Locale }) => {
                       href="/account"
                       lang={lang}
                       aria-label={Navbar.account}
-                      className="fill-white dark:fill-black hover:fill-cabgen-300 inline-flex items-center"
+                      aria-current={isRouteActive("/account") ? "page" : undefined}
+                      className={desktopLinkClass(isRouteActive("/account"))}
                     >
                       <AccountIcon />
                     </CustomLink>
@@ -110,7 +138,7 @@ const Menu = ({ lang }: { lang: Locale }) => {
                       type="button"
                       onClick={handleLogout}
                       aria-label={Navbar.logout}
-                      className="fill-white dark:fill-black hover:fill-cabgen-300 cursor-pointer inline-flex items-center"
+                      className="fill-white dark:fill-black hover:fill-cabgen-300 cursor-pointer inline-flex items-center p-1.5 rounded-lg"
                     >
                       <LogoutIcon />
                     </button>
@@ -127,7 +155,8 @@ const Menu = ({ lang }: { lang: Locale }) => {
                     href="/login"
                     lang={lang}
                     aria-label={Navbar.login}
-                    className="fill-white dark:fill-black hover:fill-cabgen-300 inline-flex items-center"
+                    aria-current={isRouteActive("/login") ? "page" : undefined}
+                    className={desktopLinkClass(isRouteActive("/login"))}
                   >
                     <LoginIcon />
                   </CustomLink>
@@ -182,24 +211,29 @@ const Menu = ({ lang }: { lang: Locale }) => {
         </div>
         <div className="flex-col py-3">
           <ul>
-            {items.map(({ link, name, icon }, idx) => (
-              <li key={idx}>
-                <CustomLink
-                  href={link}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
-                >
-                  {icon} {name}
-                </CustomLink>
-              </li>
-            ))}
+            {items.map(({ link, name, icon }, idx) => {
+              const active = isRouteActive(link);
+              return (
+                <li key={idx}>
+                  <CustomLink
+                    href={link}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={mobileLinkClass(active)}
+                  >
+                    {icon} {name}
+                  </CustomLink>
+                </li>
+              );
+            })}
             {isAuthenticated ? (
               <>
                 <li>
                   <CustomLink
                     href="/account"
                     onClick={() => setMenuOpen(false)}
-                    className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
+                    aria-current={isRouteActive("/account") ? "page" : undefined}
+                    className={mobileLinkClass(isRouteActive("/account"))}
                   >
                     <AccountIcon /> {Navbar.account}
                   </CustomLink>
@@ -208,7 +242,7 @@ const Menu = ({ lang }: { lang: Locale }) => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
+                    className="w-full flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 px-2 py-2 cursor-pointer"
                   >
                     <LogoutIcon /> {Navbar.logout}
                   </button>
@@ -219,7 +253,8 @@ const Menu = ({ lang }: { lang: Locale }) => {
                 <CustomLink
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="flex flex-row justify-start items-center gap-2 fill-white dark:fill-black text-white dark:text-black hover:text-cabgen-300 hover:fill-cabgen-300 h-12 py-2 cursor-pointer"
+                  aria-current={isRouteActive("/login") ? "page" : undefined}
+                  className={mobileLinkClass(isRouteActive("/login"))}
                 >
                   <LoginIcon /> {Navbar.login}
                 </CustomLink>
