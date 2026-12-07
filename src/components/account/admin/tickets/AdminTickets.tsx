@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import { useUrlQueryState } from "@/hooks/useUrlQueryState";
 import { formatApiError } from "@/utils/formatApiError";
 import {
   MessageSquare,
@@ -44,8 +45,14 @@ const AdminTickets = () => {
   const dict = AccountDict.admin;
   const { user } = useAuth();
 
-  const [statusFilter, setStatusFilter] =
-    useState<(typeof FILTERS)[number]["value"]>("OPEN");
+  const { values: params, setParams } = useUrlQueryState({ status: "OPEN" });
+  const rawStatus = params.status.toUpperCase();
+  const statusFilter: (typeof FILTERS)[number]["value"] = FILTERS.some(
+    (f) => f.value === rawStatus,
+  )
+    ? (rawStatus as (typeof FILTERS)[number]["value"])
+    : "OPEN";
+
   const [modal, setModal] = useState<{
     type: "delete" | "view" | null;
     ticket?: TicketResponse;
@@ -61,6 +68,7 @@ const AdminTickets = () => {
   const {
     data = [],
     isLoading: loadingTickets,
+    isFetching: fetchingTickets,
     error: ticketsError,
     refetch: refetchTickets,
   } = useGetTicketsQuery({
@@ -207,7 +215,7 @@ const AdminTickets = () => {
         {FILTERS.map((filter) => (
           <button
             key={filter.value}
-            onClick={() => setStatusFilter(filter.value)}
+            onClick={() => setParams({ status: filter.value })}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 ${
               statusFilter === filter.value
                 ? "bg-cabgen-200 text-white"
@@ -224,6 +232,7 @@ const AdminTickets = () => {
         data={data}
         columns={columns}
         loading={loadingTickets}
+        fetching={Boolean(fetchingTickets && !loadingTickets)}
         error={ticketsError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}

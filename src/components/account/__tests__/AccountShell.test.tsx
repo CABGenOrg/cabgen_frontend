@@ -6,7 +6,7 @@ import AccountShell from "../AccountShell";
 const mocks = vi.hoisted(() => ({
   router: { replace: vi.fn() },
   pathname: "/account" as string,
-  searchFrom: null as string | null,
+  search: "" as string,
   lang: "pt" as string,
   auth: {
     user: null as { user_role?: string } | null,
@@ -20,9 +20,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({
   usePathname: () => mocks.pathname,
   useRouter: () => mocks.router,
-  useSearchParams: () => ({
-    get: (key: string) => (key === "from" ? mocks.searchFrom : null),
-  }),
+  useSearchParams: () => new URLSearchParams(mocks.search),
 }));
 
 vi.mock("@/providers/LanguageContext", () => ({
@@ -78,7 +76,7 @@ const renderShell = () =>
 
 beforeEach(() => {
   mocks.pathname = "/account";
-  mocks.searchFrom = null;
+  mocks.search = "";
   mocks.lang = "pt";
   mocks.router.replace.mockClear();
   mocks.auth.user = null;
@@ -171,12 +169,25 @@ describe("AccountShell - breadcrumbs", () => {
   it("builds admin-origin breadcrumbs for an analysis detail", () => {
     authenticate();
     mocks.pathname = "/account/analysis/42";
-    mocks.searchFrom = "admin";
+    mocks.search = "from=admin";
     renderShell();
     const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
     const allAnalyses = within(nav).getByRole("link", { name: "Todas as análises" });
     expect(allAnalyses.getAttribute("href")).toBe("/account/admin/analyses");
     expect(within(nav).getByText("Detalhes da análise")).toBeTruthy();
+  });
+
+  it("preserves sanitized returnTo in breadcrumbs and skips locale segment", () => {
+    authenticate();
+    mocks.lang = "en";
+    mocks.pathname = "/en/account/analysis/42";
+    mocks.search = `from=admin&returnTo=${encodeURIComponent("/account/admin/analyses?type=assembly&page=2")}`;
+    renderShell();
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(nav).getByRole("link", { name: "Visão geral" }).getAttribute("href")).toBe("/en/account");
+    expect(within(nav).getByRole("link", { name: "Todas as análises" }).getAttribute("href")).toBe(
+      "/en/account/admin/analyses?type=assembly&page=2",
+    );
   });
 
   it("builds user breadcrumbs for an analysis detail", () => {

@@ -97,6 +97,7 @@ export const account = {
       filterByType: "Filtrar por Tipo",
       filterByUsername: "Filtrar por Usuario",
       filterAll: "Todos",
+      clearFilters: "Limpiar filtros",
       deleteConfirm: "¿Está seguro de que desea eliminar este análisis?",
       createAnalysis: "Crear Análisis",
       selectType: "Seleccionar tipo",

@@ -1,17 +1,14 @@
 import "@testing-library/jest-dom";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import AdminNav from "../AdminNav";
 
 const mocks = vi.hoisted(() => ({
   pathname: "/account/admin/users",
-  push: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => mocks.pathname,
-  useRouter: () => ({ push: mocks.push }),
 }));
 
 vi.mock("@/providers/LanguageContext", () => ({
@@ -57,47 +54,40 @@ const expectedTabs = [
 describe("AdminNav", () => {
   beforeEach(() => {
     mocks.pathname = "/account/admin/users";
-    mocks.push.mockReset();
   });
 
   afterEach(() => {
     vi.clearAllMocks();
   });
 
-  it("renders one button per admin tab", () => {
+  it("renders one link per admin tab with expected hrefs", () => {
     render(<AdminNav />);
-    expect(screen.getAllByRole("button")).toHaveLength(expectedTabs.length);
-    for (const { label } of expectedTabs) {
-      expect(screen.getByRole("button", { name: label })).toBeTruthy();
+    expect(screen.getAllByRole("link")).toHaveLength(expectedTabs.length);
+    for (const { label, href } of expectedTabs) {
+      expect(screen.getByRole("link", { name: label })).toHaveAttribute(
+        "href",
+        href,
+      );
     }
   });
 
   it("marks the tab matching the pathname as current page", () => {
     render(<AdminNav />);
-    const active = screen.getByRole("button", { name: "Usuários" });
+    const active = screen.getByRole("link", { name: "Usuários" });
     expect(active).toHaveAttribute("aria-current", "page");
-    const inactive = screen.getByRole("button", { name: "Auditoria" });
+    const inactive = screen.getByRole("link", { name: "Auditoria" });
     expect(inactive).not.toHaveAttribute("aria-current");
   });
 
   it("updates the active tab when the pathname changes", () => {
     mocks.pathname = "/account/admin/audit";
     render(<AdminNav />);
-    expect(screen.getByRole("button", { name: "Auditoria" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Auditoria" })).toHaveAttribute(
       "aria-current",
       "page",
     );
     expect(
-      screen.getByRole("button", { name: "Usuários" }),
+      screen.getByRole("link", { name: "Usuários" }),
     ).not.toHaveAttribute("aria-current");
-  });
-
-  it("navigates to the tab href on click", async () => {
-    const user = userEvent.setup();
-    render(<AdminNav />);
-    await user.click(screen.getByRole("button", { name: "Origens" }));
-    expect(mocks.push).toHaveBeenCalledWith("/account/admin/origins");
-    await user.click(screen.getByRole("button", { name: "Auditoria" }));
-    expect(mocks.push).toHaveBeenCalledWith("/account/admin/audit");
   });
 });

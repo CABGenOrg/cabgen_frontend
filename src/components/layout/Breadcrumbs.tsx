@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import CustomLink from "@/components/common/CustomLink";
 
 export interface BreadcrumbItem {
   label: string;
@@ -21,12 +21,12 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
           <li key={idx} className="flex items-center gap-1">
             {idx > 0 && <ChevronRight size={14} className="text-muted-foreground/60" />}
             {item.href ? (
-              <Link
+              <CustomLink
                 href={item.href}
                 className="hover:text-cabgen-200 transition-colors"
               >
                 {item.label}
-              </Link>
+              </CustomLink>
             ) : (
               <span className="text-foreground font-medium">{item.label}</span>
             )}

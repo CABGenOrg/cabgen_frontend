@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import CustomLink from "@/components/common/CustomLink";
 import {
   Users,
   Globe,
@@ -50,7 +51,6 @@ const adminTabs = [
 
 const AdminNav = () => {
   const pathname = usePathname();
-  const router = useRouter();
   const lang = useLanguage();
   const {
     dictionary: { Account: AccountDict },
@@ -64,10 +64,9 @@ const AdminNav = () => {
         const label =
           dictKey === "audit" ? dict.audit.title : dict[dictKey];
         return (
-          <button
+          <CustomLink
             key={href}
-            type="button"
-            onClick={() => router.push(href)}
+            href={href}
             title={label}
             aria-label={label}
             aria-current={active ? "page" : undefined}
@@ -78,7 +77,7 @@ const AdminNav = () => {
             }`}
           >
             <Icon size={18} />
-          </button>
+          </CustomLink>
         );
       })}
     </nav>

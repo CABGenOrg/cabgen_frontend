@@ -21,6 +21,7 @@ import Breadcrumbs, {
   type BreadcrumbItem,
 } from "@/components/layout/Breadcrumbs";
 import Loading from "@/components/common/Loading";
+import { sanitizeReturnTo } from "@/hooks/useUrlQueryState";
 
 interface SidebarLink {
   linkName: string;
@@ -86,6 +87,7 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
     let currentPath = "";
 
     for (const segment of segments) {
+      if ((i18n.locales as readonly string[]).includes(segment)) continue;
       currentPath += `/${segment}`;
       const label = crumbMap[segment];
       if (!label) continue;
@@ -97,20 +99,27 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
     if (rel.length === 3 && rel[1] === "analysis") {
       const detailLabel = AccountDict.analyses.detail.title;
       const fromAdmin = searchParams.get("from") === "admin";
+      const fallbackHref = fromAdmin
+        ? "/account/admin/analyses"
+        : "/account/analysis";
+      const backHref = sanitizeReturnTo(
+        searchParams.get("returnTo"),
+        fallbackHref,
+      );
       if (fromAdmin) {
         return [
           { label: AccountDict.sidebar.overview, href: "/account" },
           { label: AccountDict.sidebar.admin, href: "/account/admin" },
           {
             label: AccountDict.admin.allAnalyses,
-            href: "/account/admin/analyses",
+            href: backHref,
           },
           { label: detailLabel },
         ];
       }
       return [
         { label: AccountDict.sidebar.overview, href: "/account" },
-        { label: AccountDict.sidebar.analysis, href: "/account/analysis" },
+        { label: AccountDict.sidebar.analysis, href: backHref },
         { label: detailLabel },
       ];
     }

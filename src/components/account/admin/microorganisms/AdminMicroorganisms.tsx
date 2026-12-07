@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useUrlQueryState } from "@/hooks/useUrlQueryState";
 import { formatApiError } from "@/utils/formatApiError";
 import { Bug, Pencil, Trash2 } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -37,21 +38,25 @@ const AdminMicroorganisms = () => {
   }>({ type: null });
   const closeModal = () => setModal({ type: null });
 
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { values: params, setParams } = useUrlQueryState({ q: "" });
+  const debouncedSearch = params.q;
   const {
     data: fullData = [],
     isLoading: loadingMicroorganisms,
+    isFetching: fetchingMicroorganisms,
     error: fullError,
     refetch: refetchMicroorganisms,
   } = useGetMicroorganismsQuery(lang);
   const {
     data: searchData = [],
+    isFetching: fetchingSearch,
     error: searchError,
     refetch: refetchSearch,
   } = useGetMicroorganismsBySpeciesQuery(debouncedSearch, {
     skip: !debouncedSearch,
   });
   const data = debouncedSearch ? searchData : fullData;
+  const tableFetching = debouncedSearch ? fetchingSearch : fetchingMicroorganisms;
   const tableError = debouncedSearch ? searchError : fullError;
   const tableRefetch = debouncedSearch ? refetchSearch : refetchMicroorganisms;
   const [deleteMicroorganism, { isLoading: deleting, error: deleteError }] =
@@ -141,12 +146,17 @@ const AdminMicroorganisms = () => {
         onAction={() => setModal({ type: "add" })}
       />
 
-      <SearchInput onSearch={setDebouncedSearch} placeholder={dict.search} />
+      <SearchInput
+        value={params.q}
+        onSearch={(term) => setParams({ q: term })}
+        placeholder={dict.search}
+      />
 
       <DataTable
         data={data}
         columns={columns}
         loading={loadingMicroorganisms}
+        fetching={Boolean(tableFetching && !loadingMicroorganisms)}
         error={tableError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}

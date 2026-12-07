@@ -6,6 +6,10 @@ import userEvent from "@testing-library/user-event";
 import IconButton from "../IconButton";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+vi.mock("@/providers/LanguageContext", () => ({
+  useLanguage: () => "pt",
+}));
+
 const renderIcon = (ui: ReactElement) =>
   render(<TooltipProvider>{ui}</TooltipProvider>);
 
@@ -39,5 +43,17 @@ describe("IconButton - Interaction", () => {
   it("is disabled when disabled prop set", () => {
     renderIcon(<IconButton label="Edit" icon={<span>E</span>} disabled />);
     expect(screen.getByRole("button")).toBeDisabled();
+  });
+
+  it("renders as a link when href is provided", () => {
+    renderIcon(
+      <IconButton
+        label="View"
+        icon={<span>V</span>}
+        href="/account/analysis/123"
+      />,
+    );
+    const link = screen.getByRole("link", { name: "View" });
+    expect(link).toHaveAttribute("href", "/account/analysis/123");
   });
 });

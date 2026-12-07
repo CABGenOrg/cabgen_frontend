@@ -238,14 +238,16 @@ describe("AdminOverview", () => {
     expect(screen.getByText("9")).toBeTruthy();
   });
 
-  it("navigates when a nav card is clicked", async () => {
-    const user = userEvent.setup();
+  it("renders nav cards as links with expected hrefs", async () => {
     render(<AdminOverview />);
     await screen.findByTestId("admin-overview-charts");
-    await user.click(screen.getByText("Usuários"));
-    expect(mocks.push).toHaveBeenCalledWith("/account/admin/users");
-    await user.click(screen.getByText("Todas as análises"));
-    expect(mocks.push).toHaveBeenCalledWith("/account/admin/analyses");
+    expect(screen.getByRole("link", { name: "Usuários" })).toHaveAttribute(
+      "href",
+      "/account/admin/users",
+    );
+    expect(
+      screen.getByRole("link", { name: "Todas as análises" }),
+    ).toHaveAttribute("href", "/account/admin/analyses");
   });
 
   it("renders charts with mapped data", async () => {

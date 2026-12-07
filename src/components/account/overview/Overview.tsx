@@ -2,7 +2,6 @@
 
 import React, { useMemo } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { User2, LayoutDashboard, Dna, Search, CheckCircle } from "lucide-react";
 import { useAuth } from "@/providers/AuthContext";
 import { useLanguage } from "@/providers/LanguageContext";
@@ -37,7 +36,6 @@ const OverviewCharts = dynamic(() => import("./OverviewCharts"), {
 const Overview = () => {
   const { user, isLoading: authLoading } = useAuth();
   const lang = useLanguage();
-  const router = useRouter();
   const {
     dictionary: { Account: AccountDict, Errors },
   } = getTranslateClient(lang);
@@ -147,19 +145,19 @@ const Overview = () => {
           icon={<Dna size={24} />}
           value={samples.length}
           label={overviewDict.totalSamples}
-          onClick={() => router.push("/account/sequences")}
+          href="/account/sequences"
         />
         <StatCard
           icon={<Search size={24} />}
           value={analyses.length}
           label={overviewDict.totalAnalyses}
-          onClick={() => router.push("/account/analysis")}
+          href="/account/analysis"
         />
         <StatCard
           icon={<CheckCircle size={24} />}
           value={analyses.filter((a) => a.status === "DONE").length}
           label={overviewDict.analysesDone}
-          onClick={() => router.push("/account/analysis")}
+          href="/account/analysis"
         />
       </div>
 

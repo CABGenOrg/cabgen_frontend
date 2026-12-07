@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { Dna, Pencil, Trash2, Upload, Eye, Download } from "lucide-react";
+import { useUrlQueryState, parsePositiveInt } from "@/hooks/useUrlQueryState";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
@@ -45,17 +46,20 @@ const AdminSamples = () => {
   }>({ type: null });
   const closeModal = () => setModal({ type: null });
 
-  const [page, setPage] = useState(1);
+  const { values: params, setParams } = useUrlQueryState({ q: "", page: "1" });
+  const page = parsePositiveInt(params.page);
+  const debouncedSearch = params.q;
   const {
     data: fullPaged,
     isLoading: loadingSamples,
+    isFetching: fetchingFull,
     error: fullError,
     refetch: refetchFull,
   } = useGetAdminSamplesQuery({ lang, page });
-  const [debouncedSearch, setDebouncedSearch] = useState("");
   const {
     data: searchPaged,
     isLoading: searchLoading,
+    isFetching: searchFetching,
     error: searchError,
     refetch: refetchSearch,
   } = useGetSamplesQuery(
@@ -67,12 +71,12 @@ const AdminSamples = () => {
   const totalPages =
     (debouncedSearch ? searchPaged : fullPaged)?.total_pages ?? 1;
   const tableLoading = debouncedSearch ? searchLoading : loadingSamples;
+  const tableFetching = debouncedSearch ? searchFetching : fetchingFull;
   const tableError = debouncedSearch ? searchError : fullError;
   const tableRefetch = debouncedSearch ? refetchSearch : refetchFull;
 
   const handleSearch = (value: string) => {
-    setPage(1);
-    setDebouncedSearch(value);
+    setParams({ q: value, page: "1" });
   };
 
   const { data: usersPaged } = useGetUsersQuery({ input: "" });
@@ -109,7 +113,9 @@ const AdminSamples = () => {
   const handleDelete = async () => {
     try {
       await deleteSample(modal.sample?.id ?? "").unwrap();
-      if (data.length === 1 && page > 1) setPage((p) => p - 1);
+      if (data.length === 1 && page > 1) {
+        setParams({ page: String(page - 1) });
+      }
       closeModal();
     } catch {}
   };
@@ -183,12 +189,17 @@ const AdminSamples = () => {
         </Button>
       </div>
 
-      <SearchInput onSearch={handleSearch} placeholder={adminDict.search} />
+      <SearchInput
+        value={params.q}
+        onSearch={handleSearch}
+        placeholder={adminDict.search}
+      />
 
       <DataTable
         data={data}
         columns={columns}
         loading={tableLoading}
+        fetching={Boolean(tableFetching && !tableLoading)}
         error={tableError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}
@@ -199,7 +210,7 @@ const AdminSamples = () => {
         countLabel={adminDict.showingSamples}
         page={page}
         totalPages={totalPages}
-        onPageChange={setPage}
+        onPageChange={(p) => setParams({ page: String(p) })}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

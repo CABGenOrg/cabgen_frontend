@@ -25,6 +25,7 @@ interface DataTableProps<TData> {
   data: TData[];
   columns: ColumnDef<TData, any>[];
   loading: boolean;
+  fetching?: boolean;
   emptyMessage: string;
   countLabel: string;
   emptyTitle?: string;
@@ -49,6 +50,7 @@ const DataTable = <TData,>({
   data,
   columns,
   loading,
+  fetching = false,
   emptyMessage,
   countLabel,
   emptyTitle,
@@ -118,7 +120,13 @@ const DataTable = <TData,>({
   const isEmpty = rows.length === 0;
 
   return (
-    <div className="bg-card rounded-lg shadow-md border border-border">
+    <div className="bg-card rounded-lg shadow-md border border-border overflow-hidden">
+      <div
+        className={`h-0.5 w-full transition-opacity ${
+          fetching && !loading ? "bg-cabgen-300 animate-pulse opacity-100" : "opacity-0"
+        }`}
+        aria-hidden="true"
+      />
       <div
         ref={tableContainerRef}
         className="overflow-auto max-h-[min(600px,70vh)]"
@@ -206,6 +214,11 @@ const DataTable = <TData,>({
             ))}
           </thead>
           <tbody
+            className={
+              fetching && !loading
+                ? "opacity-60 transition-opacity"
+                : "transition-opacity"
+            }
             style={{
               height: totalSize ? `${totalSize}px` : undefined,
               position: totalSize ? "relative" : undefined,

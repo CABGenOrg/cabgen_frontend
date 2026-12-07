@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useUrlQueryState, parsePositiveInt } from "@/hooks/useUrlQueryState";
 import { formatApiError } from "@/utils/formatApiError";
 import { Users, Pencil, Trash2, Power } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -36,23 +37,23 @@ const AdminUsers = () => {
   }>({ type: null });
   const closeModal = () => setModal({ type: null });
 
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [page, setPage] = useState(1);
+  const { values: params, setParams } = useUrlQueryState({ q: "", page: "1" });
+  const page = parsePositiveInt(params.page);
   const {
     data: paged,
     isLoading: loadingUsers,
+    isFetching: fetchingUsers,
     error: usersError,
     refetch: refetchUsers,
   } = useGetUsersQuery({
-    input: debouncedSearch,
+    input: params.q,
     page,
   });
   const data = paged?.data ?? [];
   const totalPages = paged?.total_pages ?? 1;
 
   const handleSearch = (value: string) => {
-    setPage(1);
-    setDebouncedSearch(value);
+    setParams({ q: value, page: "1" });
   };
 
   const [deleteUser, { isLoading: deleting, error: deleteError }] =
@@ -64,7 +65,9 @@ const AdminUsers = () => {
   const handleDelete = async () => {
     try {
       await deleteUser(modal.user?.id ?? "").unwrap();
-      if (data.length === 1 && page > 1) setPage((p) => p - 1);
+      if (data.length === 1 && page > 1) {
+        setParams({ page: String(page - 1) });
+      }
       closeModal();
     } catch {}
   };
@@ -164,12 +167,17 @@ const AdminUsers = () => {
         onAction={() => setModal({ type: "add" })}
       />
 
-      <SearchInput onSearch={handleSearch} placeholder={dict.search} />
+      <SearchInput
+        value={params.q}
+        onSearch={handleSearch}
+        placeholder={dict.search}
+      />
 
       <DataTable
         data={data}
         columns={columns}
         loading={loadingUsers}
+        fetching={Boolean(fetchingUsers && !loadingUsers)}
         error={usersError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}
@@ -180,7 +188,7 @@ const AdminUsers = () => {
         countLabel={dict.showing}
         page={page}
         totalPages={totalPages}
-        onPageChange={setPage}
+        onPageChange={(p) => setParams({ page: String(p) })}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

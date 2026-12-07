@@ -1,8 +1,12 @@
 "use client";
 
-import { useState, useMemo, useRef } from "react";
-import { Search, Eye, Pencil, Trash2, Download } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useState, useMemo, useRef, useEffect } from "react";
+import { Search, Eye, Pencil, Trash2, Download, X } from "lucide-react";
+import {
+  useUrlQueryState,
+  parsePositiveInt,
+  buildReturnToHref,
+} from "@/hooks/useUrlQueryState";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
@@ -28,9 +32,9 @@ import { createAnalysisColumns } from "@/components/account/analyses/analysisCol
 import AdminAnalysisModal from "./AdminAnalysisModal";
 
 const ALL_USERNAME = "__all__";
+const ALL_TYPE = "__all__";
 
 const AdminAnalyses = () => {
-  const router = useRouter();
   const lang = useLanguage();
   const {
     dictionary: { Account: AccountDict, Errors },
@@ -46,35 +50,75 @@ const AdminAnalyses = () => {
   }>({ type: null });
   const closeModal = () => setModal({ type: null });
 
-  const [filters, setFilters] = useState<{
-    originCode: string;
-    type: string;
-    username: string;
-  }>({ originCode: "", type: "", username: "" });
-  const [page, setPage] = useState(1);
+  const {
+    values: params,
+    setParams,
+    resetParams,
+    queryString,
+  } = useUrlQueryState({
+    q: "",
+    type: "",
+    username: "",
+    page: "1",
+  });
+  const page = parsePositiveInt(params.page);
+  const [prevQ, setPrevQ] = useState(params.q);
+  const [searchInput, setSearchInput] = useState(params.q);
   const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
-  const resetPaging = () => {
-    setPage(1);
-    setRowSelection({});
-  };
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const handleFilterChange = (key: string, value: string) => {
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  if (params.q !== prevQ) {
+    setPrevQ(params.q);
+    setSearchInput(params.q);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleFilterChange = (value: string) => {
+    setSearchInput(value);
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
-      setFilters((f) => ({ ...f, [key]: value }));
-      resetPaging();
+      setParams({ q: value, page: "1" });
+      setRowSelection({});
     }, 300);
   };
 
   const { data: enumOptions } = useGetEnumSelectOptionsQuery(lang);
-  const analysisTypeOptions = enumOptions?.analysis_types ?? [];
+  const analysisTypeOptions = [
+    { label: analysisDict.filterAll, value: ALL_TYPE },
+    ...(enumOptions?.analysis_types ?? []),
+  ];
+
+  const hasActiveFilters = Boolean(
+    searchInput || params.q || params.type || params.username,
+  );
+
+  const handleClearFilters = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setSearchInput("");
+    resetParams();
+    setRowSelection({});
+  };
 
   const {
     data: paged,
     isLoading: loadingAnalyses,
+    isFetching: fetchingAnalyses,
     error: analysesError,
     refetch: refetchAnalyses,
-  } = useGetAdminAnalysesQuery({ ...filters, page }, { pollingInterval: 15000 });
+  } = useGetAdminAnalysesQuery(
+    {
+      originCode: params.q,
+      type: params.type,
+      username: params.username,
+      page,
+    },
+    { pollingInterval: 15000 },
+  );
   const data = useMemo(() => paged?.data ?? [], [paged]);
   const totalPages = paged?.total_pages ?? 1;
 
@@ -89,7 +133,9 @@ const AdminAnalyses = () => {
   const handleDelete = async () => {
     try {
       await deleteAnalysis(modal.analysis?.id ?? "").unwrap();
-      if (data.length === 1 && page > 1) setPage((p) => p - 1);
+      if (data.length === 1 && page > 1) {
+        setParams({ page: String(page - 1) });
+      }
       closeModal();
     } catch {}
   };
@@ -135,6 +181,10 @@ const AdminAnalyses = () => {
     }
   };
 
+  const returnToHref = queryString
+    ? buildReturnToHref("/account/admin/analyses", queryString)
+    : "";
+
   const columns = useMemo(
     () =>
       createAnalysisColumns({
@@ -150,8 +200,10 @@ const AdminAnalyses = () => {
               variant="primary"
               label={analysisDict.view}
               icon={<Eye size={18} />}
-              onClick={() =>
-                router.push(`/account/analysis/${analysis.id}?from=admin`)
+              href={
+                returnToHref
+                  ? `/account/analysis/${analysis.id}?from=admin&returnTo=${encodeURIComponent(returnToHref)}`
+                  : `/account/analysis/${analysis.id}?from=admin`
               }
             />
             <IconButton
@@ -168,7 +220,7 @@ const AdminAnalyses = () => {
           </div>
         ),
       }),
-    [adminDict, analysisDict, analysisTypeDict, lang, router, hasRunning],
+    [adminDict, analysisDict, analysisTypeDict, lang, returnToHref, hasRunning],
   );
 
   return (
@@ -188,17 +240,21 @@ const AdminAnalyses = () => {
           />
           <input
             type="text"
+            value={searchInput}
             placeholder={analysisDict.filterBySample}
             className={`${input_class} pl-9`}
-            onChange={(e) => handleFilterChange("originCode", e.target.value)}
+            onChange={(e) => handleFilterChange(e.target.value)}
           />
         </div>
         <div className="sm:w-48 sm:flex-none">
           <SmartSelect
-            value={filters.type}
+            value={params.type}
             onChange={(value) => {
-              setFilters((f) => ({ ...f, type: value }));
-              resetPaging();
+              setParams({
+                type: value === ALL_TYPE ? "" : value,
+                page: "1",
+              });
+              setRowSelection({});
             }}
             options={analysisTypeOptions}
             placeholder={analysisDict.filterByType}
@@ -206,19 +262,29 @@ const AdminAnalyses = () => {
         </div>
         <div className="sm:w-48 sm:flex-none">
           <SmartSelect
-            value={filters.username}
+            value={params.username}
             onChange={(value) => {
-              setFilters((f) => ({
-                ...f,
+              setParams({
                 username: value === ALL_USERNAME ? "" : value,
-              }));
-              resetPaging();
+                page: "1",
+              });
+              setRowSelection({});
             }}
             options={usernameOptions}
             placeholder={analysisDict.filterByUsername}
             searchable
           />
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!hasActiveFilters}
+          onClick={handleClearFilters}
+          className="sm:flex-none flex items-center gap-1.5"
+        >
+          <X size={16} />
+          {analysisDict.clearFilters}
+        </Button>
       </div>
 
       <div className="flex flex-wrap justify-start gap-3 mb-4">
@@ -247,6 +313,7 @@ const AdminAnalyses = () => {
         data={data}
         columns={columns}
         loading={loadingAnalyses}
+        fetching={Boolean(fetchingAnalyses && !loadingAnalyses)}
         error={analysesError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}
@@ -265,7 +332,7 @@ const AdminAnalyses = () => {
         page={page}
         totalPages={totalPages}
         onPageChange={(p) => {
-          setPage(p);
+          setParams({ page: String(p) });
           setRowSelection({});
         }}
       />

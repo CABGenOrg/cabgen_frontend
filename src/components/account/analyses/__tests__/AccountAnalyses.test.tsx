@@ -24,7 +24,9 @@ vi.mock("@tanstack/react-virtual", () => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: mocks.push }),
+  usePathname: () => "/account/analysis",
+  useSearchParams: () => new URLSearchParams(mocks.search),
+  useRouter: () => ({ push: mocks.push, replace: mocks.replace }),
 }));
 
 vi.mock("@/providers/LanguageContext", () => ({
@@ -70,6 +72,8 @@ vi.mock("@/i18n/getTranslateClient", () => ({
           downloadTsv: "Baixar TSV",
           search: "Buscar...",
           filterByType: "Filtrar por Tipo",
+          filterAll: "Todos",
+          clearFilters: "Limpar filtros",
           deleteConfirm: "Tem certeza de que deseja excluir esta análise?",
           statusValues: {
             pending: "Pendente",
@@ -97,7 +101,9 @@ vi.mock("../CreateAnalysisModal", () => ({
 }));
 
 const mocks = vi.hoisted(() => ({
+  search: "",
   push: vi.fn(),
+  replace: vi.fn(),
   analyses: {
     data: undefined as { data: unknown[]; total_pages: number } | undefined,
     isLoading: false,
@@ -192,9 +198,11 @@ const renderPage = () =>
 
 describe("AccountAnalyses", () => {
   beforeEach(() => {
+    mocks.search = "";
     mocks.queryArgs.length = 0;
     loadedState();
     mocks.push.mockReset();
+    mocks.replace.mockReset();
     mocks.downloadTsv.mockReset();
     mocks.deleteAnalysis.mockReset();
     mocks.toast.mockReset();
@@ -242,11 +250,26 @@ describe("AccountAnalyses", () => {
     expect(mocks.analyses.refetch).toHaveBeenCalled();
   });
 
-  it("navigates to detail on view action", async () => {
-    const user = userEvent.setup();
+  it("renders detail links with returnTo when filters are active", () => {
+    mocks.search = "q=ORIGIN&page=2";
     renderPage();
-    await user.click(screen.getAllByRole("button", { name: "Ver" })[0]);
-    expect(mocks.push).toHaveBeenCalledWith("/account/analysis/analysis-1");
+    expect(screen.getAllByRole("link", { name: "Ver" })[0]).toHaveAttribute(
+      "href",
+      `/account/analysis/analysis-1?returnTo=${encodeURIComponent("/account/analysis?q=ORIGIN&page=2")}`,
+    );
+    expect(mocks.queryArgs[0]).toEqual({
+      originCode: "ORIGIN",
+      type: "",
+      page: 2,
+    });
+  });
+
+  it("renders view link pointing to detail page", () => {
+    renderPage();
+    expect(screen.getAllByRole("link", { name: "Ver" })[0]).toHaveAttribute(
+      "href",
+      "/account/analysis/analysis-1",
+    );
   });
 
   it("opens create modal from header action", async () => {
@@ -357,5 +380,25 @@ describe("AccountAnalyses", () => {
       { timeout: 2000 },
     );
     expect(lastQueryArgs()?.page).toBe(1);
+  });
+
+  it("clears active filters and resets URL on clear filters click", async () => {
+    const user = userEvent.setup();
+    mocks.search = "q=ORIGIN-42&type=fastqc&page=2";
+    renderPage();
+
+    const input = screen.getByPlaceholderText("Buscar...");
+    expect(input).toHaveValue("ORIGIN-42");
+
+    const clearBtn = screen.getByRole("button", { name: "Limpar filtros" });
+    expect(clearBtn).not.toBeDisabled();
+    await user.click(clearBtn);
+
+    expect(input).toHaveValue("");
+    expect(mocks.replace).toHaveBeenCalledWith("/account/analysis", {
+      scroll: false,
+    });
+    expect(lastQueryArgs()).toEqual({ originCode: "", type: "", page: 1 });
+    expect(clearBtn).toBeDisabled();
   });
 });

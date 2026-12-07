@@ -30,6 +30,12 @@ vi.mock("@/providers/LanguageContext", () => ({
   useLanguage: () => "pt",
 }));
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/account/admin/origins",
+  useSearchParams: () => new URLSearchParams(""),
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+}));
+
 vi.mock("@/i18n/getTranslateClient", () => ({
   getTranslateClient: () => ({
     dictionary: {

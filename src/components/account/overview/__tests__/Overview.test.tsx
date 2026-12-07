@@ -201,14 +201,18 @@ describe("Overview", () => {
     expect(screen.getByText("1")).toBeTruthy(); // done analyses
   });
 
-  it("navigates when stat cards are clicked", async () => {
-    const user = userEvent.setup();
+  it("renders stat cards as links with expected hrefs", async () => {
     render(<Overview />);
     await screen.findByTestId("overview-charts");
-    await user.click(screen.getByText("Amostras totais"));
-    expect(mocks.push).toHaveBeenCalledWith("/account/sequences");
-    await user.click(screen.getByText("Análises realizadas"));
-    expect(mocks.push).toHaveBeenCalledWith("/account/analysis");
+    expect(
+      screen.getByRole("link", { name: /Amostras totais/ }),
+    ).toHaveAttribute("href", "/account/sequences");
+    expect(
+      screen.getByRole("link", { name: /Análises realizadas/ }),
+    ).toHaveAttribute("href", "/account/analysis");
+    expect(
+      screen.getByRole("link", { name: /Análises concluídas/ }),
+    ).toHaveAttribute("href", "/account/analysis");
   });
 
   it("renders charts with mapped data", async () => {

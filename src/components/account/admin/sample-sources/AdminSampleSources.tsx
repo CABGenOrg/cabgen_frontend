@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useUrlQueryState } from "@/hooks/useUrlQueryState";
 import { formatApiError } from "@/utils/formatApiError";
 import { FlaskConical, Pencil, Trash2 } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -36,21 +37,25 @@ const AdminSampleSources = () => {
   }>({ type: null });
   const closeModal = () => setModal({ type: null });
 
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { values: params, setParams } = useUrlQueryState({ q: "" });
+  const debouncedSearch = params.q;
   const {
     data: fullData = [],
     isLoading: loadingSampleSources,
+    isFetching: fetchingSampleSources,
     error: fullError,
     refetch: refetchSampleSources,
   } = useGetSampleSourcesQuery(lang);
   const {
     data: searchData = [],
+    isFetching: fetchingSearch,
     error: searchError,
     refetch: refetchSearch,
   } = useGetSampleSourcesNyNameOrGroupQuery(debouncedSearch, {
     skip: !debouncedSearch,
   });
   const data = debouncedSearch ? searchData : fullData;
+  const tableFetching = debouncedSearch ? fetchingSearch : fetchingSampleSources;
   const tableError = debouncedSearch ? searchError : fullError;
   const tableRefetch = debouncedSearch ? refetchSearch : refetchSampleSources;
   const [deleteSampleSource, { isLoading: deleting, error: deleteError }] =
@@ -129,12 +134,17 @@ const AdminSampleSources = () => {
         onAction={() => setModal({ type: "add" })}
       />
 
-      <SearchInput onSearch={setDebouncedSearch} placeholder={dict.search} />
+      <SearchInput
+        value={params.q}
+        onSearch={(term) => setParams({ q: term })}
+        placeholder={dict.search}
+      />
 
       <DataTable
         data={data}
         columns={columns}
         loading={loadingSampleSources}
+        fetching={Boolean(tableFetching && !loadingSampleSources)}
         error={tableError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}

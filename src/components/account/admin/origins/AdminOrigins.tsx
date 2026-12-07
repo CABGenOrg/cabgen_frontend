@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useUrlQueryState } from "@/hooks/useUrlQueryState";
 import { formatApiError } from "@/utils/formatApiError";
 import { Globe, Pencil, Trash2 } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -36,21 +37,25 @@ const AdminOrigins = () => {
   }>({ type: null });
   const closeModal = () => setModal({ type: null });
 
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { values: params, setParams } = useUrlQueryState({ q: "" });
+  const debouncedSearch = params.q;
   const {
     data: fullData = [],
     isLoading: loadingOrigins,
+    isFetching: fetchingOrigins,
     error: fullError,
     refetch: refetchOrigins,
   } = useGetOriginsQuery(lang);
   const {
     data: searchData = [],
+    isFetching: fetchingSearch,
     error: searchError,
     refetch: refetchSearch,
   } = useGetOriginsByNameQuery(debouncedSearch, {
     skip: !debouncedSearch,
   });
   const data = debouncedSearch ? searchData : fullData;
+  const tableFetching = debouncedSearch ? fetchingSearch : fetchingOrigins;
   const tableError = debouncedSearch ? searchError : fullError;
   const tableRefetch = debouncedSearch ? refetchSearch : refetchOrigins;
   const [deleteOrigin, { isLoading: deleting, error: deleteError }] =
@@ -120,12 +125,17 @@ const AdminOrigins = () => {
         onAction={() => setModal({ type: "add" })}
       />
 
-      <SearchInput onSearch={setDebouncedSearch} placeholder={dict.search} />
+      <SearchInput
+        value={params.q}
+        onSearch={(term) => setParams({ q: term })}
+        placeholder={dict.search}
+      />
 
       <DataTable
         data={data}
         columns={columns}
         loading={loadingOrigins}
+        fetching={Boolean(tableFetching && !loadingOrigins)}
         error={tableError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}

@@ -6,6 +6,7 @@ import AccountAnalysisDetail from "../AccountAnalysisDetail";
 import type { AnalysisResponse } from "@/redux/services/analyses/analysesService";
 
 const mocks = vi.hoisted(() => ({
+  search: "",
   user: null as { user_role?: string } | null,
   authLoading: false,
   adminQuery: {
@@ -29,6 +30,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("next/navigation", () => ({
   useParams: () => ({ id: "analysis-1" }),
+  useSearchParams: () => new URLSearchParams(mocks.search),
 }));
 
 vi.mock("@/providers/LanguageContext", () => ({
@@ -60,6 +62,7 @@ vi.mock("@/i18n/getTranslateClient", () => ({
           },
           detail: {
             title: "Resultados da Análise",
+            back: "Voltar para análises",
             fastqc: "FastQC",
             genomic: "Genômica",
             species: "Espécies",
@@ -429,5 +432,20 @@ describe("AccountAnalysisDetail", () => {
     await waitFor(() =>
       expect(mocks.saveBlob).toHaveBeenCalledWith(blob, "ORIGIN-42.zip"),
     );
+  });
+
+  it("renders back link using returnTo query param or fallback", () => {
+    mocks.search = "";
+    const { unmount } = renderPage();
+    expect(
+      screen.getByRole("link", { name: "Voltar para análises" }),
+    ).toHaveAttribute("href", "/account/analysis");
+    unmount();
+
+    mocks.search = `from=admin&returnTo=${encodeURIComponent("/account/admin/analyses?type=assembly&page=2")}`;
+    renderPage();
+    expect(
+      screen.getByRole("link", { name: "Voltar para análises" }),
+    ).toHaveAttribute("href", "/account/admin/analyses?type=assembly&page=2");
   });
 });

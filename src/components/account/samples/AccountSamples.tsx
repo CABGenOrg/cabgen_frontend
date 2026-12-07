@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { Upload, Pencil, Trash2, Dna, Eye, Download } from "lucide-react";
+import { useUrlQueryState, parsePositiveInt } from "@/hooks/useUrlQueryState";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
@@ -41,15 +42,16 @@ const AccountSamples = () => {
 
   const closeModal = () => setModal({ type: null });
 
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [page, setPage] = useState(1);
+  const { values: params, setParams } = useUrlQueryState({ q: "", page: "1" });
+  const page = parsePositiveInt(params.page);
   const {
     data: paged,
     isLoading: loadingSamples,
+    isFetching: fetchingSamples,
     error: samplesError,
     refetch: refetchSamples,
   } = useGetSamplesQuery({
-    input: debouncedSearch,
+    input: params.q,
     lang,
     page,
   });
@@ -57,8 +59,7 @@ const AccountSamples = () => {
   const totalPages = paged?.total_pages ?? 1;
 
   const handleSearch = (value: string) => {
-    setPage(1);
-    setDebouncedSearch(value);
+    setParams({ q: value, page: "1" });
   };
 
   const [createSamplesFromTable] = useCreateSamplesFromTableMutation();
@@ -86,7 +87,9 @@ const AccountSamples = () => {
   const handleDelete = async () => {
     try {
       await deleteSample(modal.sample?.id ?? "").unwrap();
-      if (data.length === 1 && page > 1) setPage((p) => p - 1);
+      if (data.length === 1 && page > 1) {
+        setParams({ page: String(page - 1) });
+      }
       closeModal();
     } catch {}
   };
@@ -159,12 +162,17 @@ const AccountSamples = () => {
         </Button>
       </div>
 
-      <SearchInput onSearch={handleSearch} placeholder={dict.search} />
+      <SearchInput
+        value={params.q}
+        onSearch={handleSearch}
+        placeholder={dict.search}
+      />
 
       <DataTable
         data={data}
         columns={columns}
         loading={loadingSamples}
+        fetching={Boolean(fetchingSamples && !loadingSamples)}
         error={samplesError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}
@@ -175,7 +183,7 @@ const AccountSamples = () => {
         countLabel={dict.showing}
         page={page}
         totalPages={totalPages}
-        onPageChange={setPage}
+        onPageChange={(p) => setParams({ page: String(p) })}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

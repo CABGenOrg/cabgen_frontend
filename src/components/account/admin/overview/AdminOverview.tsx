@@ -2,7 +2,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import CustomLink from "@/components/common/CustomLink";
 import {
   Users,
   Globe,
@@ -53,7 +53,6 @@ const AdminOverviewCharts = dynamic(() => import("./AdminOverviewCharts"), {
 
 const AdminOverview = () => {
   const lang = useLanguage();
-  const router = useRouter();
   const {
     dictionary: { Account: AccountDict, Errors },
   } = getTranslateClient(lang);
@@ -139,10 +138,10 @@ const AdminOverview = () => {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6 mb-6">
         {navCards.map((card) => (
-          <div
+          <CustomLink
             key={card.title}
-            onClick={() => router.push(card.href)}
-            className="bg-card rounded-lg shadow-md border border-border p-5 flex items-center gap-4 cursor-pointer hover:bg-muted/50 transition-colors animate-fade-in-up"
+            href={card.href}
+            className="bg-card rounded-lg shadow-md border border-border p-5 flex items-center gap-4 cursor-pointer hover:bg-muted/50 transition-colors animate-fade-in-up focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200"
           >
             <div className="w-12 h-12 rounded-full bg-cabgen-100 flex items-center justify-center text-white shrink-0">
               {card.icon}
@@ -150,7 +149,7 @@ const AdminOverview = () => {
             <div>
               <p className="text-lg font-semibold text-foreground">{card.title}</p>
             </div>
-          </div>
+          </CustomLink>
         ))}
       </div>
 

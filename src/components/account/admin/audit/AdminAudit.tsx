@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Search, ScrollText, X } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
+import { useUrlQueryState } from "@/hooks/useUrlQueryState";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
 import { SmartSelect } from "@/components/forms/SmartSelect";
@@ -28,33 +29,68 @@ const AdminAudit = () => {
   const adminDict = AccountDict.admin;
   const auditDict = adminDict.audit;
 
-  const [filters, setFilters] = useState<{
-    source: string;
-    status: string;
-    date: string;
-    user_id: string;
-    event: string;
-  }>({ source: "", status: "", date: "", user_id: "", event: "" });
-  // Controlled values for text/date inputs so the clear button resets what is visible
-  const [inputs, setInputs] = useState({ source: "", status: "", date: "" });
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const handleFilterChange = (key: string, value: string) => {
+  const {
+    values: filters,
+    setParams,
+    resetParams,
+  } = useUrlQueryState({
+    source: "",
+    status: "",
+    date: "",
+    user_id: "",
+    event: "",
+  });
+  // Controlled values for text/date inputs so the clear button and URL sync stay visible
+  const [prevFilters, setPrevFilters] = useState({
+    source: filters.source,
+    status: filters.status,
+    date: filters.date,
+  });
+  const [inputs, setInputs] = useState({
+    source: filters.source,
+    status: filters.status,
+    date: filters.date,
+  });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  if (
+    filters.source !== prevFilters.source ||
+    filters.status !== prevFilters.status ||
+    filters.date !== prevFilters.date
+  ) {
+    const synced = {
+      source: filters.source,
+      status: filters.status,
+      date: filters.date,
+    };
+    setPrevFilters(synced);
+    setInputs(synced);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleFilterChange = (key: "source" | "status", value: string) => {
     setInputs((v) => ({ ...v, [key]: value }));
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
-      setFilters((f) => ({ ...f, [key]: value }));
+      setParams({ [key]: value });
     }, 300);
   };
 
   const clearFilters = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setInputs({ source: "", status: "", date: "" });
-    setFilters({ source: "", status: "", date: "", user_id: "", event: "" });
+    resetParams();
   };
 
   const {
     data = [],
     isLoading,
+    isFetching,
     error: auditError,
     refetch: refetchAudit,
   } = useGetAuditQuery(filters);
@@ -161,14 +197,14 @@ const AdminAudit = () => {
             lang={lang}
             onChange={(e) => {
               setInputs((v) => ({ ...v, date: e.target.value }));
-              setFilters((f) => ({ ...f, date: e.target.value }));
+              setParams({ date: e.target.value });
             }}
           />
         </div>
         <div className="sm:w-48 sm:flex-none">
           <SmartSelect
             value={filters.user_id}
-            onChange={(value) => setFilters((f) => ({ ...f, user_id: value }))}
+            onChange={(value) => setParams({ user_id: value })}
             options={userOptions}
             placeholder={auditDict.filterByUser}
             searchable
@@ -177,7 +213,7 @@ const AdminAudit = () => {
         <div className="sm:w-48 sm:flex-none">
           <SmartSelect
             value={filters.event}
-            onChange={(value) => setFilters((f) => ({ ...f, event: value }))}
+            onChange={(value) => setParams({ event: value })}
             options={eventOptions}
             placeholder={auditDict.filterByEvent}
             searchable
@@ -198,6 +234,7 @@ const AdminAudit = () => {
         data={data}
         columns={columns}
         loading={isLoading}
+        fetching={Boolean(isFetching && !isLoading)}
         error={auditError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}

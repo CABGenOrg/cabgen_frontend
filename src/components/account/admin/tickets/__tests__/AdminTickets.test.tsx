@@ -27,6 +27,12 @@ vi.mock("@/providers/LanguageContext", () => ({
   useLanguage: () => "pt",
 }));
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/account/admin/tickets",
+  useSearchParams: () => new URLSearchParams(""),
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+}));
+
 vi.mock("@/providers/AuthContext", () => ({
   useAuth: () => ({ user: { id: "admin-1" } }),
 }));
