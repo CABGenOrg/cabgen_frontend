@@ -22,10 +22,7 @@ import {
   useDeleteAdminSampleMutation,
   useCreateAdminSamplesFromTableMutation,
 } from "@/redux/services/admin/adminSamplesService";
-import {
-  useGetSamplesQuery,
-  type SampleResponse,
-} from "@/redux/services/samples/samplesService";
+import type { SampleResponse } from "@/redux/services/samples/samplesService";
 import { useGetUsersQuery } from "@/redux/services/admin/adminUsersService";
 import SampleFormModal from "@/components/account/samples/SampleFormModal";
 import SampleUploadModal from "@/components/account/samples/SampleUploadModal";
@@ -48,32 +45,16 @@ const AdminSamples = () => {
 
   const { values: params, setParams } = useUrlQueryState({ q: "", page: "1" });
   const page = parsePositiveInt(params.page);
-  const debouncedSearch = params.q;
   const {
-    data: fullPaged,
+    data: paged,
     isLoading: loadingSamples,
-    isFetching: fetchingFull,
-    error: fullError,
-    refetch: refetchFull,
-  } = useGetAdminSamplesQuery({ lang, page });
-  const {
-    data: searchPaged,
-    isLoading: searchLoading,
-    isFetching: searchFetching,
-    error: searchError,
-    refetch: refetchSearch,
-  } = useGetSamplesQuery(
-    { input: debouncedSearch, lang, page },
-    { skip: !debouncedSearch },
-  );
+    isFetching: fetchingSamples,
+    error: samplesError,
+    refetch: refetchSamples,
+  } = useGetAdminSamplesQuery({ input: params.q, lang, page });
 
-  const data = (debouncedSearch ? searchPaged : fullPaged)?.data ?? [];
-  const totalPages =
-    (debouncedSearch ? searchPaged : fullPaged)?.total_pages ?? 1;
-  const tableLoading = debouncedSearch ? searchLoading : loadingSamples;
-  const tableFetching = debouncedSearch ? searchFetching : fetchingFull;
-  const tableError = debouncedSearch ? searchError : fullError;
-  const tableRefetch = debouncedSearch ? refetchSearch : refetchFull;
+  const data = paged?.data ?? [];
+  const totalPages = paged?.total_pages ?? 1;
 
   const handleSearch = (value: string) => {
     setParams({ q: value, page: "1" });
@@ -198,13 +179,13 @@ const AdminSamples = () => {
       <DataTable
         data={data}
         columns={columns}
-        loading={tableLoading}
-        fetching={Boolean(tableFetching && !tableLoading)}
-        error={tableError}
+        loading={loadingSamples}
+        fetching={Boolean(fetchingSamples && !loadingSamples)}
+        error={samplesError}
         errorTitle={Errors.loadErrorTitle}
         errorDescription={Errors.loadErrorDescription}
         retryLabel={Errors.retry}
-        onRetry={tableRefetch}
+        onRetry={refetchSamples}
         emptyMessage={adminDict.noSamples}
         emptyTitle={adminDict.allSamples}
         countLabel={adminDict.showingSamples}

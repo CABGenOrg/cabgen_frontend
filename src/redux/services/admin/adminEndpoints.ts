@@ -13,7 +13,6 @@ export const ADMIN_ENDPOINTS = {
   HEALTH_SERVICES: "/admin/health-services",
   HEALTH_SERVICES_SEARCH: "/admin/health-services/search?name=",
   SAMPLES: "/admin/samples",
-  SAMPLES_SEARCH: "/admin/samples/search",
   ANALYSES: "/admin/analyses",
   ANALYSES_BATCH: "/admin/analyses/batch",
   USERNAMES: "/admin/users/usernames",

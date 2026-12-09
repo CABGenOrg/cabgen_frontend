@@ -76,6 +76,22 @@ describe("adminSamplesService", () => {
     expect(result.data?.total_pages).toBe(1);
   });
 
+  it("getAdminSamples includes input and page query params when searching", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: [sample] }));
+
+    await makeTestStore().dispatch(
+      endpoints.getAdminSamples.initiate({
+        input: "EC",
+        lang: "en",
+        page: 2,
+      }),
+    );
+
+    expect(lastRequest().url).toBe(
+      `http://api.test${ADMIN_ENDPOINTS.SAMPLES}?input=EC&page=2`,
+    );
+  });
+
   it("getAdminSamples maps the error body through handleError", async () => {
     fetchMock.mockResolvedValue(jsonResponse(400, { error: "no samples" }));
 

@@ -37,10 +37,11 @@ export const adminSamplesService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getAdminSamples: builder.query<
       Paged<SampleResponse[]>,
-      { lang: string; page?: number }
+      { input?: string; lang: string; page?: number }
     >({
-      query: ({ page }) => {
+      query: ({ input = "", page }) => {
         const params = new URLSearchParams();
+        if (input) params.append("input", input);
         if (page) params.append("page", String(page));
         const qs = params.toString();
         const url = qs

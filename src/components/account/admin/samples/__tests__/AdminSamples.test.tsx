@@ -142,12 +142,7 @@ const mocks = vi.hoisted(() => ({
   adminSamples: {
     data: undefined as { data: unknown[]; total_pages: number } | undefined,
     isLoading: false,
-    error: null as unknown,
-    refetch: vi.fn(),
-  },
-  searchSamples: {
-    data: undefined as { data: unknown[]; total_pages: number } | undefined,
-    isLoading: false,
+    isFetching: false,
     error: null as unknown,
     refetch: vi.fn(),
   },
@@ -156,8 +151,7 @@ const mocks = vi.hoisted(() => ({
       | { data: Array<{ id: string; name: string }>; total_pages: number }
       | undefined,
   },
-  adminQueryArgs: [] as Array<{ lang: string; page?: number }>,
-  searchQueryArgs: [] as Array<{ input?: string; lang: string; page?: number }>,
+  adminQueryArgs: [] as Array<{ input?: string; lang: string; page?: number }>,
   downloadTemplate: vi.fn(),
   deleteSample: vi.fn(),
   createFromTable: vi.fn(),
@@ -166,7 +160,11 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/redux/services/admin/adminSamplesService", () => ({
-  useGetAdminSamplesQuery: (args: { lang: string; page?: number }) => {
+  useGetAdminSamplesQuery: (args: {
+    input?: string;
+    lang: string;
+    page?: number;
+  }) => {
     mocks.adminQueryArgs.push(args);
     return mocks.adminSamples;
   },
@@ -179,17 +177,6 @@ vi.mock("@/redux/services/admin/adminSamplesService", () => ({
     { isLoading: false, error: null },
   ],
   useCreateAdminSamplesFromTableMutation: () => [mocks.createFromTable],
-}));
-
-vi.mock("@/redux/services/samples/samplesService", () => ({
-  useGetSamplesQuery: (args: {
-    input?: string;
-    lang: string;
-    page?: number;
-  }) => {
-    mocks.searchQueryArgs.push(args);
-    return mocks.searchSamples;
-  },
 }));
 
 vi.mock("@/redux/services/admin/adminUsersService", () => ({
@@ -229,9 +216,8 @@ const loadedState = () => {
     total_pages: 1,
   };
   mocks.adminSamples.isLoading = false;
+  mocks.adminSamples.isFetching = false;
   mocks.adminSamples.error = null;
-  mocks.searchSamples.data = undefined;
-  mocks.searchSamples.error = null;
   mocks.users.data = {
     data: [
       { id: "u-2", name: "Bruno Costa" },
@@ -244,9 +230,6 @@ const loadedState = () => {
 const lastAdminQueryArgs = () =>
   mocks.adminQueryArgs[mocks.adminQueryArgs.length - 1];
 
-const lastSearchQueryArgs = () =>
-  mocks.searchQueryArgs[mocks.searchQueryArgs.length - 1];
-
 // Radix Tooltip (IconButton) requires a provider
 const renderPage = () =>
   render(
@@ -258,7 +241,6 @@ const renderPage = () =>
 describe("AdminSamples", () => {
   beforeEach(() => {
     mocks.adminQueryArgs.length = 0;
-    mocks.searchQueryArgs.length = 0;
     loadedState();
     mocks.downloadTemplate.mockReset();
     mocks.deleteSample.mockReset();
@@ -266,7 +248,6 @@ describe("AdminSamples", () => {
     mocks.toast.mockReset();
     mocks.saveBlob.mockReset();
     mocks.adminSamples.refetch.mockReset();
-    mocks.searchSamples.refetch.mockReset();
     mocks.deleteSample.mockReturnValue({
       unwrap: () => Promise.resolve("deleted"),
     });
@@ -308,39 +289,20 @@ describe("AdminSamples", () => {
     expect(screen.getByText("Erro ao carregar dados")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
     expect(mocks.adminSamples.refetch).toHaveBeenCalled();
-    expect(mocks.searchSamples.refetch).not.toHaveBeenCalled();
   });
 
-  it("retries with the search refetch while searching", async () => {
+  it("passes search input to the admin samples query", async () => {
     const user = userEvent.setup();
-    mocks.searchSamples.data = { data: [], total_pages: 1 };
-    mocks.searchSamples.error = new Error("boom");
-    renderPage();
-
-    await user.type(screen.getByPlaceholderText("Buscar..."), "ORIG");
-    const retry = await screen.findByRole("button", {
-      name: "Tentar novamente",
-    });
-    await user.click(retry);
-    expect(mocks.searchSamples.refetch).toHaveBeenCalled();
-    expect(mocks.adminSamples.refetch).not.toHaveBeenCalled();
-  });
-
-  it("uses the by-name search query data when searching", async () => {
-    const user = userEvent.setup();
-    mocks.searchSamples.data = {
-      data: [makeSample({ id: "sample-9", origin_code: "ORIGIN-99" })],
-      total_pages: 1,
-    };
     renderPage();
 
     await user.type(screen.getByPlaceholderText("Buscar..."), "ORIGIN-99");
     await waitFor(() =>
-      expect(lastSearchQueryArgs()?.input).toBe("ORIGIN-99"),
+      expect(lastAdminQueryArgs()).toEqual({
+        input: "ORIGIN-99",
+        lang: "pt",
+        page: 1,
+      }),
     );
-    expect(lastSearchQueryArgs()?.lang).toBe("pt");
-    expect(screen.getByText("ORIGIN-99")).toBeTruthy();
-    expect(screen.queryByText("ORIGIN-42")).toBeNull();
   });
 
   it("opens create form modal from header action", async () => {
