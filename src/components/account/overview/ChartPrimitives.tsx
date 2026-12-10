@@ -94,6 +94,8 @@ export const HorizontalBarChartCard: React.FC<{
   tickFormatter?: (v: number) => string;
   tooltipFormatter?: (val: number) => [string | number] | [string | number, string];
   allowDecimals?: boolean;
+  variant?: "default" | "ranked";
+  italicLabels?: boolean;
 }> = ({
   title,
   data,
@@ -102,47 +104,105 @@ export const HorizontalBarChartCard: React.FC<{
   tickFormatter,
   tooltipFormatter,
   allowDecimals = false,
-}) => (
-  <ChartCard title={title}>
-    <ResponsiveContainer width="100%" height="100%">
-      <BarChart
-        data={data}
-        layout="vertical"
-        margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
-      >
-        <CartesianGrid
-          strokeDasharray="3 3"
-          stroke="#e5e7eb"
-          horizontal={false}
-        />
-        <XAxis
-          type="number"
-          allowDecimals={allowDecimals}
-          tickFormatter={tickFormatter}
-        />
-        <YAxis
-          dataKey="name"
-          type="category"
-          width={yAxisWidth}
-          tick={{ fontSize: 12 }}
-        />
-        <Tooltip
-          cursor={{ fill: "#f3f4f6" }}
-          formatter={(val: number) =>
-            tooltipFormatter
-              ? tooltipFormatter(val)
-              : [val, countLabel ?? ""]
-          }
-        />
-        <Bar dataKey="value" radius={[4, 4, 0, 0]}>
-          {data.map((entry, i) => (
-            <Cell key={`cell-${i}`} fill={entry.fill} />
-          ))}
-        </Bar>
-      </BarChart>
-    </ResponsiveContainer>
-  </ChartCard>
-);
+  variant = "default",
+  italicLabels = false,
+}) => {
+  if (variant === "ranked") {
+    const maxVal = Math.max(...data.map((d) => d.value), 0);
+    const totalVal = data.reduce((sum, d) => sum + d.value, 0);
+
+    return (
+      <ChartCard title={title}>
+        <div
+          role="list"
+          className="h-full overflow-y-auto pr-1 space-y-3"
+        >
+          {data.map((item) => {
+            const widthPct =
+              maxVal > 0 && item.value > 0
+                ? Math.max((item.value / maxVal) * 100, 2)
+                : 0;
+            const pct =
+              totalVal > 0 ? Math.round((item.value / totalVal) * 100) : 0;
+            const isItalic = italicLabels && item.name.includes(" ");
+
+            return (
+              <div
+                key={item.name}
+                role="listitem"
+                title={`${item.name}: ${item.value}`}
+              >
+                <div className="flex items-baseline justify-between gap-3 mb-1">
+                  <span
+                    className={`text-sm font-medium text-foreground break-words leading-snug ${
+                      isItalic ? "italic" : ""
+                    }`}
+                  >
+                    {item.name}
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold tabular-nums text-muted-foreground shrink-0">
+                    {totalVal > 0 ? `${item.value} (${pct}%)` : item.value}
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${widthPct}%`,
+                      backgroundColor: item.fill,
+                    }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </ChartCard>
+    );
+  }
+
+  return (
+    <ChartCard title={title}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          data={data}
+          layout="vertical"
+          margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
+        >
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="#e5e7eb"
+            horizontal={false}
+          />
+          <XAxis
+            type="number"
+            allowDecimals={allowDecimals}
+            tickFormatter={tickFormatter}
+          />
+          <YAxis
+            dataKey="name"
+            type="category"
+            width={yAxisWidth}
+            tick={{ fontSize: 12 }}
+          />
+          <Tooltip
+            cursor={{ fill: "#f3f4f6" }}
+            formatter={(val: number) =>
+              tooltipFormatter
+                ? tooltipFormatter(val)
+                : [val, countLabel ?? ""]
+            }
+          />
+          <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+            {data.map((entry, i) => (
+              <Cell key={`cell-${i}`} fill={entry.fill} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+};
 
 export const DurationBarChartCard: React.FC<{
   title: string;

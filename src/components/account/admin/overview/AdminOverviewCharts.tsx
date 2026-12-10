@@ -89,6 +89,8 @@ const AdminOverviewCharts = ({
       title={titles.speciesBreakdown}
       data={speciesData}
       countLabel={titles.count}
+      variant="ranked"
+      italicLabels
     />
     <HorizontalBarChartCard
       title={titles.topResistanceGenes}
