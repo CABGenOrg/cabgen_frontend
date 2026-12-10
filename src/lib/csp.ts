@@ -31,7 +31,7 @@ export const buildCspHeader = (): string => {
     scriptSrc,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
-    "font-src 'self' data:",
+    "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src ${connectSources.join(" ")}`,
     `frame-src ${microreactOrigin ?? "'none'"}`,
     "frame-ancestors 'none'",

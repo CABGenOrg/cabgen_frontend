@@ -166,6 +166,7 @@ const AdminHealthServices = () => {
         emptyMessage={dict.noHealthServices}
         emptyTitle={dict.healthServices}
         countLabel={dict.showingHealthServices}
+        countLabelSingular={dict.showingHealthServicesSg}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

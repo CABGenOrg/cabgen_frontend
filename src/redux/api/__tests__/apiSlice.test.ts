@@ -167,6 +167,47 @@ describe("apiSlice baseQueryWithReauth", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it("does not trigger a duplicate logout when a 401 arrives during manual logout", async () => {
+    const loggedOutApi = apiSlice.injectEndpoints({
+      overrideExisting: true,
+      endpoints: (builder) => ({
+        manualLogout: builder.mutation<unknown, void>({
+          query: () => ({ url: AUTH_ENDPOINTS.LOGOUT, method: "POST" }),
+        }),
+        pingMe: builder.query<unknown, void>({
+          query: () => AUTH_ENDPOINTS.ME,
+        }),
+      }),
+    });
+
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(200, { message: "logged out" }))
+      .mockResolvedValueOnce(jsonResponse(401, { error: "unauthorized" }));
+
+    const store = configureStore({
+      reducer: { [apiSlice.reducerPath]: apiSlice.reducer },
+      middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+          thunk: { extraArgument: { apiUrl: "http://api.test" } },
+        }).concat(apiSlice.middleware),
+    });
+
+    await store.dispatch(loggedOutApi.endpoints.manualLogout.initiate());
+    const meResult = await store.dispatch(
+      loggedOutApi.endpoints.pingMe.initiate(),
+    );
+
+    expect((meResult.error as FetchBaseQueryError).status).toBe(401);
+    const logoutCalls = requests().filter(
+      (r) => r.url === `http://api.test${AUTH_ENDPOINTS.LOGOUT}`,
+    );
+    expect(logoutCalls).toHaveLength(1);
+    expect(urls()).toEqual([
+      `http://api.test${AUTH_ENDPOINTS.LOGOUT}`,
+      `http://api.test${AUTH_ENDPOINTS.ME}`,
+    ]);
+  });
+
   it("shares one refresh between concurrent 403s", async () => {
     fetchMock
       .mockResolvedValueOnce(jsonResponse(403, { error: "forbidden" }))

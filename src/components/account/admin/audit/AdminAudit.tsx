@@ -279,6 +279,7 @@ const AdminAudit = () => {
         emptyMessage={auditDict.noAudit}
         emptyTitle={auditDict.title}
         countLabel={auditDict.showingAudit}
+        countLabelSingular={auditDict.showingAuditSg}
       />
     </div>
   );

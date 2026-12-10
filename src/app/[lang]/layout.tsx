@@ -9,7 +9,7 @@ import { LanguageProvider } from "@/providers/LanguageContext";
 import { AuthProvider } from "@/providers/AuthContext";
 import WarningBanner from "@/components/home/WarningBanner";
 import { Toaster } from "@/components/ui/toaster";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getServerUser } from "@/lib/serverAuth";
 import { getPublicRuntimeConfig } from "@/lib/runtimeConfig";
@@ -84,7 +84,7 @@ const RootLayout = async ({
   return (
     <html lang={lang} suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${futura.className} flex flex-col min-h-screen`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider defaultTheme="system" enableSystem disableTransitionOnChange>
         <TooltipProvider delayDuration={200}>
         <StoreProvider apiUrl={apiUrl}>
           <AuthProvider initialUser={initialUser}>

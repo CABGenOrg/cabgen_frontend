@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/providers/ThemeProvider";
 import { Moon, Sun } from "lucide-react";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { useLanguage } from "@/providers/LanguageContext";

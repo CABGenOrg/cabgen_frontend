@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import Modal from "@/components/common/Modal";
 import { formatDate } from "@/utils/formatters";
 import { translateSentinel } from "@/utils/translateSentinel";
+import { useGetCountriesQuery } from "@/redux/services/countries/countriesService";
 import type { SampleResponse } from "@/redux/services/samples/samplesService";
 
 const formatValue = (value: unknown): string => {
@@ -73,6 +74,12 @@ const SampleDetailModal = ({
   const dict = AccountDict.sequences;
   const detailDict = dict.detail;
   const optionDict = AccountDict.option;
+  const { data: countries } = useGetCountriesQuery(lang, {
+    skip: !open || !sample?.country_code,
+  });
+  const countryName =
+    countries?.find((c) => c.value === sample?.country_code)?.label ??
+    sample?.country_code;
 
   return (
     <Modal
@@ -160,7 +167,7 @@ const SampleDetailModal = ({
               ? formatDate(sample.date_of_birth, lang)
               : "",
           },
-          { label: dict.country, value: sample?.country_code },
+          { label: dict.country, value: countryName },
           {
             label: dict.city,
             value: translateSentinel(
@@ -169,7 +176,6 @@ const SampleDetailModal = ({
               optionDict.city.other,
             ),
           },
-          { label: dict.originCode, value: sample?.origin_code },
         ]}
       />
 

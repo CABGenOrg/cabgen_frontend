@@ -241,6 +241,7 @@ const AdminTickets = () => {
         emptyMessage={dict.noTickets}
         emptyTitle={dict.tickets}
         countLabel={dict.showingTickets}
+        countLabelSingular={dict.showingTicketsSg}
       />
 
       <Modal

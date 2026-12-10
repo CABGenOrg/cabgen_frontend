@@ -189,6 +189,7 @@ const AdminSamples = () => {
         emptyMessage={adminDict.noSamples}
         emptyTitle={adminDict.allSamples}
         countLabel={adminDict.showingSamples}
+        countLabelSingular={adminDict.showingSamplesSg}
         page={page}
         totalPages={totalPages}
         onPageChange={(p) => setParams({ page: String(p) })}

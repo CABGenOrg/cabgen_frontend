@@ -43,7 +43,6 @@ export const authService = apiSlice.injectEndpoints({
     logout: builder.mutation({
       query: () => requestConfig(AUTH_ENDPOINTS.LOGOUT, "POST", null),
       transformErrorResponse: (res) => handleError(res),
-      invalidatesTags: ["Auth", "Users"],
     }),
     refresh: builder.mutation({
       query: () => requestConfig(AUTH_ENDPOINTS.REFRESH, "POST", null),

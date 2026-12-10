@@ -156,6 +156,7 @@ const AdminSequencers = () => {
         emptyMessage={dict.noSequencers}
         emptyTitle={dict.sequencers}
         countLabel={dict.showingSequencers}
+        countLabelSingular={dict.showingSequencersSg}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

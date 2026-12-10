@@ -24,7 +24,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import { Locale } from "@/i18n/i18n.config";
+import { i18n, Locale } from "@/i18n/i18n.config";
 import { useAuth } from "@/providers/AuthContext";
 import { useLogoutMutation } from "@/redux/services/auth/authService";
 
@@ -65,7 +65,8 @@ const Menu = ({ lang }: { lang: Locale }) => {
   const handleLogout = async () => {
     await logout(undefined);
     setMenuOpen(false);
-    window.location.href = `/${lang}/login`;
+    const loginPath = lang === i18n.defaultLocale ? "/login" : `/${lang}/login`;
+    window.location.href = loginPath;
   };
 
   const items = [

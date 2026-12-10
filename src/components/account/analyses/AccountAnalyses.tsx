@@ -287,6 +287,7 @@ const AccountAnalyses = () => {
         emptyMessage={dict.noResults}
         emptyTitle={dict.title}
         countLabel={dict.showing}
+        countLabelSingular={dict.showingSg}
         enableRowSelection={(row) =>
           row.original.status.toLowerCase() === "done" &&
           row.original.type.toLowerCase() !== "fastqc"

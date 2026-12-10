@@ -34,7 +34,7 @@ const GenomicSurveillance = ({ lang }: { lang: Locale }) => {
         <div className="flex flex-col justify-center items-center">
           <div className="flex flex-col justify-center items-start">
             <h2 className={`${section_subtitle} uppercase`}>
-              {Home.GenomicSurveillance.sectionTitle}{" "}
+              {`${Home.GenomicSurveillance.sectionTitle} `}
               <span className="font-bold">
                 {Home.GenomicSurveillance.sectionSubtitle}
               </span>

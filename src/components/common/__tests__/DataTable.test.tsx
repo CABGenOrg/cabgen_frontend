@@ -104,6 +104,28 @@ describe("DataTable - Rendering", () => {
     const skeletons = container.querySelectorAll(".animate-pulse");
     expect(skeletons.length).toBeGreaterThan(0);
   });
+
+  it("uses singular countLabel when exactly 1 row is rendered", () => {
+    const { rerender } = render(
+      <DataTable
+        {...baseProps}
+        countLabel="{count} items"
+        countLabelSingular="{count} item"
+        data={[sampleData[0]]}
+      />,
+    );
+    expect(screen.getByText("1 item")).toBeTruthy();
+
+    rerender(
+      <DataTable
+        {...baseProps}
+        countLabel="{count} items"
+        countLabelSingular="{count} item"
+        data={sampleData}
+      />,
+    );
+    expect(screen.getByText("3 items")).toBeTruthy();
+  });
 });
 
 describe("DataTable - Pagination", () => {

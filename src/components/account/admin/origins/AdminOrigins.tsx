@@ -144,6 +144,7 @@ const AdminOrigins = () => {
         emptyMessage={dict.noOrigins}
         emptyTitle={dict.origins}
         countLabel={dict.showingOrigins}
+        countLabelSingular={dict.showingOriginsSg}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

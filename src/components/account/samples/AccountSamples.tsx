@@ -181,6 +181,7 @@ const AccountSamples = () => {
         emptyMessage={dict.noResults}
         emptyTitle={dict.title}
         countLabel={dict.showing}
+        countLabelSingular={dict.showingSg}
         page={page}
         totalPages={totalPages}
         onPageChange={(p) => setParams({ page: String(p) })}

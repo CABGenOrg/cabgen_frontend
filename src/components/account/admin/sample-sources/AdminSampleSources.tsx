@@ -153,6 +153,7 @@ const AdminSampleSources = () => {
         emptyMessage={dict.noSampleSources}
         emptyTitle={dict.sampleSources}
         countLabel={dict.showingSampleSources}
+        countLabelSingular={dict.showingSampleSourcesSg}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

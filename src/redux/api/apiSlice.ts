@@ -90,11 +90,20 @@ const baseQueryWithReauth = async (
   extraOptions: object,
 ) => {
   const url = typeof args === "string" ? args : args.url;
-  let result = await baseQuery(args, api, extraOptions);
-
-  const status = result.error?.status;
   const isAuthEndpoint =
     url === AUTH_ENDPOINTS.REFRESH || url === AUTH_ENDPOINTS.LOGOUT;
+
+  if (url === AUTH_ENDPOINTS.LOGOUT) {
+    isLoggingOut = true;
+  }
+
+  let result = await baseQuery(args, api, extraOptions);
+
+  if (url === AUTH_ENDPOINTS.LOGIN && !result.error) {
+    isLoggingOut = false;
+  }
+
+  const status = result.error?.status;
 
   if (result.error && !isAuthEndpoint && !isLoggingOut) {
     if (status === 403) {

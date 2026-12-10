@@ -8,6 +8,12 @@ vi.mock("@/providers/LanguageContext", () => ({
   useLanguage: () => "pt",
 }));
 
+vi.mock("@/redux/services/countries/countriesService", () => ({
+  useGetCountriesQuery: () => ({
+    data: [{ value: "BRA", label: "Brasil" }],
+  }),
+}));
+
 vi.mock("@/i18n/getTranslateClient", () => ({
   getTranslateClient: () => ({
     dictionary: {
@@ -83,13 +89,21 @@ const renderModal = (sample: SampleResponse = baseSample) =>
   );
 
 describe("SampleDetailModal", () => {
-  it("renders title from origin_code and user row", () => {
+  it("renders title from origin_code, single originCode row, and translated country name", () => {
     renderModal();
     expect(
       screen.getByRole("heading", { name: "ORIGIN-42" }),
     ).toBeTruthy();
+    expect(screen.getAllByText("Código de Origem")).toHaveLength(1);
+    expect(screen.getByText("Brasil")).toBeTruthy();
+    expect(screen.queryByText("BRA")).toBeNull();
     expect(screen.getByText("Usuário")).toBeTruthy();
     expect(screen.getByText("ana")).toBeTruthy();
+  });
+
+  it("falls back to country_code when country list lacks a match", () => {
+    renderModal({ ...baseSample, country_code: "XYZ" } as SampleResponse);
+    expect(screen.getByText("XYZ")).toBeTruthy();
   });
 
   it("renders all section titles", () => {

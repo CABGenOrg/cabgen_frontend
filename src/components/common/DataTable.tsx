@@ -28,6 +28,7 @@ interface DataTableProps<TData> {
   fetching?: boolean;
   emptyMessage: string;
   countLabel: string;
+  countLabelSingular?: string;
   emptyTitle?: string;
   emptyDescription?: string;
   emptyAction?: React.ReactNode;
@@ -53,6 +54,7 @@ const DataTable = <TData,>({
   fetching = false,
   emptyMessage,
   countLabel,
+  countLabelSingular,
   emptyTitle,
   emptyDescription,
   emptyAction,
@@ -315,7 +317,12 @@ const DataTable = <TData,>({
       {(data.length > 0 || onPageChange) && (
         <div className="px-4 py-2.5 border-t border-border bg-muted/50 text-sm text-muted-foreground flex items-center justify-between gap-3">
           {data.length > 0 && (
-            <span>{countLabel.replace("{count}", String(data.length))}</span>
+            <span>
+              {(data.length === 1 && countLabelSingular
+                ? countLabelSingular
+                : countLabel
+              ).replace("{count}", String(data.length))}
+            </span>
           )}
           {onPageChange && page !== undefined && totalPages !== undefined && (
             <Pagination

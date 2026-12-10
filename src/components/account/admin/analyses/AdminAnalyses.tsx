@@ -348,6 +348,7 @@ const AdminAnalyses = () => {
         emptyMessage={adminDict.noAnalyses}
         emptyTitle={adminDict.allAnalyses}
         countLabel={adminDict.showingAnalyses}
+        countLabelSingular={adminDict.showingAnalysesSg}
         enableRowSelection={(row) =>
           row.original.status.toLowerCase() === "done" &&
           row.original.type.toLowerCase() !== "fastqc"

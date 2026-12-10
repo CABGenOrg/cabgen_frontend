@@ -146,6 +146,7 @@ const AdminLaboratories = () => {
         emptyMessage={dict.noLaboratories}
         emptyTitle={dict.laboratories}
         countLabel={dict.showingLaboratories}
+        countLabelSingular={dict.showingLaboratoriesSg}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (

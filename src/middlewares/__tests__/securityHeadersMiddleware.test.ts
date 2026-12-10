@@ -15,6 +15,7 @@ describe("securityHeadersMiddleware", () => {
     const csp = response?.headers.get("Content-Security-Policy");
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("script-src");
+    expect(csp).toContain("font-src 'self' data: https://fonts.gstatic.com");
   });
 
   it("returns undefined responses unchanged", async () => {

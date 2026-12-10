@@ -165,6 +165,7 @@ const AdminMicroorganisms = () => {
         emptyMessage={dict.noMicroorganisms}
         emptyTitle={dict.microorganisms}
         countLabel={dict.showingMicroorganisms}
+        countLabelSingular={dict.showingMicroorganismsSg}
       />
 
       {(modal.type === "add" || modal.type === "edit") && (
