@@ -128,9 +128,9 @@ const DataTable = <TData,>({
   const isEmpty = rows.length === 0;
 
   return (
-    <div className="bg-card rounded-lg shadow-md border border-border overflow-hidden">
+    <div className="bg-card rounded-lg shadow-md border border-border overflow-hidden relative">
       <div
-        className={`h-0.5 w-full transition-opacity ${
+        className={`absolute top-0 inset-x-0 z-20 pointer-events-none h-0.5 transition-opacity ${
           fetching && !loading ? "bg-cabgen-300 animate-pulse opacity-100" : "opacity-0"
         }`}
         aria-hidden="true"
