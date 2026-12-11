@@ -19,6 +19,7 @@ interface ThemeContextValue {
 }
 
 const STORAGE_KEY = "theme";
+export const THEME_COOKIE_NAME = "CABGEN_THEME";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 const listeners = new Set<() => void>();
@@ -76,6 +77,10 @@ function applyThemeToDom(
   root.classList.add(resolved);
   root.style.colorScheme = resolved;
 
+  try {
+    document.cookie = `${THEME_COOKIE_NAME}=${resolved}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  } catch {}
+
   if (cleanupStyle) {
     window.getComputedStyle(document.body);
     setTimeout(() => {
@@ -120,6 +125,7 @@ interface ThemeProviderProps {
   defaultTheme?: Theme;
   enableSystem?: boolean;
   disableTransitionOnChange?: boolean;
+  initialResolvedTheme?: ResolvedTheme;
 }
 
 export const ThemeProvider = ({
@@ -127,6 +133,7 @@ export const ThemeProvider = ({
   defaultTheme = "system",
   enableSystem = true,
   disableTransitionOnChange = false,
+  initialResolvedTheme,
 }: ThemeProviderProps) => {
   const theme = useSyncExternalStore(
     subscribeThemeStore,
@@ -137,7 +144,7 @@ export const ThemeProvider = ({
   const resolvedTheme = useSyncExternalStore(
     subscribeThemeStore,
     () => resolveTheme(readStoredTheme(defaultTheme), enableSystem),
-    () => (defaultTheme === "dark" ? "dark" : "light"),
+    () => initialResolvedTheme ?? (defaultTheme === "dark" ? "dark" : "light"),
   );
 
   useEffect(() => {

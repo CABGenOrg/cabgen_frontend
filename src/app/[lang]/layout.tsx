@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import Menu from "@/components/layout/Menu";
 import Footer from "@/components/layout/Footer";
@@ -80,11 +81,26 @@ const RootLayout = async ({
   const initialUser = await getServerUser();
   const { apiUrl, officialUrl, warningKey } = getPublicRuntimeConfig();
   const { lang } = (await params) as { lang: Locale };
+  const cookieStore = await cookies();
+  const rawTheme = cookieStore.get("CABGEN_THEME")?.value;
+  const ssrTheme =
+    rawTheme === "dark" || rawTheme === "light" ? rawTheme : undefined;
 
   return (
-    <html lang={lang} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang={lang}
+      className={ssrTheme}
+      style={ssrTheme ? { colorScheme: ssrTheme } : undefined}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
       <body className={`${futura.className} flex flex-col min-h-screen`}>
-        <ThemeProvider defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+          initialResolvedTheme={ssrTheme}
+        >
         <TooltipProvider delayDuration={200}>
         <StoreProvider apiUrl={apiUrl}>
           <AuthProvider initialUser={initialUser}>

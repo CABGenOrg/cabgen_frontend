@@ -23,6 +23,7 @@ const ThemeProbe = () => {
 describe("ThemeProvider", () => {
   beforeEach(() => {
     window.localStorage.clear();
+    document.cookie = "CABGEN_THEME=; Path=/; Max-Age=0";
     document.documentElement.classList.remove("light", "dark");
     Object.defineProperty(window, "matchMedia", {
       writable: true,
@@ -60,10 +61,12 @@ describe("ThemeProvider", () => {
     expect(screen.getByTestId("resolved")).toHaveTextContent("dark");
     expect(document.documentElement).toHaveClass("dark");
     expect(window.localStorage.getItem("theme")).toBe("dark");
+    expect(document.cookie).toContain("CABGEN_THEME=dark");
 
     await user.click(screen.getByRole("button", { name: "Light" }));
     expect(document.documentElement).toHaveClass("light");
     expect(document.documentElement).not.toHaveClass("dark");
     expect(window.localStorage.getItem("theme")).toBe("light");
+    expect(document.cookie).toContain("CABGEN_THEME=light");
   });
 });
