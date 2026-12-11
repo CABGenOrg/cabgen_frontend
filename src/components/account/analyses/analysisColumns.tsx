@@ -2,7 +2,7 @@ import React from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import CustomLink from "@/components/common/CustomLink";
-import { formatDate, formatDuration } from "@/utils/formatters";
+import { formatLocalDate, formatDuration } from "@/utils/formatters";
 import type { AnalysisResponse } from "@/redux/services/analyses/analysesService";
 
 const columnHelper = createColumnHelper<AnalysisResponse>();
@@ -120,7 +120,7 @@ export const createAnalysisColumns = ({
     header: analysisDict.startedAt,
     size: 90,
     meta: { responsive: "hidden sm:table-cell" },
-    cell: (info) => formatDate(info.getValue(), lang),
+    cell: (info) => formatLocalDate(info.getValue(), lang),
   }),
   columnHelper.accessor(
     (row) => {

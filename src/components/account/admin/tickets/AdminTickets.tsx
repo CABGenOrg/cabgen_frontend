@@ -27,6 +27,7 @@ import {
   useDeleteTicketMutation,
 } from "@/redux/services/admin/adminTicketsService";
 import type { TicketResponse } from "@/redux/services/admin/adminTicketsService";
+import { formatLocalDate } from "@/utils/formatters";
 
 const columnHelper = createColumnHelper<TicketResponse>();
 
@@ -158,7 +159,8 @@ const AdminTickets = () => {
         size: 100,
         meta: { responsive: "hidden sm:table-cell" },
         cell: (info) =>
-          new Date(info.getValue()).toLocaleDateString(
+          formatLocalDate(
+            info.getValue(),
             lang === "pt" ? "pt-BR" : lang === "es" ? "es-ES" : "en-US",
           ),
       }),
@@ -258,7 +260,8 @@ const AdminTickets = () => {
                 ] ?? modal.ticket.status}
               </Badge>
               <span className="text-sm text-muted-foreground">
-                {new Date(modal.ticket.created_at).toLocaleDateString(
+                {formatLocalDate(
+                  modal.ticket.created_at,
                   lang === "pt" ? "pt-BR" : lang === "es" ? "es-ES" : "en-US",
                 )}
               </span>

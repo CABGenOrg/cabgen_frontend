@@ -133,9 +133,12 @@ describe("createAnalysisColumns", () => {
     expect(screen.getByText("-")).toBeTruthy();
   });
 
-  it("formats started_at date", () => {
-    renderCell(getCol(buildColumns(), "started_at"), "2026-01-15T10:00:00Z");
-    expect(screen.getByText("15/01/2026")).toBeTruthy();
+  it("formats started_at date in local timezone", () => {
+    const iso = "2026-01-15T10:00:00Z";
+    renderCell(getCol(buildColumns(), "started_at"), iso);
+    expect(
+      screen.getByText(new Date(iso).toLocaleDateString("pt")),
+    ).toBeTruthy();
   });
 
   it("formats total time from started_at and finished_at", () => {

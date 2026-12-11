@@ -16,7 +16,7 @@ import {
   type AdminAuditResponse,
 } from "@/redux/services/admin/adminAuditService";
 import { input_class } from "@/styles/tailwind_classes";
-import { formatDate } from "@/utils/formatters";
+import { formatDateTime } from "@/utils/formatters";
 
 const columnHelper = createColumnHelper<AdminAuditResponse>();
 
@@ -126,18 +126,6 @@ const AdminAudit = () => {
           </span>
         ),
       }),
-      columnHelper.accessor("source", {
-        header: auditDict.source,
-        size: 120,
-        cell: (info) => (
-          <span
-            title={info.getValue() || ""}
-            className="line-clamp-2 sm:truncate sm:block"
-          >
-            {info.getValue() || "-"}
-          </span>
-        ),
-      }),
       columnHelper.accessor("status", {
         header: auditDict.status,
         size: 85,
@@ -157,8 +145,8 @@ const AdminAudit = () => {
       }),
       columnHelper.accessor("created_at", {
         header: auditDict.date,
-        size: 90,
-        cell: (info) => formatDate(info.getValue(), lang),
+        size: 135,
+        cell: (info) => formatDateTime(info.getValue(), lang),
       }),
       columnHelper.accessor("metadata", {
         header: auditDict.metadata,

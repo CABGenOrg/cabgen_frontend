@@ -3,6 +3,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import AdminAudit from "../AdminAudit";
+import { formatDateTime } from "@/utils/formatters";
 import type {
   AdminAuditFilters,
   AdminAuditResponse,
@@ -176,7 +177,10 @@ describe("AdminAudit", () => {
     expect(screen.getByText("ana")).toBeTruthy();
     expect(screen.getByText("maria")).toBeTruthy();
     expect(screen.getByText('{"ip":"10.0.0.1"}')).toBeTruthy();
-    expect(screen.getByText("15/01/2026")).toBeTruthy();
+    expect(
+      screen.getByText(formatDateTime("2026-01-15T10:30:00Z", "pt")),
+    ).toBeTruthy();
+    expect(screen.queryByRole("columnheader", { name: "Fonte" })).toBeNull();
     expect(screen.getByText("2 registros")).toBeTruthy();
   });
 

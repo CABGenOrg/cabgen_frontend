@@ -1,12 +1,48 @@
+const parseDateValue = (
+  value: Date | string | number | null | undefined,
+): Date | null => {
+  if (value === undefined || value === null || value === "") return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return isNaN(d.getTime()) ? null : d;
+};
+
+/**
+ * Formats calendar dates without a real time component (YYYY-MM-DD / T00:00:00Z)
+ * in UTC so local timezone offsets never shift the calendar day backward.
+ */
 export const formatDate = (
   value: Date | string | number | null | undefined,
   lang: string,
 ): string => {
-  if (value === undefined || value === null || value === "") return "-";
-  const d = value instanceof Date ? value : new Date(value);
-  return isNaN(d.getTime())
-    ? "-"
-    : d.toLocaleDateString(lang, { timeZone: "UTC" });
+  const d = parseDateValue(value);
+  return d ? d.toLocaleDateString(lang, { timeZone: "UTC" }) : "-";
+};
+
+/**
+ * Formats RFC3339/ISO timestamps with time in the browser's local timezone.
+ */
+export const formatLocalDate = (
+  value: Date | string | number | null | undefined,
+  lang: string,
+): string => {
+  const d = parseDateValue(value);
+  return d ? d.toLocaleDateString(lang) : "-";
+};
+
+/**
+ * Formats RFC3339/ISO timestamps with date and local time (HH:mm).
+ */
+export const formatDateTime = (
+  value: Date | string | number | null | undefined,
+  lang: string,
+): string => {
+  const d = parseDateValue(value);
+  return d
+    ? `${d.toLocaleDateString(lang)} ${d.toLocaleTimeString(lang, {
+        hour: "2-digit",
+        minute: "2-digit",
+      })}`
+    : "-";
 };
 
 export const formatDateInput = (

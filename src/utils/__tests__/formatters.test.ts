@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   formatDate,
+  formatLocalDate,
+  formatDateTime,
   formatDateInput,
   formatDuration,
   formatMinutes,
@@ -24,6 +26,47 @@ describe("formatDate", () => {
 
   it("accepts Date instances", () => {
     expect(formatDate(new Date("2024-06-01"), "en-US")).toBe("6/1/2024");
+  });
+});
+
+describe("formatLocalDate", () => {
+  it("returns dash for empty or invalid values", () => {
+    expect(formatLocalDate(null, "en-US")).toBe("-");
+    expect(formatLocalDate(undefined, "en-US")).toBe("-");
+    expect(formatLocalDate("", "en-US")).toBe("-");
+    expect(formatLocalDate("not-a-date", "en-US")).toBe("-");
+  });
+
+  it("formats timestamps in local timezone without forcing UTC", () => {
+    const iso = "2026-12-11T02:00:23Z";
+    expect(formatLocalDate(iso, "pt-BR")).toBe(
+      new Date(iso).toLocaleDateString("pt-BR"),
+    );
+    expect(formatLocalDate(iso, "en-US")).toBe(
+      new Date(iso).toLocaleDateString("en-US"),
+    );
+  });
+});
+
+describe("formatDateTime", () => {
+  it("returns dash for empty or invalid values", () => {
+    expect(formatDateTime(null, "pt-BR")).toBe("-");
+    expect(formatDateTime("", "pt-BR")).toBe("-");
+    expect(formatDateTime("bad", "pt-BR")).toBe("-");
+  });
+
+  it("formats timestamps with local date and time without comma", () => {
+    const iso = "2026-12-11T02:00:23Z";
+    const d = new Date(iso);
+    const expected = `${d.toLocaleDateString("pt-BR")} ${d.toLocaleTimeString(
+      "pt-BR",
+      {
+        hour: "2-digit",
+        minute: "2-digit",
+      },
+    )}`;
+    expect(formatDateTime(iso, "pt-BR")).toBe(expected);
+    expect(formatDateTime(iso, "pt-BR")).not.toContain(",");
   });
 });
 
