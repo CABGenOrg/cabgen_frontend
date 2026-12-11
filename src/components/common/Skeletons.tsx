@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
+import { i18n } from "@/i18n/i18n.config";
 import { Skeleton } from "@/components/ui/skeleton";
+
+const localePrefixRegex = new RegExp(`^/(${i18n.locales.join("|")})(?=/|$)`);
 
 export const StatCardSkeleton = () => (
   <div className="bg-card rounded-lg shadow-md border border-border p-5 flex items-center gap-4">
@@ -38,7 +42,7 @@ export const BoxInfoSkeleton = () => (
 );
 
 export const OverviewSkeleton = () => (
-  <div className="space-y-6">
+  <div data-testid="overview-skeleton" className="space-y-6">
     <Skeleton className="h-8 w-64" />
 
     <div className="bg-card rounded-lg shadow-md p-6">
@@ -66,7 +70,7 @@ export const OverviewSkeleton = () => (
 );
 
 export const AdminOverviewSkeleton = () => (
-  <div className="space-y-6">
+  <div data-testid="admin-overview-skeleton" className="space-y-6">
     <Skeleton className="h-8 w-64" />
 
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -118,26 +122,71 @@ export const TableSkeleton = ({
   </>
 );
 
+const TABLE_SKELETON_ROWS = [
+  ["w-28", "w-36", "w-24"],
+  ["w-24", "w-44", "w-20"],
+  ["w-32", "w-32", "w-28"],
+  ["w-20", "w-40", "w-24"],
+  ["w-28", "w-36", "w-20"],
+  ["w-24", "w-44", "w-28"],
+] as const;
+
 export const PageContentSkeleton = () => (
-  <div className="space-y-6">
+  <div
+    data-testid="page-content-skeleton"
+    className="space-y-6"
+    role="status"
+    aria-busy="true"
+  >
     <div className="flex items-center justify-between gap-4">
       <Skeleton className="h-8 w-48" />
       <Skeleton className="h-10 w-36 rounded-lg" />
     </div>
-    <Skeleton className="h-10 w-full rounded-md" />
-    <div className="bg-card rounded-lg shadow-md border border-border p-4 space-y-3">
-      <Skeleton className="h-8 w-full" />
-      <Skeleton className="h-8 w-11/12" />
-      <Skeleton className="h-8 w-full" />
-      <Skeleton className="h-8 w-10/12" />
-      <Skeleton className="h-8 w-full" />
-      <Skeleton className="h-8 w-9/12" />
+    <Skeleton className="h-10 w-full sm:max-w-sm rounded-md" />
+    <div className="bg-card rounded-lg shadow-md border border-border overflow-hidden">
+      <div className="bg-muted px-3 py-3 grid grid-cols-3 sm:grid-cols-5 gap-4 items-center border-b border-border">
+        <Skeleton className="h-4 w-20" />
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-4 w-16" />
+        <Skeleton className="h-4 w-20 hidden sm:block" />
+        <Skeleton className="h-4 w-14 ml-auto hidden sm:block" />
+      </div>
+      <div className="divide-y divide-border">
+        {TABLE_SKELETON_ROWS.map(([col1, col2, col4], idx) => (
+          <div
+            key={idx}
+            className="grid grid-cols-3 sm:grid-cols-5 gap-4 items-center px-3 py-3 odd:bg-muted/30"
+          >
+            <Skeleton className={`h-4 max-w-full ${col1}`} />
+            <Skeleton className={`h-4 max-w-full ${col2}`} />
+            <Skeleton className="h-6 w-20 rounded-full" />
+            <Skeleton className={`h-4 max-w-full hidden sm:block ${col4}`} />
+            <div className="hidden sm:flex justify-end gap-2">
+              <Skeleton className="h-7 w-7 rounded-md" />
+              <Skeleton className="h-7 w-7 rounded-md" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="px-4 py-2.5 border-t border-border bg-muted/50 flex items-center justify-between gap-3">
+        <Skeleton className="h-4 w-32" />
+        <div className="flex items-center gap-1.5">
+          <Skeleton className="h-8 w-8 rounded-md" />
+          <Skeleton className="h-8 w-8 rounded-md" />
+          <Skeleton className="h-8 w-8 rounded-md" />
+        </div>
+      </div>
     </div>
   </div>
 );
 
 export const MyAccountSkeleton = () => (
-  <div className="max-w-2xl mx-auto" role="status" aria-busy="true">
+  <div
+    data-testid="my-account-skeleton"
+    className="max-w-2xl mx-auto"
+    role="status"
+    aria-busy="true"
+  >
     <Skeleton className="h-8 w-44 mb-5" />
     <div className="bg-card rounded-lg shadow-md border border-border p-6 mb-6">
       <div className="grid sm:grid-cols-2 gap-4">
@@ -167,7 +216,12 @@ export const MyAccountSkeleton = () => (
 );
 
 export const SecuritySkeleton = () => (
-  <div className="max-w-2xl mx-auto" role="status" aria-busy="true">
+  <div
+    data-testid="security-skeleton"
+    className="max-w-2xl mx-auto"
+    role="status"
+    aria-busy="true"
+  >
     <Skeleton className="h-8 w-40 mb-5" />
     <div className="bg-card rounded-lg shadow-md border border-border p-6 mb-6">
       <Skeleton className="h-6 w-40 mb-2" />
@@ -208,3 +262,16 @@ export const SecuritySkeleton = () => (
     </div>
   </div>
 );
+
+export const AccountRouteSkeleton = () => {
+  const pathname = usePathname();
+  const normalized =
+    (pathname?.replace(localePrefixRegex, "") || "/").replace(/\/+$/, "") ||
+    "/";
+
+  if (normalized === "/account") return <OverviewSkeleton />;
+  if (normalized === "/account/admin") return <AdminOverviewSkeleton />;
+  if (normalized === "/account/my-account") return <MyAccountSkeleton />;
+  if (normalized === "/account/security") return <SecuritySkeleton />;
+  return <PageContentSkeleton />;
+};
