@@ -12,7 +12,7 @@ import TextField from "@/components/forms/TextField";
 import SelectField from "@/components/forms/SelectField";
 import Message from "@/components/common/Message";
 import ErrorState from "@/components/common/ErrorState";
-import Loading from "@/components/common/Loading";
+import { MyAccountSkeleton } from "@/components/common/Skeletons";
 import LoadingButton from "@/components/forms/LoadingButton";
 import { toast } from "@/hooks/use-toast";
 import { useGetCountriesQuery } from "@/redux/services/countries/countriesService";
@@ -109,11 +109,7 @@ const AccountMyAccount = () => {
   };
 
   if (loadingProfile || !countries || !enumOptions) {
-    return (
-      <div className="flex justify-center py-16">
-        <Loading />
-      </div>
-    );
+    return <MyAccountSkeleton />;
   }
 
   if (profileError) {

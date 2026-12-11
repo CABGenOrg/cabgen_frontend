@@ -1,5 +1,5 @@
-import { OverviewSkeleton } from "@/components/common/Skeletons";
+import { PageContentSkeleton } from "@/components/common/Skeletons";
 
-const AccountLoading = () => <OverviewSkeleton />;
+const AccountLoading = () => <PageContentSkeleton />;
 
 export default AccountLoading;

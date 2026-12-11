@@ -1,5 +1,5 @@
-import { AdminOverviewSkeleton } from "@/components/common/Skeletons";
+import { PageContentSkeleton } from "@/components/common/Skeletons";
 
-const AdminLoading = () => <AdminOverviewSkeleton />;
+const AdminLoading = () => <PageContentSkeleton />;
 
 export default AdminLoading;
