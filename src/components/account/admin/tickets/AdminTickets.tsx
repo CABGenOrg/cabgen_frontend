@@ -15,8 +15,8 @@ import { Badge } from "@/components/ui/badge";
 import PageHeader from "@/components/layout/PageHeader";
 import DataTable from "@/components/common/DataTable";
 import DeleteConfirmModal from "@/components/common/DeleteConfirmModal";
-import Modal from "@/components/common/Modal";
 import IconButton from "@/components/common/IconButton";
+import AdminTicketDetailModal from "./AdminTicketDetailModal";
 import { useLanguage } from "@/providers/LanguageContext";
 import { useAuth } from "@/providers/AuthContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
@@ -72,10 +72,17 @@ const AdminTickets = () => {
     isFetching: fetchingTickets,
     error: ticketsError,
     refetch: refetchTickets,
-  } = useGetTicketsQuery({
-    status,
-    adminID,
-  });
+  } = useGetTicketsQuery(
+    {
+      status,
+      adminID,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+      pollingInterval: 30000,
+      skipPollingIfUnfocused: true,
+    },
+  );
   const [assignTicket] = useAssignTicketMutation();
   const [resolveTicket] = useResolveTicketMutation();
   const [deleteTicket, { isLoading: deleting, error: deleteError }] =
@@ -209,6 +216,11 @@ const AdminTickets = () => {
     [dict, lang, handleAssign, handleResolve],
   );
 
+  const activeViewTicket =
+    modal.type === "view" && modal.ticket
+      ? (data.find((t) => t.id === modal.ticket?.id) ?? modal.ticket)
+      : null;
+
   return (
     <div className="w-full">
       <PageHeader icon={<MessageSquare size={24} />} title={dict.tickets} />
@@ -246,57 +258,11 @@ const AdminTickets = () => {
         countLabelSingular={dict.showingTicketsSg}
       />
 
-      <Modal
+      <AdminTicketDetailModal
         open={modal.type === "view"}
         onClose={closeModal}
-        title={modal.ticket?.subject || ""}
-      >
-        {modal.ticket && (
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Badge variant={statusVariant(modal.ticket.status) as never}>
-                {(dict.ticketStatusValues as Record<string, string>)[
-                  modal.ticket.status
-                ] ?? modal.ticket.status}
-              </Badge>
-              <span className="text-sm text-muted-foreground">
-                {formatLocalDate(
-                  modal.ticket.created_at,
-                  lang === "pt" ? "pt-BR" : lang === "es" ? "es-ES" : "en-US",
-                )}
-              </span>
-            </div>
-            <div className="text-sm">
-              <p>
-                <span className="font-semibold">{dict.name}:</span>{" "}
-                {modal.ticket.name}
-              </p>
-              <p>
-                <span className="font-semibold">{dict.email}:</span>{" "}
-                {modal.ticket.email}
-              </p>
-              {modal.ticket.institution && (
-                <p>
-                  <span className="font-semibold">{dict.institution}:</span>{" "}
-                  {modal.ticket.institution}
-                </p>
-              )}
-              {modal.ticket.admin && (
-                <p>
-                  <span className="font-semibold">{dict.adminLabel}:</span>{" "}
-                  {modal.ticket.admin}
-                </p>
-              )}
-            </div>
-            <div className="border-t pt-3">
-              <p className="font-semibold mb-1">{dict.message}:</p>
-              <p className="text-foreground whitespace-pre-wrap">
-                {modal.ticket.message}
-              </p>
-            </div>
-          </div>
-        )}
-      </Modal>
+        ticket={activeViewTicket}
+      />
 
       <DeleteConfirmModal
         open={modal.type === "delete"}

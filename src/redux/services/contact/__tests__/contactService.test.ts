@@ -64,4 +64,60 @@ describe("contactService", () => {
 
     expect(result.error).toBe("invalid form");
   });
+
+  it("getPublicTicket GETs /contact/tickets/:token and unwraps data", async () => {
+    const ticketData = {
+      subject: "Upload error",
+      message: "Cannot upload",
+      status: "OPEN",
+      created_at: "2026-12-14T15:00:00Z",
+      messages: [
+        {
+          id: "m1",
+          sender_type: "ADMIN",
+          sender_name: "CABGen Team",
+          message: "Checking now.",
+          created_at: "2026-12-14T15:05:00Z",
+        },
+      ],
+    };
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: ticketData }));
+
+    const result = await makeTestStore().dispatch(
+      contactService.endpoints.getPublicTicket.initiate("abc123"),
+    );
+
+    const req = lastRequest();
+    expect(req.url).toBe(`http://api.test${CONTACT_ENDPOINTS.TICKETS}/abc123`);
+    expect(req.method).toBe("GET");
+    expect(result.data).toEqual(ticketData);
+  });
+
+  it("replyPublicTicket POSTs message to /contact/tickets/:token/messages", async () => {
+    const createdMsg = {
+      id: "m2",
+      sender_type: "COLLABORATOR",
+      sender_name: "Alice",
+      message: "Thanks for checking!",
+      created_at: "2026-12-14T15:10:00Z",
+    };
+    fetchMock.mockResolvedValue(jsonResponse(201, { data: createdMsg }));
+
+    const result = await makeTestStore().dispatch(
+      contactService.endpoints.replyPublicTicket.initiate({
+        token: "abc123",
+        message: "Thanks for checking!",
+      }),
+    );
+
+    const req = lastRequest();
+    expect(req.url).toBe(
+      `http://api.test${CONTACT_ENDPOINTS.TICKETS}/abc123/messages`,
+    );
+    expect(req.method).toBe("POST");
+    expect(JSON.parse(await req.clone().text())).toEqual({
+      message: "Thanks for checking!",
+    });
+    expect(result.data).toEqual(createdMsg);
+  });
 });

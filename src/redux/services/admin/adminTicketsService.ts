@@ -21,6 +21,20 @@ export type TicketFilter = {
   adminID: string;
 };
 
+export type TicketMessageResponse = {
+  id: string;
+  sender_type: string;
+  message: string;
+  created_at: string;
+  admin_id?: string | null;
+  admin?: string | null;
+};
+
+export type AdminReplyTicketInput = {
+  ticketId: string;
+  message: string;
+};
+
 export const adminTicketsService = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getTickets: builder.query<TicketResponse[], TicketFilter>({
@@ -48,6 +62,33 @@ export const adminTicketsService = apiSlice.injectEndpoints({
       transformResponse: (res: ApiResponse<TicketResponse>) => res.data,
       transformErrorResponse: (res) => handleError(res),
       providesTags: ["Tickets"],
+    }),
+    getTicketMessages: builder.query<TicketMessageResponse[], string>({
+      query: (ticketId) =>
+        requestConfig(`${ADMIN_ENDPOINTS.TICKETS}/${ticketId}/messages`, "GET"),
+      transformResponse: (res: ApiResponse<TicketMessageResponse[]>) =>
+        res.data ?? [],
+      transformErrorResponse: (res) => handleError(res),
+      providesTags: (_r, _e, ticketId) => [
+        { type: "Tickets", id: `messages-${ticketId}` },
+      ],
+    }),
+    replyTicket: builder.mutation<
+      TicketMessageResponse | undefined,
+      AdminReplyTicketInput
+    >({
+      query: ({ ticketId, message }) =>
+        requestConfig(`${ADMIN_ENDPOINTS.TICKETS}/${ticketId}/messages`, "POST", {
+          message,
+        }),
+      transformResponse: (
+        res: ApiResponse<TicketMessageResponse> | undefined,
+      ) => res?.data,
+      transformErrorResponse: (res) => handleError(res),
+      invalidatesTags: (_r, _e, { ticketId }) => [
+        { type: "Tickets", id: `messages-${ticketId}` },
+        "Tickets",
+      ],
     }),
     assignTicket: builder.mutation<void, string>({
       query: (ticketId) =>
@@ -82,6 +123,8 @@ export const adminTicketsService = apiSlice.injectEndpoints({
 export const {
   useGetTicketsQuery,
   useGetTicketByIdQuery,
+  useGetTicketMessagesQuery,
+  useReplyTicketMutation,
   useAssignTicketMutation,
   useResolveTicketMutation,
   useDeleteTicketMutation,

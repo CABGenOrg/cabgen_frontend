@@ -237,4 +237,27 @@ export const publicDict = {
     formFooter1: "Já possui conta? ",
     formFooter2: "Faça login.",
   },
+  PublicTicket: {
+    title: "Atendimento de Chamado",
+    originalMessage: "Mensagem original",
+    messages: "Mensagens",
+    noMessages: "Nenhuma resposta até o momento.",
+    replyLabel: "Nova resposta",
+    replyPlaceholder: "Escreva sua mensagem para a equipe...",
+    sendReply: "Enviar resposta",
+    sending: "Enviando...",
+    replySuccess: "Resposta enviada com sucesso.",
+    resolvedNotice: "Este chamado foi resolvido e não aceita novas mensagens.",
+    notFoundError: "Chamado não encontrado ou link inválido.",
+    backToContact: "Ir para Contato",
+    statusValues: {
+      OPEN: "Aberto",
+      IN_PROGRESS: "Em Andamento",
+      RESOLVED: "Resolvido",
+    },
+    validation: {
+      minLength: "A mensagem deve ter pelo menos 2 caracteres.",
+      maxLength: "A mensagem deve ter no máximo 5.000 caracteres.",
+    },
+  },
 };

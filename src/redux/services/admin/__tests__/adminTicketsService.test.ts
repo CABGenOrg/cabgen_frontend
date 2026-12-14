@@ -130,4 +130,56 @@ describe("adminTicketsService", () => {
     expect(req.method).toBe("DELETE");
     expect(result.data).toBe("ticket deleted");
   });
+
+  it("getTicketMessages GETs /admin/tickets/:id/messages", async () => {
+    const messages = [
+      {
+        id: "m1",
+        sender_type: "ADMIN",
+        message: "We are investigating.",
+        created_at: "2026-12-14T15:00:00Z",
+        admin: "admin1",
+      },
+    ];
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: messages }));
+
+    const result = await makeTestStore().dispatch(
+      endpoints.getTicketMessages.initiate("t1"),
+    );
+
+    const req = lastRequest();
+    expect(req.url).toBe(
+      `http://api.test${ADMIN_ENDPOINTS.TICKETS}/t1/messages`,
+    );
+    expect(req.method).toBe("GET");
+    expect(result.data).toEqual(messages);
+  });
+
+  it("replyTicket POSTs message to /admin/tickets/:id/messages", async () => {
+    const reply = {
+      id: "m2",
+      sender_type: "ADMIN",
+      message: "Fixed now.",
+      created_at: "2026-12-14T15:15:00Z",
+      admin: "admin1",
+    };
+    fetchMock.mockResolvedValue(jsonResponse(201, { data: reply }));
+
+    const result = await makeTestStore().dispatch(
+      endpoints.replyTicket.initiate({
+        ticketId: "t1",
+        message: "Fixed now.",
+      }),
+    );
+
+    const req = lastRequest();
+    expect(req.url).toBe(
+      `http://api.test${ADMIN_ENDPOINTS.TICKETS}/t1/messages`,
+    );
+    expect(req.method).toBe("POST");
+    expect(JSON.parse(await req.clone().text())).toEqual({
+      message: "Fixed now.",
+    });
+    expect(result.data).toEqual(reply);
+  });
 });

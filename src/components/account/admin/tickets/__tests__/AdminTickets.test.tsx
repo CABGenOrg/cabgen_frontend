@@ -78,6 +78,19 @@ vi.mock("@/i18n/getTranslateClient", () => ({
             IN_PROGRESS: "Em andamento",
             RESOLVED: "Resolvido",
           },
+          messages: "Mensagens",
+          noMessages: "Nenhuma mensagem neste chamado.",
+          replyLabel: "Responder ao chamado",
+          replyPlaceholder: "Digite sua resposta...",
+          sendReply: "Enviar resposta",
+          sending: "Enviando...",
+          replySuccess: "Resposta enviada com sucesso.",
+          ticketResolvedNotice:
+            "Este chamado já está resolvido e não aceita novas mensagens.",
+          ticketValidation: {
+            minLength: "A mensagem deve ter pelo menos 2 caracteres.",
+            maxLength: "A mensagem deve ter no máximo 5.000 caracteres.",
+          },
         },
       },
     },
@@ -91,10 +104,21 @@ const mocks = vi.hoisted(() => ({
     error: null as unknown,
     refetch: vi.fn(),
   },
+  messages: {
+    data: [] as unknown[],
+    isLoading: false,
+    error: null as unknown,
+  },
   queryArgs: [] as Array<{ status: string; adminID: string }>,
   assign: vi.fn(),
   resolve: vi.fn(),
   delete: vi.fn(),
+  reply: vi.fn(),
+  toast: vi.fn(),
+}));
+
+vi.mock("@/hooks/use-toast", () => ({
+  toast: mocks.toast,
 }));
 
 vi.mock("@/redux/services/admin/adminTicketsService", () => ({
@@ -102,6 +126,8 @@ vi.mock("@/redux/services/admin/adminTicketsService", () => ({
     mocks.queryArgs.push(args);
     return mocks.tickets;
   },
+  useGetTicketMessagesQuery: () => mocks.messages,
+  useReplyTicketMutation: () => [mocks.reply, { isLoading: false, error: null }],
   useAssignTicketMutation: () => [mocks.assign, { isLoading: false }],
   useResolveTicketMutation: () => [mocks.resolve, { isLoading: false }],
   useDeleteTicketMutation: () => [
@@ -169,13 +195,19 @@ describe("AdminTickets", () => {
   beforeEach(() => {
     mocks.queryArgs.length = 0;
     loadedState();
+    mocks.messages.data = [];
+    mocks.messages.isLoading = false;
+    mocks.messages.error = null;
     mocks.assign.mockReset();
     mocks.resolve.mockReset();
     mocks.delete.mockReset();
+    mocks.reply.mockReset();
+    mocks.toast.mockClear();
     mocks.tickets.refetch.mockReset();
     mocks.assign.mockReturnValue({ unwrap: () => Promise.resolve() });
     mocks.resolve.mockReturnValue({ unwrap: () => Promise.resolve() });
     mocks.delete.mockReturnValue({ unwrap: () => Promise.resolve("ok") });
+    mocks.reply.mockReturnValue({ unwrap: () => Promise.resolve({}) });
   });
 
   afterEach(() => {
@@ -280,5 +312,64 @@ describe("AdminTickets", () => {
     );
     await waitFor(() => expect(mocks.delete).toHaveBeenCalledWith("ticket-3"));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("displays thread messages and submits admin reply inside the view modal", async () => {
+    const user = userEvent.setup();
+    mocks.messages.data = [
+      {
+        id: "m1",
+        sender_type: "COLLABORATOR",
+        message: "Ainda estou com erro no fastq.",
+        created_at: "2026-01-10T13:00:00Z",
+      },
+      {
+        id: "m2",
+        sender_type: "ADMIN",
+        message: "Pode enviar o log?",
+        created_at: "2026-01-10T13:10:00Z",
+        admin: "Ana",
+      },
+    ];
+    renderPage();
+    await user.click(screen.getAllByRole("button", { name: "Ver" })[0]);
+    const dialog = screen.getByRole("dialog");
+    expect(
+      within(dialog).getByText("Ainda estou com erro no fastq."),
+    ).toBeTruthy();
+    expect(within(dialog).getByText("Pode enviar o log?")).toBeTruthy();
+
+    await user.type(
+      within(dialog).getByPlaceholderText("Digite sua resposta..."),
+      "Problema corrigido agora.",
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "Enviar resposta" }),
+    );
+
+    await waitFor(() =>
+      expect(mocks.reply).toHaveBeenCalledWith({
+        ticketId: "ticket-1",
+        message: "Problema corrigido agora.",
+      }),
+    );
+    expect(mocks.toast).toHaveBeenCalledWith({
+      description: "Resposta enviada com sucesso.",
+    });
+  });
+
+  it("hides admin reply form when viewing a resolved ticket", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getAllByRole("button", { name: "Ver" })[2]);
+    const dialog = screen.getByRole("dialog");
+    expect(
+      within(dialog).getByText(
+        "Este chamado já está resolvido e não aceita novas mensagens.",
+      ),
+    ).toBeTruthy();
+    expect(
+      within(dialog).queryByRole("button", { name: "Enviar resposta" }),
+    ).toBeNull();
   });
 });

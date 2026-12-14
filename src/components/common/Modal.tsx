@@ -9,13 +9,20 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  maxWidth?: string;
   children: React.ReactNode;
 }
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-const Modal: React.FC<ModalProps> = ({ open, onClose, title, children }) => {
+const Modal: React.FC<ModalProps> = ({
+  open,
+  onClose,
+  title,
+  maxWidth = "max-w-2xl",
+  children,
+}) => {
   const lang = useLanguage();
   const {
     dictionary: { close },
@@ -93,9 +100,9 @@ const Modal: React.FC<ModalProps> = ({ open, onClose, title, children }) => {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="bg-card rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto outline-none"
+        className={`bg-card rounded-lg shadow-xl w-full ${maxWidth} max-h-[90vh] overflow-y-auto outline-none`}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b">
+        <div className="sticky top-0 z-10 bg-card flex items-center justify-between px-6 py-4 border-b">
           <h3 id={titleId} className="text-lg font-semibold text-foreground">
             {title}
           </h3>

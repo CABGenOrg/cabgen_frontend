@@ -234,4 +234,27 @@ export const publicDict = {
     formFooter1: "Already have an account? ",
     formFooter2: "Log in.",
   },
+  PublicTicket: {
+    title: "Support Ticket",
+    originalMessage: "Original message",
+    messages: "Messages",
+    noMessages: "No replies yet.",
+    replyLabel: "New reply",
+    replyPlaceholder: "Write your message to the team...",
+    sendReply: "Send reply",
+    sending: "Sending...",
+    replySuccess: "Reply sent successfully.",
+    resolvedNotice: "This ticket has been resolved and no longer accepts replies.",
+    notFoundError: "Ticket not found or invalid link.",
+    backToContact: "Go to Contact",
+    statusValues: {
+      OPEN: "Open",
+      IN_PROGRESS: "In Progress",
+      RESOLVED: "Resolved",
+    },
+    validation: {
+      minLength: "Message must be at least 2 characters.",
+      maxLength: "Message must be at most 5,000 characters.",
+    },
+  },
 };
