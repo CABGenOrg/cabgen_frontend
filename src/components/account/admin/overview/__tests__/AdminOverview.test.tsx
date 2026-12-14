@@ -52,6 +52,7 @@ vi.mock("@/i18n/getTranslateClient", () => ({
           microorganisms: "Microrganismos",
           laboratories: "Laboratórios",
           tickets: "Tickets",
+          emails: { title: "E-mails" },
           allSamples: "Todas as amostras",
           allAnalyses: "Todas as análises",
           audit: { title: "Auditoria" },

@@ -263,6 +263,41 @@ export const SecuritySkeleton = () => (
   </div>
 );
 
+export const AdminEmailsSkeleton = () => (
+  <div
+    data-testid="admin-emails-skeleton"
+    className="max-w-3xl mx-auto"
+    role="status"
+    aria-busy="true"
+  >
+    <Skeleton className="h-8 w-40 mb-2" />
+    <Skeleton className="h-4 w-80 mb-5" />
+    <div className="flex flex-wrap gap-2 mb-5">
+      <Skeleton className="h-10 w-36 rounded-lg" />
+      <Skeleton className="h-10 w-32 rounded-lg" />
+      <Skeleton className="h-10 w-36 rounded-lg" />
+    </div>
+    <div className="bg-card rounded-lg shadow-md border border-border p-6 space-y-4">
+      <Skeleton className="h-4 w-72" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-10 w-full rounded-md" />
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-20" />
+        <Skeleton className="h-10 w-full rounded-md" />
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-40 w-full rounded-md" />
+      </div>
+      <div className="flex justify-end pt-2">
+        <Skeleton className="h-10 w-32 rounded-lg" />
+      </div>
+    </div>
+  </div>
+);
+
 export const AccountRouteSkeleton = () => {
   const pathname = usePathname();
   const normalized =
@@ -271,6 +306,7 @@ export const AccountRouteSkeleton = () => {
 
   if (normalized === "/account") return <OverviewSkeleton />;
   if (normalized === "/account/admin") return <AdminOverviewSkeleton />;
+  if (normalized === "/account/admin/emails") return <AdminEmailsSkeleton />;
   if (normalized === "/account/my-account") return <MyAccountSkeleton />;
   if (normalized === "/account/security") return <SecuritySkeleton />;
   return <PageContentSkeleton />;

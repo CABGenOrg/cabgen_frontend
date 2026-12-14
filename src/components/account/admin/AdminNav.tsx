@@ -12,6 +12,7 @@ import {
   Bug,
   Microscope,
   MessageSquare,
+  Mail,
   Dna,
   Search,
   ScrollText,
@@ -44,6 +45,7 @@ const adminTabs = [
     dictKey: "laboratories",
   },
   { icon: MessageSquare, href: "/account/admin/tickets", dictKey: "tickets" },
+  { icon: Mail, href: "/account/admin/emails", dictKey: "emails" },
   { icon: Dna, href: "/account/admin/samples", dictKey: "allSamples" },
   { icon: Search, href: "/account/admin/analyses", dictKey: "allAnalyses" },
   { icon: ScrollText, href: "/account/admin/audit", dictKey: "audit" },
@@ -62,7 +64,11 @@ const AdminNav = () => {
       {adminTabs.map(({ icon: Icon, href, dictKey }) => {
         const active = pathname.includes(href);
         const label =
-          dictKey === "audit" ? dict.audit.title : dict[dictKey];
+          dictKey === "audit"
+            ? dict.audit.title
+            : dictKey === "emails"
+              ? dict.emails.title
+              : dict[dictKey];
         return (
           <CustomLink
             key={href}

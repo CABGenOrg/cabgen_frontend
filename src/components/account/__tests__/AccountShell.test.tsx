@@ -47,6 +47,7 @@ vi.mock("@/i18n/getTranslateClient", () => ({
         },
         admin: {
           users: "Usuários",
+          emails: { title: "E-mails" },
           allAnalyses: "Todas as análises",
           audit: { title: "Auditoria" },
         },

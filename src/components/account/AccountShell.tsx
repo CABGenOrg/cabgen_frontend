@@ -69,6 +69,7 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
       samples: AccountDict.admin.allSamples,
       analyses: AccountDict.admin.allAnalyses,
       tickets: AccountDict.admin.tickets,
+      emails: AccountDict.admin.emails.title,
       audit: AccountDict.admin.audit.title,
     };
 

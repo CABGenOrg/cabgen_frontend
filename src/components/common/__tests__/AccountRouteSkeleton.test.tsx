@@ -21,6 +21,7 @@ describe("AccountRouteSkeleton", () => {
     ["/en/account", "overview-skeleton"],
     ["/account/admin", "admin-overview-skeleton"],
     ["/es/account/admin", "admin-overview-skeleton"],
+    ["/account/admin/emails", "admin-emails-skeleton"],
     ["/account/my-account", "my-account-skeleton"],
     ["/account/security", "security-skeleton"],
     ["/account/sequences", "page-content-skeleton"],

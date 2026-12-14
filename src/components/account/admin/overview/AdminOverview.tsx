@@ -15,6 +15,7 @@ import {
   HeartPulse,
   Microscope,
   MessageSquare,
+  Mail,
   ScrollText,
   ChartNoAxesCombined,
 } from "lucide-react";
@@ -73,6 +74,7 @@ const AdminOverview = () => {
     { icon: <Bug size={24} />, title: dict.microorganisms, href: "/account/admin/microorganisms" },
     { icon: <Microscope size={24} />, title: dict.laboratories, href: "/account/admin/laboratories" },
     { icon: <MessageSquare size={24} />, title: dict.tickets, href: "/account/admin/tickets" },
+    { icon: <Mail size={24} />, title: dict.emails.title, href: "/account/admin/emails" },
     { icon: <Dna size={24} />, title: dict.allSamples, href: "/account/admin/samples" },
     { icon: <Search size={24} />, title: dict.allAnalyses, href: "/account/admin/analyses" },
     { icon: <ScrollText size={24} />, title: dict.audit.title, href: "/account/admin/audit" },
