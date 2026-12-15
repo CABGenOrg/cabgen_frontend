@@ -17,7 +17,7 @@ export const ADMIN_ENDPOINTS = {
   ANALYSES_BATCH: "/admin/analyses/batch",
   USERNAMES: "/admin/users/usernames",
   ANALYSES_SEARCH: "/admin/analyses/search",
-  ANALYSES_DOWNLOAD_BATCH_TSVS: "/analyses/download/tsv",
+  ANALYSES_DOWNLOAD_BATCH_TSVS: "/admin/analyses/download/tsv",
   ANALYSES_DOWNLOAD_DASHBOARD_TSV: "/admin/analyses/download/dashboard",
   TICKETS: "/admin/tickets",
   EMAILS: "/admin/emails",

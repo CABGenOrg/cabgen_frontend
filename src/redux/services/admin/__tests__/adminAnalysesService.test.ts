@@ -141,9 +141,7 @@ describe("adminAnalysesService", () => {
     );
 
     const req = lastRequest();
-    expect(req.url).toBe(
-      `http://api.test${ADMIN_ENDPOINTS.ANALYSES_DOWNLOAD_BATCH_TSVS}`,
-    );
+    expect(req.url).toBe("http://api.test/admin/analyses/download/tsv");
     expect(req.method).toBe("POST");
     expect(JSON.parse(await req.clone().text())).toEqual({ ids: ["a1"] });
     expect(await (result.data as Blob).text()).toBe("file-bytes");
