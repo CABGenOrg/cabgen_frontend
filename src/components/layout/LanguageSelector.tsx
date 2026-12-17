@@ -100,13 +100,13 @@ const LanguageSelector = () => {
       onValueChange={changeLanguageURL}
       value={currentLocale}
     >
-      <SelectTrigger className="w-[138px] text-foreground focus-visible:ring-transparent">
+      <SelectTrigger className="h-9 w-auto min-w-[136px] gap-1.5 px-2.5 whitespace-nowrap bg-white/15 hover:bg-white/25 border-white/25 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/15 dark:text-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-0">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {languages.map(({ flag, name, value }, idx) => (
           <SelectItem key={idx} value={value}>
-            <div className="text-foreground flex gap-2 flex-row justify-center items-center">
+            <div className="flex gap-2 flex-row justify-center items-center">
               {flag}
               {name}
             </div>

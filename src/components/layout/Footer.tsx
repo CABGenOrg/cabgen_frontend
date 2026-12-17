@@ -23,12 +23,12 @@ const Footer = ({ lang }: { lang: Locale }) => {
   ];
 
   return (
-    <footer className="bg-cabgen-400 text-white">
+    <footer className="bg-cabgen-400 dark:bg-slate-900 dark:border-t dark:border-border text-white">
       <div className={`grid sm:grid-cols-2 grid-cols-1 ${section_spacing}`}>
         <div className="flex flex-col items-center sm:items-start font-light 2xl:text-2xl sm:text-xl text-base">
           {links.map(({ name, url, disabled }, idx) => (
             <CustomLink
-              className="hover:text-foreground"
+              className="hover:text-cabgen-300 transition-colors"
               href={url}
               key={idx}
               disabled={disabled}
@@ -43,7 +43,7 @@ const Footer = ({ lang }: { lang: Locale }) => {
           ))}
         </div>
       </div>
-      <div className="bg-cabgen-300 text-slate-900 dark:bg-cabgen-700 dark:text-white/85 text-center 2xl:text-lg sm:text-base text-sm px-1.5 py-3">
+      <div className="bg-cabgen-300 text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:border-t dark:border-border/60 text-center 2xl:text-lg sm:text-base text-sm px-1.5 py-3">
         Copyright ©{new Date().getFullYear()} All rights reserved | PROCC - FIOCRUZ
       </div>
     </footer>
