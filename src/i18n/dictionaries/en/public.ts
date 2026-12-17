@@ -67,41 +67,143 @@ export const publicDict = {
   },
   Dashboard: {
     sectionTitle: "Genomic Network Data",
-    lastUpdateWarning: "Last updated on",
-    microreactWarning:
-      "To access the Dashboard, disable the 'Prevent Cross-Site Tracking' option in Settings > Privacy.",
-    carbapenemaseBarChart: {
-      title: "Carbapenemase Distribution by Species (Top 30)",
-      xlabel: "Carbapenemase",
-      ylabel: "Number of Entries",
+    subtitle:
+      "Genomic surveillance of antimicrobial resistance in Brazil: geographic distribution, clonal profile and resistance mechanisms.",
+    sections: {
+      geographic: "Geographic Distribution",
+      taxonomic: "Taxonomic and Temporal Overview",
+      resistance: "Antimicrobial Resistance (AMR)",
+      clonesAndContext: "High-Risk Clones, Plasmids and Clinical Context",
+      catalog: "Complete Data Catalog",
     },
-    aminoglycosidesBarChart: {
-      title: "Aminoglycoside Distribution by Species (Top 30)",
-      xlabel: "Aminoglycoside",
-      ylabel: "Number of Entries",
+    totals: {
+      samples: "Samples",
+      species: "Species",
+      states: "States",
+      genes: "Resistance genes",
+      sequenceTypes: "Sequence types (ST)",
+      plasmids: "Plasmid types",
+      carbapenemaseRate: "Carbapenemase positive",
+      mdrRate: "Multidrug resistance (≥ 3 classes)",
+      coProducers: "Carbapenemase co-producers",
     },
-    quinolonesBarChart: {
-      title: "Quinolone Distribution by Species (Top 30)",
-      xlabel: "Quinolone",
-      ylabel: "Number of Entries",
-    },
-    sulfonamidesBarChart: {
-      title: "Sulfonamide Distribution by Species (Top 30)",
-      xlabel: "Sulfonamide",
-      ylabel: "Number of Entries",
-    },
-    polymyxinBarChart: {
-      title: "Polymyxin Distribution by Species (Top 30)",
-      xlabel: "Polymyxin",
-      ylabel: "Number of Entries",
-    },
-    resistanceMultiLineChart: {
-      title: "Annual Trend of Resistance by Antimicrobial Class",
-      xlabel: "Antimicrobial Classes",
-      ylabel: "Number of Records",
+    classes: {
+      carbapenemases: "Carbapenemases",
+      oxa51_like: "OXA-51-like",
+      fluoroquinolones: "Fluoroquinolones",
+      sulfonamides: "Sulfonamides",
+      aminoglycosides: "Aminoglycosides",
+      esbl: "ESBL",
     },
     map: {
-      title: "Distribution of Resistant Strains in Brazil",
+      title: "Distribution by State (UF)",
+      description:
+        "Bubbles scaled by sample volume per state; select a state to view its predominant species and carbapenemase.",
+      ariaLabel: "Map of Brazil with proportional sample bubbles per state",
+      rankingTitle: "State Ranking",
+      outsideBrazil: "Other (outside Brazil)",
+      noStateSamples: "No state-level samples available.",
+      selectedTitle: "State Details",
+      selectHint: "Select a state on the map or in the list.",
+      samplesLabel: "samples",
+      carbapenemaseRate: "Carbapenemase rate",
+      topSpecies: "Top species",
+      topCarbapenemase: "Top carbapenemase",
+      none: "None",
+      legendLow: "Lower volume",
+      legendHigh: "Higher volume",
+    },
+    count: "Samples",
+    others: "Others",
+    species: {
+      title: "Species",
+      description:
+        "Identified bacterial species, from the most to the least frequent.",
+    },
+    year: {
+      title: "Samples per year",
+      description:
+        "Number of samples per collection year, split by the five most frequent species.",
+    },
+    resistanceByClass: {
+      title: "Prevalence by Resistance Class",
+      description:
+        "Number of samples carrying at least one resistance gene in each evaluated class.",
+    },
+    topGenes: {
+      title: "Most Frequent Resistance Genes",
+      description:
+        "Top 15 resistance genes detected across distinct samples, colored by antimicrobial class.",
+    },
+    heatmap: {
+      title: "Species × Resistance Class Matrix",
+      description:
+        "Percentage of positive samples per species in each class to guide empirical therapy and surveillance alerts.",
+      speciesHeader: "Species",
+      samplesShort: "samples",
+    },
+    carbapenemaseTrend: {
+      title: "Carbapenemase Families by Year",
+      description:
+        "Yearly evolution of major carbapenemase families (KPC, NDM, OXA, VIM) across the network.",
+    },
+    coResistance: {
+      title: "Co-resistance Burden per Sample",
+      description:
+        "Sample distribution by the number of co-occurring antimicrobial resistance classes.",
+      classUnitSg: "class",
+      classUnitPl: "classes",
+    },
+    mlst: {
+      title: "High-Risk Clones (Species × ST)",
+      description:
+        "Most common Sequence Types per species to track clonal expansion.",
+      newStBadge: "Novel profiles (New ST)",
+    },
+    plasmids: {
+      title: "Plasmid Replicons",
+      description:
+        "Most common plasmid replicons driving horizontal spread of resistance genes.",
+    },
+    materials: {
+      title: "Clinical Material Distribution",
+      description:
+        "Specimen types collected to distinguish invasive infection from colonization.",
+      carbapenemasePct: "carbapenemase",
+    },
+    catalog: {
+      title: "Complete Lookup by Category",
+      description:
+        "Search and sort all aggregated records, including rare findings outside the Top 15 charts.",
+      searchPlaceholder: "Search current tab...",
+      clearSearch: "Clear search",
+      noResults: "No matching records found.",
+      tabs: {
+        species: "Species",
+        genes: "Resistance Genes",
+        mlst: "MLST",
+        plasmids: "Plasmids",
+      },
+      columns: {
+        species: "Species",
+        gene: "Gene",
+        resistanceClass: "Class",
+        st: "ST",
+        replicon: "Replicon",
+        samples: "Samples",
+        percentage: "%",
+      },
+      pagination: {
+        showing: "Showing",
+        of: "of",
+        previous: "Previous",
+        next: "Next",
+        page: "Page",
+      },
+    },
+    empty: {
+      title: "No data available",
+      description: "There are no samples to display on the dashboard yet.",
     },
   },
   About: {

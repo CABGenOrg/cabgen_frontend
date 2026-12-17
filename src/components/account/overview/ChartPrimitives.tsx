@@ -12,6 +12,8 @@ import {
   Bar,
   LineChart,
   Line,
+  AreaChart,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -57,13 +59,40 @@ export const BAR_COLORS = [
   "#A855F7",
 ];
 
+export type ChartLegendItem = { label: string; color: string; italic?: boolean };
+
 export const ChartCard: React.FC<{
   title: string;
+  description?: string;
+  legendItems?: ChartLegendItem[];
   height?: number;
   children: React.ReactNode;
-}> = ({ title, height, children }) => (
+}> = ({ title, description, legendItems, height, children }) => (
   <div className="bg-card rounded-lg shadow-md border border-border p-5 animate-fade-in-up">
-    <h2 className="text-lg font-semibold text-foreground mb-4">{title}</h2>
+    <div className="mb-4">
+      <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+      {description && (
+        <p className="text-sm text-muted-foreground mt-1">{description}</p>
+      )}
+      {legendItems && legendItems.length > 0 && (
+        <div className="flex flex-wrap gap-x-3 gap-y-1.5 mt-2.5">
+          {legendItems.map((item) => (
+            <span
+              key={item.label}
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: item.color }}
+              />
+              <span className={item.italic ? "italic" : undefined}>
+                {item.label}
+              </span>
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
     <div
       className={height ? undefined : "h-[300px] md:h-[350px]"}
       style={height ? { height } : undefined}
@@ -107,16 +136,23 @@ export const DonutChartCard: React.FC<{
 
 export const HorizontalBarChartCard: React.FC<{
   title: string;
+  description?: string;
+  legendItems?: ChartLegendItem[];
   data: ChartDatum[];
   yAxisWidth?: number;
   countLabel?: string;
   tickFormatter?: (v: number) => string;
-  tooltipFormatter?: (val: number) => [string | number] | [string | number, string];
+  tooltipFormatter?: (
+    val: number,
+    itemName?: string,
+  ) => [string | number] | [string | number, string];
   allowDecimals?: boolean;
   variant?: "default" | "ranked";
   italicLabels?: boolean;
 }> = ({
   title,
+  description,
+  legendItems,
   data,
   yAxisWidth = 110,
   countLabel,
@@ -131,7 +167,7 @@ export const HorizontalBarChartCard: React.FC<{
     const totalVal = data.reduce((sum, d) => sum + d.value, 0);
 
     return (
-      <ChartCard title={title}>
+      <ChartCard title={title} description={description} legendItems={legendItems}>
         <div
           role="list"
           className="h-full overflow-y-auto pr-1 space-y-3"
@@ -180,8 +216,15 @@ export const HorizontalBarChartCard: React.FC<{
     );
   }
 
+  const chartHeight = data.length > 8 ? data.length * 34 + 40 : undefined;
+
   return (
-    <ChartCard title={title}>
+    <ChartCard
+      title={title}
+      description={description}
+      legendItems={legendItems}
+      height={chartHeight}
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
@@ -190,7 +233,7 @@ export const HorizontalBarChartCard: React.FC<{
         >
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="#e5e7eb"
+            stroke="hsl(var(--border))"
             horizontal={false}
           />
           <XAxis
@@ -202,13 +245,18 @@ export const HorizontalBarChartCard: React.FC<{
             dataKey="name"
             type="category"
             width={yAxisWidth}
-            tick={{ fontSize: 14 }}
+            interval={0}
+            tick={{ fontSize: 12 }}
           />
           <Tooltip
-            cursor={{ fill: "#f3f4f6" }}
-            formatter={(val: number) =>
+            cursor={{ fill: "hsl(var(--muted) / 0.5)" }}
+            formatter={(
+              val: number,
+              _name: string,
+              item: { payload?: { name?: string } },
+            ) =>
               tooltipFormatter
-                ? tooltipFormatter(val)
+                ? tooltipFormatter(val, item?.payload?.name)
                 : [val, countLabel ?? ""]
             }
           />
@@ -240,13 +288,13 @@ export const DurationBarChartCard: React.FC<{
       >
         <CartesianGrid
           strokeDasharray="3 3"
-          stroke="#e5e7eb"
+          stroke="hsl(var(--border))"
           horizontal={false}
         />
         <XAxis type="number" tickFormatter={(v: number) => fmtMin(v)} />
         <YAxis dataKey="name" type="category" width={90} tick={{ fontSize: 12 }} />
         <Tooltip
-          cursor={{ fill: "#f3f4f6" }}
+          cursor={{ fill: "hsl(var(--muted) / 0.5)" }}
           formatter={(val: number, name: string) => [
             fmtDur(Number(val)),
             name === "avg" ? avgLabel : p95Label,
@@ -284,7 +332,7 @@ export const GroupedBarChartCard: React.FC<{
         >
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="#e5e7eb"
+            stroke="hsl(var(--border))"
             horizontal={false}
           />
           <XAxis type="number" tickFormatter={(v: number) => valueFormatter(v)} />
@@ -292,10 +340,11 @@ export const GroupedBarChartCard: React.FC<{
             dataKey="name"
             type="category"
             width={yAxisWidth}
+            interval={0}
             tick={{ fontSize: 14 }}
           />
           <Tooltip
-            cursor={{ fill: "#f3f4f6" }}
+            cursor={{ fill: "hsl(var(--muted) / 0.5)" }}
             formatter={(val: number, name: string) => [
               valueFormatter(Number(val)),
               labelMap[name] ?? name,
@@ -331,7 +380,7 @@ export const MonthlyLineChartCard: React.FC<{
         data={data}
         margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
       >
-        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
         <XAxis dataKey="name" tick={{ fontSize: 11 }} />
         <YAxis allowDecimals={false} width={40} tick={{ fontSize: 12 }} />
         <Tooltip formatter={(val: number) => [val, countLabel]} />
@@ -342,6 +391,107 @@ export const MonthlyLineChartCard: React.FC<{
           strokeWidth={2}
           dot={{ r: 3 }}
         />
+      </LineChart>
+    </ResponsiveContainer>
+  </ChartCard>
+);
+
+export const StackedAreaChartCard: React.FC<{
+  title: string;
+  description?: string;
+  data: Record<string, number | string>[];
+  series: string[];
+  xKey?: string;
+  colors?: string[];
+  countLabel?: string;
+}> = ({
+  title,
+  description,
+  data,
+  series,
+  xKey = "year",
+  colors = BAR_COLORS,
+  countLabel,
+}) => (
+  <ChartCard title={title} description={description}>
+    <ResponsiveContainer width="100%" height="100%">
+      <AreaChart
+        data={data}
+        margin={{ left: 0, right: 20, top: 5, bottom: 5 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+        <XAxis dataKey={xKey} tick={{ fontSize: 12 }} />
+        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 12 }} />
+        <Tooltip
+          formatter={(val: number, name: string) => [
+            val,
+            countLabel ? `${name} (${countLabel})` : name,
+          ]}
+        />
+        <Legend iconType="circle" />
+        {series.map((key, idx) => {
+          const color = colors[idx % colors.length];
+          return (
+            <Area
+              key={key}
+              type="monotone"
+              dataKey={key}
+              stackId="1"
+              stroke={color}
+              fill={color}
+              fillOpacity={0.55}
+            />
+          );
+        })}
+      </AreaChart>
+    </ResponsiveContainer>
+  </ChartCard>
+);
+
+export const MultiLineChartCard: React.FC<{
+  title: string;
+  description?: string;
+  data: Record<string, number | string>[];
+  series: string[];
+  xKey?: string;
+  colors?: string[];
+  countLabel?: string;
+}> = ({
+  title,
+  description,
+  data,
+  series,
+  xKey = "year",
+  colors = BAR_COLORS,
+  countLabel,
+}) => (
+  <ChartCard title={title} description={description}>
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart
+        data={data}
+        margin={{ left: 0, right: 20, top: 5, bottom: 5 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+        <XAxis dataKey={xKey} tick={{ fontSize: 12 }} />
+        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 12 }} />
+        <Tooltip
+          formatter={(val: number, name: string) => [
+            val,
+            countLabel ? `${name} (${countLabel})` : name,
+          ]}
+        />
+        <Legend iconType="circle" />
+        {series.map((key, idx) => (
+          <Line
+            key={key}
+            type="monotone"
+            dataKey={key}
+            stroke={colors[idx % colors.length]}
+            strokeWidth={2.5}
+            dot={{ r: 4 }}
+            activeDot={{ r: 6 }}
+          />
+        ))}
       </LineChart>
     </ResponsiveContainer>
   </ChartCard>

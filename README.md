@@ -119,7 +119,6 @@ API_URL=                # URL da API usada pelo browser e SSR. Ex: http://localh
 INTERNAL_API_URL=       # Opcional: URL interna container-a-container para chamadas SSR na rede Docker/Podman (ex: http://api:8080/api). Fallback para API_URL
 BACKEND_MAINTENANCE=    # "true" ativa o modo manutenção global (middleware)
 BLOCKED_URLS=           # Lista separada por vírgula de URLs bloqueadas (middleware)
-MICROREACT_URL=         # URL do dashboard Microreact usado na página Dashboard
 WARNING_KEY=            # Chave da mensagem de aviso no banner global (aceita também NEXT_PUBLIC_WARNING_KEY)
 OFFICIAL_URL=           # URL oficial exibida no banner de aviso (aceita também NEXT_PUBLIC_OFFICIAL_URL)
 ```

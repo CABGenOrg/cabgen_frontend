@@ -67,41 +67,143 @@ export const publicDict = {
   },
   Dashboard: {
     sectionTitle: "Datos de la Red Genómica",
-    lastUpdateWarning: "Última actualización el",
-    microreactWarning:
-      "Para acceder al Dashboard, desactiva la opción 'Impedir Seguimiento entre Sitios' en Configuración > Privacidad.",
-    carbapenemaseBarChart: {
-      title: "Distribución de Carbapenemasas por Especie (Top 30)",
-      xlabel: "Carbapenemasa",
-      ylabel: "Número de Registros",
+    subtitle:
+      "Vigilancia genómica de la resistencia antimicrobiana en Brasil: distribución geográfica, perfil clonal y mecanismos de resistencia.",
+    sections: {
+      geographic: "Distribución Geográfica",
+      taxonomic: "Panorama Taxonómico y Temporal",
+      resistance: "Resistencia Antimicrobiana (RAM)",
+      clonesAndContext: "Clones de Alto Riesgo, Plásmidos y Contexto Clínico",
+      catalog: "Catálogo Completo de Datos",
     },
-    aminoglycosidesBarChart: {
-      title: "Distribución de Aminoglucósidos por Especie (Top 30)",
-      xlabel: "Aminoglucósido",
-      ylabel: "Número de Registros",
+    totals: {
+      samples: "Muestras",
+      species: "Especies",
+      states: "Estados",
+      genes: "Genes de resistencia",
+      sequenceTypes: "Tipos de secuencia (ST)",
+      plasmids: "Tipos de plásmido",
+      carbapenemaseRate: "Positivas para carbapenemasa",
+      mdrRate: "Multirresistencia (≥ 3 clases)",
+      coProducers: "Coproductoras de carbapenemasas",
     },
-    quinolonesBarChart: {
-      title: "Distribución de Quinolonas por Especie (Top 30)",
-      xlabel: "Quinolona",
-      ylabel: "Número de Registros",
-    },
-    sulfonamidesBarChart: {
-      title: "Distribución de Sulfonamidas por Especie (Top 30)",
-      xlabel: "Sulfonamida",
-      ylabel: "Número de Registros",
-    },
-    polymyxinBarChart: {
-      title: "Distribución de Polimixinas por Especie (Top 30)",
-      xlabel: "Polimixina",
-      ylabel: "Número de Registros",
-    },
-    resistanceMultiLineChart: {
-      title: "Tendencia Anual de Resistencia por Clase de Antimicrobianos",
-      xlabel: "Clases de Antimicrobianos",
-      ylabel: "Número de Registros",
+    classes: {
+      carbapenemases: "Carbapenemasas",
+      oxa51_like: "OXA-51-like",
+      fluoroquinolones: "Fluoroquinolonas",
+      sulfonamides: "Sulfonamidas",
+      aminoglycosides: "Aminoglucósidos",
+      esbl: "ESBL",
     },
     map: {
-      title: "Distribución de Cepas Resistentes en Brasil",
+      title: "Distribución por Estado (UF)",
+      description:
+        "Burbujas proporcionales al total de muestras por estado; seleccione un estado para ver la especie y carbapenemasa predominantes.",
+      ariaLabel: "Mapa de Brasil con burbujas proporcionales de muestras por estado",
+      rankingTitle: "Ranking por Estado",
+      outsideBrazil: "Otros (fuera de Brasil)",
+      noStateSamples: "Sin muestras geolocalizadas por estado.",
+      selectedTitle: "Detalle del Estado",
+      selectHint: "Seleccione un estado en el mapa o en la lista.",
+      samplesLabel: "muestras",
+      carbapenemaseRate: "Tasa de carbapenemasa",
+      topSpecies: "Especie principal",
+      topCarbapenemase: "Carbapenemasa principal",
+      none: "Ninguna",
+      legendLow: "Menor volumen",
+      legendHigh: "Mayor volumen",
+    },
+    count: "Muestras",
+    others: "Otras",
+    species: {
+      title: "Especies",
+      description:
+        "Especies bacterianas identificadas, de la más a la menos frecuente.",
+    },
+    year: {
+      title: "Muestras por año",
+      description:
+        "Número de muestras por año de recolección, separadas por las cinco especies más frecuentes.",
+    },
+    resistanceByClass: {
+      title: "Prevalencia por Clase de Resistencia",
+      description:
+        "Número de muestras positivas para al menos un gen en cada clase evaluada.",
+    },
+    topGenes: {
+      title: "Genes de Resistencia Más Frecuentes",
+      description:
+        "Top 15 genes detectados en muestras distintas, coloreados por clase antimicrobiana.",
+    },
+    heatmap: {
+      title: "Matriz Especie × Clase de Resistencia",
+      description:
+        "Porcentaje de muestras positivas por especie en cada clase para orientar terapia empírica y alertas.",
+      speciesHeader: "Especie",
+      samplesShort: "muestras",
+    },
+    carbapenemaseTrend: {
+      title: "Familias de Carbapenemasas por Año",
+      description:
+        "Evolución temporal de las principales familias (KPC, NDM, OXA, VIM) detectadas en la red.",
+    },
+    coResistance: {
+      title: "Acumulación de Clases por Muestra",
+      description:
+        "Distribución de muestras según el número de clases de resistencia acumuladas simultáneamente.",
+      classUnitSg: "clase",
+      classUnitPl: "clases",
+    },
+    mlst: {
+      title: "Clones de Alto Riesgo (Especie × ST)",
+      description:
+        "Principales Sequence Types identificados por especie para rastrear expansión clonal.",
+      newStBadge: "Perfiles nuevos (New ST)",
+    },
+    plasmids: {
+      title: "Replicones de Plásmidos",
+      description:
+        "Replicones más comunes asociados a la diseminación horizontal de genes de resistencia.",
+    },
+    materials: {
+      title: "Distribución por Material Biológico",
+      description:
+        "Sitios anatómicos y materiales clínicos recolectados para diferenciar infección invasiva de colonización.",
+      carbapenemasePct: "carbapenemasa",
+    },
+    catalog: {
+      title: "Consulta Completa por Categoría",
+      description:
+        "Busque y ordene todos los registros agregados, incluidos hallazgos raros fuera del Top 15.",
+      searchPlaceholder: "Buscar en la pestaña actual...",
+      clearSearch: "Limpiar búsqueda",
+      noResults: "No se encontraron registros para la búsqueda.",
+      tabs: {
+        species: "Especies",
+        genes: "Genes de Resistencia",
+        mlst: "MLST",
+        plasmids: "Plásmidos",
+      },
+      columns: {
+        species: "Especie",
+        gene: "Gen",
+        resistanceClass: "Clase",
+        st: "ST",
+        replicon: "Replicón",
+        samples: "Muestras",
+        percentage: "%",
+      },
+      pagination: {
+        showing: "Mostrando",
+        of: "de",
+        previous: "Anterior",
+        next: "Siguiente",
+        page: "Página",
+      },
+    },
+    empty: {
+      title: "Sin datos disponibles",
+      description: "Aún no hay muestras para mostrar en el dashboard.",
     },
   },
   About: {

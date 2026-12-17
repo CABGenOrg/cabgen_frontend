@@ -119,7 +119,6 @@ API_URL=                # API URL used by the browser and SSR. E.g.: http://loca
 INTERNAL_API_URL=       # Optional: internal container-to-container URL for SSR calls on the Docker/Podman network (e.g.: http://api:8080/api). Falls back to API_URL
 BACKEND_MAINTENANCE=    # "true" enables global maintenance mode (middleware)
 BLOCKED_URLS=           # Comma-separated list of blocked URLs (middleware)
-MICROREACT_URL=         # URL of the Microreact dashboard used on the Dashboard page
 WARNING_KEY=            # Warning message key for the global banner (also accepts NEXT_PUBLIC_WARNING_KEY)
 OFFICIAL_URL=           # Official URL displayed in the warning banner (also accepts NEXT_PUBLIC_OFFICIAL_URL)
 ```

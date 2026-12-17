@@ -16,6 +16,7 @@ describe("securityHeadersMiddleware", () => {
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("script-src");
     expect(csp).toContain("font-src 'self' data: https://fonts.gstatic.com");
+    expect(csp).toContain("frame-src 'none'");
   });
 
   it("returns undefined responses unchanged", async () => {

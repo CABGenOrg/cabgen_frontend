@@ -16,7 +16,6 @@ export const extractOrigin = (rawUrl: string | undefined): string | null => {
 export const buildCspHeader = (): string => {
   const isProd = process.env.NODE_ENV === "production";
   const apiOrigin = extractOrigin(getServerApiUrl());
-  const microreactOrigin = extractOrigin(process.env.MICROREACT_URL);
 
   const scriptSrc = isProd
     ? "script-src 'self' 'unsafe-inline'"
@@ -33,7 +32,7 @@ export const buildCspHeader = (): string => {
     "img-src 'self' data: blob:",
     "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src ${connectSources.join(" ")}`,
-    `frame-src ${microreactOrigin ?? "'none'"}`,
+    "frame-src 'none'",
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
