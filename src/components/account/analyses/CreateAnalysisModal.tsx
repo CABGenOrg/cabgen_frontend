@@ -22,6 +22,7 @@ import { MultiSelect } from "@/components/forms/MultiSelect";
 import { label_class } from "@/styles/tailwind_classes";
 import { formatApiError } from "@/utils/formatApiError";
 import { formatDate, sortOptionsByLabel } from "@/utils/formatters";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { useCreateAnalysesBatchMutation } from "@/redux/services/analyses/analysesService";
 import { useGetEnumSelectOptionsQuery } from "@/redux/services/select_options/selectOptionsService";
 import {
@@ -92,11 +93,20 @@ const CreateAnalysisModal: React.FC<CreateAnalysisModalProps> = ({
     defaultValues: { type: "", sample_ids: [] },
   });
 
+  const { clearDraft } = useFormDraft(form, "analysis-create");
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const analysisTypeOptions = enumOptions?.analysis_types ?? [];
 
   const onSubmit: SubmitHandler<CreateFormData> = async (data) => {
     try {
       await createAnalysesBatch(data).unwrap();
+      clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -162,7 +172,7 @@ const CreateAnalysisModal: React.FC<CreateAnalysisModalProps> = ({
               <Button
                 type="button"
                 variant="outline"
-                onClick={onClose}
+                onClick={handleCancel}
                 disabled={isBusy}
                 className="px-6 py-2 text-base"
               >

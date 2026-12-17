@@ -34,6 +34,7 @@ import {
 import { sortOptionsByLabel } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
 import { toast } from "@/hooks/use-toast";
+import { useFormDraft } from "@/hooks/useFormDraft";
 
 type EmailMode = "user" | "direct" | "broadcast";
 
@@ -118,6 +119,8 @@ const AdminEmails = () => {
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-emails");
+
   const handleModeChange = (nextMode: EmailMode) => {
     if (nextMode === mode) return;
     resetDirect();
@@ -128,6 +131,7 @@ const AdminEmails = () => {
   };
 
   const resetFormContent = () => {
+    clearDraft();
     form.reset({
       userId: "",
       email: "",

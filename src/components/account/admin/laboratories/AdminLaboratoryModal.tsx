@@ -21,6 +21,7 @@ import type {
 } from "@/redux/services/admin/adminLaboratoriesService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { getChangedFields } from "@/utils/getChangedFields";
 
 const AdminLaboratoryModal: React.FC<{
@@ -64,6 +65,16 @@ const AdminLaboratoryModal: React.FC<{
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-laboratory-create", {
+    enabled: !isEdit,
+  });
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createLaboratory, { isLoading: creating, error: createError }] =
     useCreateLaboratoryMutation();
   const [updateLaboratory, { isLoading: updating, error: updateError }] =
@@ -87,6 +98,7 @@ const AdminLaboratoryModal: React.FC<{
       } else {
         await createLaboratory(data as AdminLaboratoryInput).unwrap();
       }
+      if (!isEdit) clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -130,7 +142,7 @@ const AdminLaboratoryModal: React.FC<{
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleCancel}
               className="px-6 py-2 text-base"
             >
               {dict.cancel}

@@ -76,11 +76,11 @@ describe("Modal - Closing", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("closes when clicking backdrop", () => {
+  it("does not close when clicking backdrop", () => {
     const { onClose } = renderModal();
     const backdrop = screen.getByRole("dialog").parentElement as HTMLElement;
     fireEvent.click(backdrop);
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("does not close when clicking inside dialog", () => {

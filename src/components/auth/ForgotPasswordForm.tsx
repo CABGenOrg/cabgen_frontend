@@ -25,6 +25,7 @@ import {
 import Message from "@/components/common/Message";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 
 const ForgotPasswordForm = () => {
   const lang = useLanguage();
@@ -45,11 +46,16 @@ const ForgotPasswordForm = () => {
     defaultValues: { email: "" },
   });
 
+  const { clearDraft } = useFormDraft(form, "forgot-password");
+
   const [forgotPassword, { isLoading, error, isSuccess }] =
     useForgotPasswordMutation();
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
-    await forgotPassword(data);
+    const res = await forgotPassword(data);
+    if ("data" in res) {
+      clearDraft();
+    }
   };
 
   return (

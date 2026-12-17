@@ -33,6 +33,7 @@ import {
 import { formatDateTime } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
 import { toast } from "@/hooks/use-toast";
+import { useFormDraft } from "@/hooks/useFormDraft";
 
 const MESSAGE_MAX = 5000;
 
@@ -84,12 +85,18 @@ const TicketDetailBody = ({ ticket }: { ticket: TicketResponse }) => {
     defaultValues: { message: "" },
   });
 
+  const isResolved = ticket.status === "RESOLVED";
+  const { clearDraft } = useFormDraft(form, `admin-ticket-reply:${ticket.id}`, {
+    enabled: !isResolved,
+  });
+
   const onSubmit: SubmitHandler<ReplyFormValues> = async (values) => {
     try {
       await replyTicket({
         ticketId: ticket.id,
         message: values.message.trim(),
       }).unwrap();
+      clearDraft();
       form.reset({ message: "" });
       toast({ description: dict.replySuccess });
     } catch {}
@@ -97,7 +104,6 @@ const TicketDetailBody = ({ ticket }: { ticket: TicketResponse }) => {
 
   const messagesErrorMsg = formatApiError(messagesError, Errors);
   const replyErrorMsg = formatApiError(replyError, Errors);
-  const isResolved = ticket.status === "RESOLVED";
 
   return (
     <div className="space-y-4">

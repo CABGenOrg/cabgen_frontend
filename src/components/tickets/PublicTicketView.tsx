@@ -34,6 +34,7 @@ import {
 import { formatDateTime } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
 import { toast } from "@/hooks/use-toast";
+import { useFormDraft } from "@/hooks/useFormDraft";
 
 const MESSAGE_MAX = 5000;
 
@@ -85,12 +86,15 @@ const PublicTicketView = ({ token }: { token: string }) => {
     defaultValues: { message: "" },
   });
 
+  const { clearDraft } = useFormDraft(form, `public-ticket:${token}`);
+
   const onSubmit: SubmitHandler<ReplyFormValues> = async (values) => {
     try {
       await replyPublicTicket({
         token,
         message: values.message.trim(),
       }).unwrap();
+      clearDraft();
       form.reset({ message: "" });
       toast({ description: dict.replySuccess });
     } catch {}

@@ -25,6 +25,7 @@ import type {
 } from "@/redux/services/admin/adminHealthServicesService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 
@@ -88,6 +89,16 @@ const AdminHealthServiceModalBody: React.FC<{
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-health-service-create", {
+    enabled: !isEdit,
+  });
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createHealthService, { isLoading: creating, error: createError }] =
     useCreateHealthServiceMutation();
   const [updateHealthService, { isLoading: updating, error: updateError }] =
@@ -110,6 +121,7 @@ const AdminHealthServiceModalBody: React.FC<{
       } else {
         await createHealthService(data as AdminHealthServiceInput).unwrap();
       }
+      if (!isEdit) clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -175,7 +187,7 @@ const AdminHealthServiceModalBody: React.FC<{
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleCancel}
               className="px-6 py-2 text-base"
             >
               {dict.cancel}

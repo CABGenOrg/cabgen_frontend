@@ -26,6 +26,7 @@ import type {
 } from "@/redux/services/admin/adminUsersService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { input_class, label_class } from "@/styles/tailwind_classes";
@@ -98,6 +99,17 @@ const AdminUserModalBody: React.FC<{
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-user-create", {
+    enabled: !isEdit,
+    exclude: ["password"],
+  });
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createUser, { isLoading: creating, error: createError }] =
     useCreateUserMutation();
   const [updateUser, { isLoading: updating, error: updateError }] =
@@ -124,6 +136,7 @@ const AdminUserModalBody: React.FC<{
           is_active: true,
         }).unwrap();
       }
+      if (!isEdit) clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -204,7 +217,7 @@ const AdminUserModalBody: React.FC<{
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleCancel}
               className="px-6 py-2 text-base"
             >
               {dict.cancel}

@@ -23,6 +23,7 @@ import type {
 } from "@/redux/services/admin/adminMicroorganismsService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { useGetEnumSelectOptionsQuery } from "@/redux/services/select_options/selectOptionsService";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { emptyToNull } from "@/utils/zodHelpers";
@@ -89,6 +90,16 @@ const AdminMicroorganismModalBody: React.FC<{
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-microorganism-create", {
+    enabled: !isEdit,
+  });
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createMicroorganism, { isLoading: creating, error: createError }] =
     useCreateMicroorganismMutation();
   const [updateMicroorganism, { isLoading: updating, error: updateError }] =
@@ -118,6 +129,7 @@ const AdminMicroorganismModalBody: React.FC<{
       } else {
         await createMicroorganism(normalized as AdminMicroorganismInput).unwrap();
       }
+      if (!isEdit) clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -178,7 +190,7 @@ const AdminMicroorganismModalBody: React.FC<{
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleCancel}
               className="px-6 py-2 text-base"
             >
               {dict.cancel}

@@ -25,6 +25,7 @@ import { useContactMutation } from "@/redux/services/contact/contactService";
 import LoadingButton from "@/components/forms/LoadingButton";
 import Message from "@/components/common/Message";
 import { toast } from "@/hooks/use-toast";
+import { useFormDraft } from "@/hooks/useFormDraft";
 
 const ContactForm = () => {
   const lang = useLanguage();
@@ -56,11 +57,14 @@ const ContactForm = () => {
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "contact");
+
   const [contact, { isLoading, error }] = useContactMutation();
 
   const onSubmit: SubmitHandler<FormData> = async (contactData: FormData) => {
     try {
       await contact(contactData).unwrap();
+      clearDraft();
       form.reset();
       toast({ description: Contact.successMessage });
     } catch {}

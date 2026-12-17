@@ -19,6 +19,7 @@ import { useGetCountriesQuery } from "@/redux/services/countries/countriesServic
 import { useRegisterMutation } from "@/redux/services/auth/authService";
 import { formatApiError } from "@/utils/formatApiError";
 import { toast } from "@/hooks/use-toast";
+import { useFormDraft } from "@/hooks/useFormDraft";
 
 const RegisterForm = () => {
   const lang = useLanguage();
@@ -89,6 +90,10 @@ const RegisterForm = () => {
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "register", {
+    exclude: ["password", "confirm_password"],
+  });
+
   const { data: countries = [] } = useGetCountriesQuery(lang);
   const [register, { isLoading, error }] = useRegisterMutation();
 
@@ -99,6 +104,7 @@ const RegisterForm = () => {
         ...rest,
         is_part_of_network: is_part_of_network === "yes",
       }).unwrap();
+      clearDraft();
       form.reset();
       toast({ description: Register.success });
     } catch {}

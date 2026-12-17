@@ -19,6 +19,7 @@ import { SmartSelect } from "@/components/forms/SmartSelect";
 import { MultiSelect } from "@/components/forms/MultiSelect";
 import { label_class } from "@/styles/tailwind_classes";
 import { formatApiError } from "@/utils/formatApiError";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import {
   useCreateAdminAnalysesBatchMutation,
   type AdminAnalysisBatchInput,
@@ -68,6 +69,14 @@ export const AdminAnalysisCreateForm: React.FC<
     defaultValues: { type: "", sample_ids: [], user_id: "" },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-analysis-create");
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createAdminAnalysesBatch, { isLoading, error }] =
     useCreateAdminAnalysesBatchMutation();
 
@@ -76,6 +85,7 @@ export const AdminAnalysisCreateForm: React.FC<
       await createAdminAnalysesBatch(
         data as unknown as AdminAnalysisBatchInput,
       ).unwrap();
+      clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -154,7 +164,7 @@ export const AdminAnalysisCreateForm: React.FC<
           <Button
             type="button"
             variant="outline"
-            onClick={onClose}
+            onClick={handleCancel}
             disabled={isLoading}
             className="px-6 py-2 text-base"
           >

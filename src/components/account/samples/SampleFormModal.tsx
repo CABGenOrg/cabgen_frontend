@@ -31,6 +31,7 @@ import {
 } from "@/redux/services/admin/adminSamplesService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { sortOptionsByLabel } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
 import {
@@ -204,6 +205,16 @@ const SampleFormModalBody: React.FC<SampleFormModalBodyProps> = ({
     },
   });
 
+  const { clearDraft } = useFormDraft(form, `sample-create:${scope}`, {
+    enabled: !isEdit,
+  });
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createUserSample, userCreateState] = useCreateSampleMutation();
   const [updateUserSample, userUpdateState] = useUpdateSampleMutation();
   const [createAdminSample, adminCreateState] = useCreateAdminSampleMutation();
@@ -242,6 +253,7 @@ const SampleFormModalBody: React.FC<SampleFormModalBodyProps> = ({
           await createUserSample(payload as unknown as SampleInput).unwrap();
         }
       }
+      if (!isEdit) clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -373,7 +385,7 @@ const SampleFormModalBody: React.FC<SampleFormModalBodyProps> = ({
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleCancel}
               className="px-6 py-2 text-base"
             >
               {cancelLabel}

@@ -21,6 +21,7 @@ import type {
 } from "@/redux/services/admin/adminSampleSourcesService";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { getChangedFields } from "@/utils/getChangedFields";
 
 const AdminSampleSourceModalBody: React.FC<{
@@ -80,6 +81,16 @@ const AdminSampleSourceModalBody: React.FC<{
     },
   });
 
+  const { clearDraft } = useFormDraft(form, "admin-sample-source-create", {
+    enabled: !isEdit,
+  });
+
+  const handleCancel = () => {
+    clearDraft();
+    form.reset();
+    onClose();
+  };
+
   const [createSampleSource, { isLoading: creating, error: createError }] =
     useCreateSampleSourceMutation();
   const [updateSampleSource, { isLoading: updating, error: updateError }] =
@@ -103,6 +114,7 @@ const AdminSampleSourceModalBody: React.FC<{
       } else {
         await createSampleSource(data as AdminSampleSourceInput).unwrap();
       }
+      if (!isEdit) clearDraft();
       form.reset();
       onClose();
     } catch {}
@@ -170,7 +182,7 @@ const AdminSampleSourceModalBody: React.FC<{
             <Button
               type="button"
               variant="outline"
-              onClick={onClose}
+              onClick={handleCancel}
               className="px-6 py-2 text-base"
             >
               {dict.cancel}

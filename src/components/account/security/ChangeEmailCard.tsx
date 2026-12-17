@@ -9,6 +9,7 @@ import TextField from "@/components/forms/TextField";
 import Message from "@/components/common/Message";
 import LoadingButton from "@/components/forms/LoadingButton";
 import { toast } from "@/hooks/use-toast";
+import { useFormDraft } from "@/hooks/useFormDraft";
 import { formatApiError } from "@/utils/formatApiError";
 import { useRequestEmailUpdateMutation } from "@/redux/services/users/usersService";
 
@@ -51,12 +52,15 @@ const ChangeEmailCard: React.FC<ChangeEmailCardProps> = ({
     defaultValues: { new_email: "", confirm_new_email: "" },
   });
 
+  const { clearDraft } = useFormDraft(form, "change-email");
+
   const onSubmit: SubmitHandler<EmailFormData> = async (data) => {
     try {
       await requestEmailUpdate({
         new_email: data.new_email,
         confirm_new_email: data.confirm_new_email,
       }).unwrap();
+      clearDraft();
       form.reset();
       toast({ description: dict.requestEmailSuccess });
     } catch {}

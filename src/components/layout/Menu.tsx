@@ -42,14 +42,14 @@ const Menu = ({ lang }: { lang: Locale }) => {
       : normalizedPath === link || normalizedPath.startsWith(`${link}/`);
 
   const desktopLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+    `inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-base whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
       active
         ? "bg-white/20 dark:bg-cabgen-200/80 text-white font-semibold shadow-sm"
         : "text-white/90 hover:text-white hover:bg-white/10 dark:text-slate-200 dark:hover:bg-white/10 font-medium"
     }`;
 
   const mobileLinkClass = (active: boolean) =>
-    `flex items-center gap-3 h-11 px-3 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+    `flex items-center gap-3 h-11 px-3 rounded-lg text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
       active
         ? "bg-white/20 dark:bg-cabgen-200/80 text-white font-semibold"
         : "text-white/90 hover:text-white hover:bg-white/10 dark:text-slate-200 dark:hover:bg-white/10 font-medium"
@@ -83,15 +83,15 @@ const Menu = ({ lang }: { lang: Locale }) => {
   };
 
   const items = [
-    { name: Navbar.home, link: "/", icon: <Home size={17} /> },
-    { name: Navbar.network, link: "/network", icon: <Network size={17} /> },
+    { name: Navbar.home, link: "/", icon: <Home size={18} /> },
+    { name: Navbar.network, link: "/network", icon: <Network size={18} /> },
     {
       name: Navbar.dashboard,
       link: "/dashboard",
-      icon: <BarChart3 size={17} />,
+      icon: <BarChart3 size={18} />,
     },
-    { name: Navbar.about, link: "/about", icon: <Info size={17} /> },
-    { name: Navbar.contact, link: "/contact", icon: <Mail size={17} /> },
+    { name: Navbar.about, link: "/about", icon: <Info size={18} /> },
+    { name: Navbar.contact, link: "/contact", icon: <Mail size={18} /> },
   ];
 
   const accountActive = isRouteActive("/account");
@@ -151,13 +151,13 @@ const Menu = ({ lang }: { lang: Locale }) => {
                 lang={lang}
                 aria-label={Navbar.account}
                 aria-current={accountActive ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-base whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
                   accountActive
                     ? "bg-white/25 dark:bg-cabgen-200 text-white font-semibold"
                     : "bg-white/15 hover:bg-white/25 dark:bg-white/10 dark:hover:bg-white/15 text-white font-medium"
                 }`}
               >
-                <User size={17} />
+                <User size={18} />
                 <span>{Navbar.account}</span>
               </CustomLink>
               <Tooltip>
@@ -179,9 +179,9 @@ const Menu = ({ lang }: { lang: Locale }) => {
               href="/login"
               lang={lang}
               aria-current={loginActive ? "page" : undefined}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-white text-cabgen-200 hover:bg-white/90 dark:bg-cabgen-100 dark:text-slate-950 dark:hover:bg-cabgen-100/90 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-base font-semibold bg-white text-cabgen-200 hover:bg-white/90 dark:bg-cabgen-100 dark:text-slate-950 dark:hover:bg-cabgen-100/90 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
-              <LogIn size={17} />
+              <LogIn size={18} />
               <span>{Navbar.login}</span>
             </CustomLink>
           )}
@@ -272,15 +272,15 @@ const Menu = ({ lang }: { lang: Locale }) => {
                     aria-current={accountActive ? "page" : undefined}
                     className={mobileLinkClass(accountActive)}
                   >
-                    <User size={17} />
+                    <User size={18} />
                     <span>{Navbar.account}</span>
                   </CustomLink>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-3 h-11 px-3 rounded-lg text-sm font-medium text-white/90 hover:text-white hover:bg-red-500/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                    className="w-full flex items-center gap-3 h-11 px-3 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-red-500/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                   >
-                    <LogOut size={17} />
+                    <LogOut size={18} />
                     <span>{Navbar.logout}</span>
                   </button>
                 </div>
@@ -290,9 +290,9 @@ const Menu = ({ lang }: { lang: Locale }) => {
                   lang={lang}
                   onClick={() => setMenuOpen(false)}
                   aria-current={loginActive ? "page" : undefined}
-                  className="flex items-center justify-center gap-2 h-11 px-4 rounded-lg text-sm font-semibold bg-white text-cabgen-200 hover:bg-white/90 dark:bg-cabgen-100 dark:text-slate-950 dark:hover:bg-cabgen-100/90 shadow-sm transition-colors"
+                  className="flex items-center justify-center gap-2 h-11 px-4 rounded-lg text-base font-semibold bg-white text-cabgen-200 hover:bg-white/90 dark:bg-cabgen-100 dark:text-slate-950 dark:hover:bg-cabgen-100/90 shadow-sm transition-colors"
                 >
-                  <LogIn size={17} />
+                  <LogIn size={18} />
                   <span>{Navbar.login}</span>
                 </CustomLink>
               )}
