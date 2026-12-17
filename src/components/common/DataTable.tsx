@@ -140,12 +140,12 @@ const DataTable = <TData,>({
         className="overflow-auto max-h-[min(600px,70vh)]"
       >
         <table className={`w-full text-sm ${isEmpty ? "table-auto" : "table-fixed"}`}>
-          <thead className="sticky top-0 z-10">
+          <thead className="sticky top-0 z-10 bg-muted">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id} className="bg-muted">
                 {enableRowSelection && (
                   <th
-                    className="px-2 py-2.5 sm:px-3"
+                    className="sticky top-0 z-10 bg-muted px-2 py-2.5 sm:px-3"
                     style={{ width: 40 }}
                   >
                     <div className="flex h-6 items-center">
@@ -183,8 +183,10 @@ const DataTable = <TData,>({
                               : "none"
                           : undefined
                       }
-                      className={`px-2 py-2.5 sm:px-3 text-left font-semibold text-muted-foreground whitespace-nowrap select-none ${
-                        canSort ? "hover:bg-accent transition-colors" : ""
+                      className={`sticky top-0 z-10 bg-muted px-2 py-2.5 sm:px-3 text-left font-semibold text-muted-foreground whitespace-nowrap select-none ${
+                        canSort
+                          ? "hover:bg-slate-200/70 dark:hover:bg-slate-700/70 hover:text-foreground transition-colors"
+                          : ""
                       } ${h.column.columnDef.meta?.responsive ?? ""}`}
                       style={{ width: h.getSize() }}
                     >
