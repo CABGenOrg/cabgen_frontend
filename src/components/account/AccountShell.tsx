@@ -125,7 +125,9 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
       ];
     }
 
-    return items;
+    return items.map((item, idx) =>
+      idx === items.length - 1 ? { label: item.label } : item,
+    );
   }, [pathname, AccountDict, searchParams]);
 
   const sidebarLinks: SidebarLink[] = [

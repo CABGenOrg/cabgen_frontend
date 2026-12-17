@@ -1,6 +1,6 @@
 import React from "react";
+import { MapPin } from "lucide-react";
 import CustomLink from "@/components/common/CustomLink";
-import { section_spacing } from "@/styles/tailwind_classes";
 import { getTranslateServer } from "@/i18n/getTranslateServer";
 import { Locale } from "@/i18n/i18n.config";
 
@@ -24,11 +24,11 @@ const Footer = ({ lang }: { lang: Locale }) => {
 
   return (
     <footer className="bg-cabgen-400 dark:bg-slate-900 dark:border-t dark:border-border text-white">
-      <div className={`grid sm:grid-cols-2 grid-cols-1 ${section_spacing}`}>
-        <div className="flex flex-col items-center sm:items-start font-light 2xl:text-2xl sm:text-xl text-base">
+      <div className="max-w-[1600px] mx-auto px-4 lg:px-8 py-8 grid sm:grid-cols-2 grid-cols-1 gap-6 items-start">
+        <div className="flex flex-col items-center sm:items-start gap-2 text-sm sm:text-base font-medium">
           {links.map(({ name, url, disabled }, idx) => (
             <CustomLink
-              className="hover:text-cabgen-300 transition-colors"
+              className="hover:text-cabgen-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded"
               href={url}
               key={idx}
               disabled={disabled}
@@ -37,13 +37,16 @@ const Footer = ({ lang }: { lang: Locale }) => {
             </CustomLink>
           ))}
         </div>
-        <div className="flex flex-col items-start font-light 2xl:text-lg text-base">
-          {address.map(({ info }, idx) => (
-            <div key={idx}>{info}</div>
-          ))}
+        <div className="flex items-start justify-center sm:justify-end gap-2 text-sm sm:text-base text-white/90">
+          <MapPin size={18} className="shrink-0 mt-0.5 text-white/80" />
+          <div className="flex flex-col items-start text-left">
+            {address.map(({ info }, idx) => (
+              <span key={idx}>{info}</span>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="bg-cabgen-300 text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:border-t dark:border-border/60 text-center 2xl:text-lg sm:text-base text-sm px-1.5 py-3">
+      <div className="bg-cabgen-300 text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:border-t dark:border-border/60 text-center text-xs sm:text-sm px-4 py-3">
         Copyright ©{new Date().getFullYear()} All rights reserved | PROCC - FIOCRUZ
       </div>
     </footer>

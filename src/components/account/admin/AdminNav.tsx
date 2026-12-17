@@ -60,7 +60,7 @@ const AdminNav = () => {
   const dict = AccountDict.admin;
 
   return (
-    <nav className="flex flex-wrap justify-center gap-1 p-2 mb-4 bg-muted/50 rounded-lg border border-border">
+    <nav className="flex flex-wrap justify-center gap-1.5 p-2 mb-5 bg-muted/50 rounded-lg border border-border">
       {adminTabs.map(({ icon: Icon, href, dictKey }) => {
         const active = pathname.includes(href);
         const label =
@@ -76,13 +76,14 @@ const AdminNav = () => {
             title={label}
             aria-label={label}
             aria-current={active ? "page" : undefined}
-            className={`h-10 w-10 inline-flex items-center justify-center rounded-md transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 ${
+            className={`inline-flex items-center justify-center gap-1.5 h-9 w-9 md:h-auto md:w-auto md:px-3 md:py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 ${
               active
-                ? "bg-cabgen-200 text-white ring-2 ring-cabgen-200 ring-offset-1"
-                : "text-muted-foreground hover:bg-accent"
+                ? "bg-cabgen-200 text-white shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent"
             }`}
           >
-            <Icon size={18} />
+            <Icon size={16} className="shrink-0" />
+            <span className="hidden md:inline">{label}</span>
           </CustomLink>
         );
       })}

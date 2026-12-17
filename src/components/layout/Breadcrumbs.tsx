@@ -23,12 +23,14 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
             {item.href ? (
               <CustomLink
                 href={item.href}
-                className="hover:text-cabgen-200 transition-colors"
+                className="hover:text-cabgen-200 dark:hover:text-cabgen-300 transition-colors"
               >
                 {item.label}
               </CustomLink>
             ) : (
-              <span className="text-foreground font-medium">{item.label}</span>
+              <span aria-current="page" className="text-foreground font-medium">
+                {item.label}
+              </span>
             )}
           </li>
         ))}

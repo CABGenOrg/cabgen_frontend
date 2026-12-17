@@ -122,11 +122,20 @@ describe("AccountShell - shell rendering", () => {
   it("renders all sidebar links, breadcrumbs and children", () => {
     authenticate();
     renderShell();
-    for (const name of ["Sequências", "Análises", "Minha conta", "Segurança"]) {
+    for (const name of [
+      "Visão geral",
+      "Sequências",
+      "Análises",
+      "Minha conta",
+      "Segurança",
+    ]) {
       expect(screen.getByRole("link", { name })).toBeTruthy();
     }
-    // "Visão geral" appears twice: sidebar item and breadcrumb
-    expect(screen.getAllByRole("link", { name: "Visão geral" })).toHaveLength(2);
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(nav).getByText("Visão geral")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     expect(screen.getByText("conteúdo")).toBeTruthy();
   });
 
@@ -161,8 +170,9 @@ describe("AccountShell - breadcrumbs", () => {
     mocks.pathname = "/account/admin/users";
     renderShell();
     const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
-    const users = within(nav).getByRole("link", { name: "Usuários" });
-    expect(users.getAttribute("href")).toBe("/account/admin/users");
+    const users = within(nav).getByText("Usuários");
+    expect(users).toHaveAttribute("aria-current", "page");
+    expect(within(nav).queryByRole("link", { name: "Usuários" })).toBeNull();
     expect(within(nav).getByRole("link", { name: "Visão geral" }).getAttribute("href")).toBe("/account");
     expect(within(nav).getByRole("link", { name: "Admin" }).getAttribute("href")).toBe("/account/admin");
   });
