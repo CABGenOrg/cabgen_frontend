@@ -100,6 +100,35 @@ vi.mock("@/components/account/overview/ChartPrimitives", () => ({
       </ul>
     </div>
   ),
+  GroupedBarChartCard: ({
+    title,
+    data,
+    series,
+    valueFormatter,
+  }: {
+    title: string;
+    data: Record<string, string | number>[];
+    series: { key: string; label: string; color: string }[];
+    valueFormatter: (v: number) => string;
+  }) => (
+    <div data-testid="grouped-bar-card">
+      <h2>{title}</h2>
+      <div>
+        {series.map((s) => (
+          <span key={s.key}>{s.label}</span>
+        ))}
+      </div>
+      <ul>
+        {data.map((d) => (
+          <li key={String(d.name)}>
+            {`${d.name}:${series
+              .map((s) => `${s.key}=${valueFormatter(Number(d[s.key]))}`)
+              .join(":")}`}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ),
 }));
 
 const titles = {
@@ -111,6 +140,10 @@ const titles = {
   p95Duration: "P95",
   queueWait: "Espera na fila",
   avgWait: "Espera média",
+  stepDurationSummary: "Duração por Etapa — Média, Mín e Máx (s)",
+  stepDurationPercentiles: "Duração por Etapa — Percentis (s)",
+  minDuration: "Mínimo",
+  maxDuration: "Máximo",
   topCountries: "Principais países",
   speciesBreakdown: "Espécies",
   topResistanceGenes: "Genes de resistência",
@@ -130,6 +163,8 @@ const props = {
     { name: "Espera média", value: 1.5, fill: "#0A6354" },
     { name: "P95", value: 5, fill: "#F59E0B" },
   ],
+  stepSummaryData: [{ name: "fastqc", min: 5, avg: 15, max: 40 }],
+  stepPercentileData: [{ name: "fastqc", p50: 12, p95: 35, p99: 39 }],
   countryData: [{ name: "Brasil", value: 7, fill: "#0A6354" }],
   speciesData: [{ name: "Escherichia coli", value: 7, fill: "#0A6354" }],
   geneData: [{ name: "blaNDM-7", value: 4, fill: "#0A6354" }],
@@ -144,6 +179,7 @@ const props = {
   ],
   fmtMin: (v: number) => `~${v}`,
   fmtDur: (v: number) => `${v} min`,
+  fmtSec: (v: number) => `${v}s`,
   titles,
 };
 
@@ -161,12 +197,15 @@ describe("AdminOverviewCharts", () => {
     expect(screen.getAllByTestId("donut-card")).toHaveLength(3);
     expect(screen.getAllByTestId("bar-card")).toHaveLength(5);
     expect(screen.getAllByTestId("duration-card")).toHaveLength(1);
+    expect(screen.getAllByTestId("grouped-bar-card")).toHaveLength(2);
     expect(screen.getAllByTestId("monthly-card")).toHaveLength(1);
     for (const title of [
       "Análises por status",
       "Análises por tipo",
       "Duração das análises",
       "Espera na fila",
+      "Duração por Etapa — Média, Mín e Máx (s)",
+      "Duração por Etapa — Percentis (s)",
       "Principais países",
       "Espécies",
       "Genes de resistência",
@@ -224,5 +263,13 @@ describe("AdminOverviewCharts", () => {
     expect(
       within(queueCard).getByTestId("tooltip-formatter"),
     ).toHaveTextContent("90 min");
+    const [stepSummaryCard, stepPercentileCard] =
+      screen.getAllByTestId("grouped-bar-card");
+    expect(
+      within(stepSummaryCard).getByText("fastqc:min=5s:avg=15s:max=40s"),
+    ).toBeTruthy();
+    expect(
+      within(stepPercentileCard).getByText("fastqc:p50=12s:p95=35s:p99=39s"),
+    ).toBeTruthy();
   });
 });

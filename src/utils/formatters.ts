@@ -73,6 +73,9 @@ export const formatDuration = (
 export const formatMinutes = (v: number): string =>
   v < 1 ? "<1" : String(Math.round(v));
 
+export const formatSeconds = (v: number): string =>
+  v > 0 && v < 1 ? "<1s" : `${Number(v.toFixed(1))}s`;
+
 export const formatMinutesLabel = (
   v: number,
   singular: string,

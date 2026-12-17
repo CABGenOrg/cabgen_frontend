@@ -20,6 +20,19 @@ import {
 export type ChartDatum = { name: string; value: number; fill: string };
 export type DurationDatum = { name: string; avg: number; p95: number };
 export type MonthDatum = { name: string; value: number };
+export type GroupedBarSeries = { key: string; label: string; color: string };
+export type StepSummaryDatum = {
+  name: string;
+  min: number;
+  avg: number;
+  max: number;
+};
+export type StepPercentileDatum = {
+  name: string;
+  p50: number;
+  p95: number;
+  p99: number;
+};
 
 export const STATUS_COLORS: Record<string, string> = {
   pending: "#FCD34D",
@@ -46,11 +59,17 @@ export const BAR_COLORS = [
 
 export const ChartCard: React.FC<{
   title: string;
+  height?: number;
   children: React.ReactNode;
-}> = ({ title, children }) => (
+}> = ({ title, height, children }) => (
   <div className="bg-card rounded-lg shadow-md border border-border p-5 animate-fade-in-up">
     <h2 className="text-lg font-semibold text-foreground mb-4">{title}</h2>
-    <div className="h-[300px] md:h-[350px]">{children}</div>
+    <div
+      className={height ? undefined : "h-[300px] md:h-[350px]"}
+      style={height ? { height } : undefined}
+    >
+      {children}
+    </div>
   </div>
 );
 
@@ -183,7 +202,7 @@ export const HorizontalBarChartCard: React.FC<{
             dataKey="name"
             type="category"
             width={yAxisWidth}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 14 }}
           />
           <Tooltip
             cursor={{ fill: "#f3f4f6" }}
@@ -245,6 +264,61 @@ export const DurationBarChartCard: React.FC<{
     </ResponsiveContainer>
   </ChartCard>
 );
+
+export const GroupedBarChartCard: React.FC<{
+  title: string;
+  data: Record<string, string | number>[];
+  series: GroupedBarSeries[];
+  yAxisWidth?: number;
+  valueFormatter: (v: number) => string;
+}> = ({ title, data, series, yAxisWidth = 155, valueFormatter }) => {
+  const height = Math.max(360, data.length * 56);
+  const labelMap = Object.fromEntries(series.map((s) => [s.key, s.label]));
+  return (
+    <ChartCard title={title} height={height}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          data={data}
+          layout="vertical"
+          margin={{ left: 10, right: 20, top: 5, bottom: 5 }}
+        >
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="#e5e7eb"
+            horizontal={false}
+          />
+          <XAxis type="number" tickFormatter={(v: number) => valueFormatter(v)} />
+          <YAxis
+            dataKey="name"
+            type="category"
+            width={yAxisWidth}
+            tick={{ fontSize: 14 }}
+          />
+          <Tooltip
+            cursor={{ fill: "#f3f4f6" }}
+            formatter={(val: number, name: string) => [
+              valueFormatter(Number(val)),
+              labelMap[name] ?? name,
+            ]}
+          />
+          <Legend
+            formatter={(value: string) => labelMap[value] ?? value}
+            iconType="circle"
+          />
+          {series.map((s) => (
+            <Bar
+              key={s.key}
+              dataKey={s.key}
+              name={s.key}
+              fill={s.color}
+              radius={[4, 4, 0, 0]}
+            />
+          ))}
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+};
 
 export const MonthlyLineChartCard: React.FC<{
   title: string;

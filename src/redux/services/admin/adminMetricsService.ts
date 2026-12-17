@@ -47,6 +47,17 @@ export type QueueWaitMetric = {
   p95_seconds: number;
 };
 
+export type StepElapsedTimeMetric = {
+  step: string;
+  total_runs: number;
+  average_duration: number;
+  min_duration: number;
+  max_duration: number;
+  p50_duration: number;
+  p95_duration: number;
+  p99_duration: number;
+};
+
 export type AdminMetricsResponse = {
   total_samples: number;
   total_countries: number;
@@ -73,7 +84,24 @@ export const metricsService = apiSlice.injectEndpoints({
       transformErrorResponse: (res) => handleError(res),
       providesTags: ["Metrics"],
     }),
+    getAdminElapsedTimeStats: builder.query<
+      StepElapsedTimeMetric[],
+      string | void
+    >({
+      query: (step) =>
+        requestConfig(
+          step
+            ? `${ADMIN_ENDPOINTS.ELAPSED_TIMES_STATS}?step=${encodeURIComponent(step)}`
+            : ADMIN_ENDPOINTS.ELAPSED_TIMES_STATS,
+          "GET",
+        ),
+      transformResponse: (res: ApiResponse<StepElapsedTimeMetric[]>) =>
+        res.data ?? [],
+      transformErrorResponse: (res) => handleError(res),
+      providesTags: ["Metrics"],
+    }),
   }),
 });
 
-export const { useGetAdminMetricsQuery } = metricsService;
+export const { useGetAdminMetricsQuery, useGetAdminElapsedTimeStatsQuery } =
+  metricsService;

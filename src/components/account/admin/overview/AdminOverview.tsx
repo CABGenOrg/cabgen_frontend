@@ -36,11 +36,20 @@ import {
   mapNetworkData,
   mapTopCountriesData,
   mapQueueWaitData,
+  mapStepSummaryData,
+  mapStepPercentileData,
 } from "@/components/account/overview/metricsMappers";
-import { formatMinutes, formatMinutesLabel } from "@/utils/formatters";
+import {
+  formatMinutes,
+  formatMinutesLabel,
+  formatSeconds,
+} from "@/utils/formatters";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
-import { useGetAdminMetricsQuery } from "@/redux/services/admin/adminMetricsService";
+import {
+  useGetAdminMetricsQuery,
+  useGetAdminElapsedTimeStatsQuery,
+} from "@/redux/services/admin/adminMetricsService";
 
 const AdminOverviewCharts = dynamic(() => import("./AdminOverviewCharts"), {
   loading: () => (
@@ -86,6 +95,7 @@ const AdminOverview = () => {
     error: metricsError,
     refetch: refetchMetrics,
   } = useGetAdminMetricsQuery();
+  const { data: elapsedStats } = useGetAdminElapsedTimeStatsQuery();
 
   if (isLoading) return <AdminOverviewSkeleton />;
 
@@ -124,6 +134,8 @@ const AdminOverview = () => {
   const geneData = mapTopGenesData(metrics?.top_resistance_genes);
   const monthData = mapMonthlyData(metrics?.samples_by_month, lang);
   const queueData = mapQueueWaitData(metrics?.queue_wait, overviewDict.avgWait);
+  const stepSummaryData = mapStepSummaryData(elapsedStats);
+  const stepPercentileData = mapStepPercentileData(elapsedStats);
 
   const cards = [
     { icon: <Dna size={24} />, value: metrics?.total_samples ?? 0, label: overviewDict.totalSamples },
@@ -174,6 +186,8 @@ const AdminOverview = () => {
         typeData={typeData}
         durationData={durationData}
         queueData={queueData}
+        stepSummaryData={stepSummaryData}
+        stepPercentileData={stepPercentileData}
         countryData={countryData}
         speciesData={speciesData}
         geneData={geneData}
@@ -182,6 +196,7 @@ const AdminOverview = () => {
         usersNetworkData={usersNetworkData}
         fmtMin={formatMinutes}
         fmtDur={fmtDur}
+        fmtSec={formatSeconds}
         titles={{
           analysesByStatus: overviewDict.analysesByStatus,
           count: overviewDict.count,
@@ -191,6 +206,10 @@ const AdminOverview = () => {
           p95Duration: overviewDict.p95Duration,
           queueWait: overviewDict.queueWait,
           avgWait: overviewDict.avgWait,
+          stepDurationSummary: overviewDict.stepDurationSummary,
+          stepDurationPercentiles: overviewDict.stepDurationPercentiles,
+          minDuration: overviewDict.minDuration,
+          maxDuration: overviewDict.maxDuration,
           topCountries: overviewDict.topCountries,
           speciesBreakdown: overviewDict.speciesBreakdown,
           topResistanceGenes: overviewDict.topResistanceGenes,

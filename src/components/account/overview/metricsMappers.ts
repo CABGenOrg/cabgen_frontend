@@ -7,6 +7,7 @@ import type {
   NetworkMetric,
   QueueWaitMetric,
   SpeciesMetric,
+  StepElapsedTimeMetric,
 } from "@/redux/services/admin/adminMetricsService";
 import {
   BAR_COLORS,
@@ -14,6 +15,8 @@ import {
   type ChartDatum,
   type DurationDatum,
   type MonthDatum,
+  type StepSummaryDatum,
+  type StepPercentileDatum,
 } from "./ChartPrimitives";
 
 export const mapStatusData = (
@@ -147,3 +150,27 @@ export const mapQueueWaitData = (
         },
       ]
     : [];
+
+export const mapStepSummaryData = (
+  stats: StepElapsedTimeMetric[] | undefined,
+): StepSummaryDatum[] =>
+  (stats ?? [])
+    .filter((s) => s.total_runs > 0)
+    .map((s) => ({
+      name: s.step,
+      min: s.min_duration / 1000,
+      avg: s.average_duration / 1000,
+      max: s.max_duration / 1000,
+    }));
+
+export const mapStepPercentileData = (
+  stats: StepElapsedTimeMetric[] | undefined,
+): StepPercentileDatum[] =>
+  (stats ?? [])
+    .filter((s) => s.total_runs > 0)
+    .map((s) => ({
+      name: s.step,
+      p50: s.p50_duration / 1000,
+      p95: s.p95_duration / 1000,
+      p99: s.p99_duration / 1000,
+    }));

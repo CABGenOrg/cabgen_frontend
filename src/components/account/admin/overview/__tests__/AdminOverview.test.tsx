@@ -3,7 +3,10 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import AdminOverview from "../AdminOverview";
-import type { AdminMetricsResponse } from "@/redux/services/admin/adminMetricsService";
+import type {
+  AdminMetricsResponse,
+  StepElapsedTimeMetric,
+} from "@/redux/services/admin/adminMetricsService";
 
 const mocks = vi.hoisted(() => ({
   push: vi.fn(),
@@ -12,6 +15,9 @@ const mocks = vi.hoisted(() => ({
     data: undefined as unknown,
     isLoading: false,
     error: null as unknown,
+  },
+  elapsedStats: {
+    data: [] as StepElapsedTimeMetric[],
   },
 }));
 
@@ -77,6 +83,10 @@ vi.mock("@/i18n/getTranslateClient", () => ({
             avgDuration: "Média",
             p95Duration: "P95",
             queueWait: "Espera na fila",
+            stepDurationSummary: "Duração por Etapa — Média, Mín e Máx (s)",
+            stepDurationPercentiles: "Duração por Etapa — Percentis (s)",
+            minDuration: "Mínimo",
+            maxDuration: "Máximo",
             topCountries: "Principais países",
             speciesBreakdown: "Espécies",
             topResistanceGenes: "Genes de resistência",
@@ -95,6 +105,7 @@ vi.mock("@/redux/services/admin/adminMetricsService", () => ({
     ...mocks.metrics,
     refetch: mocks.refetchMetrics,
   }),
+  useGetAdminElapsedTimeStatsQuery: () => mocks.elapsedStats,
 }));
 
 vi.mock("../AdminOverviewCharts", () => ({
@@ -104,6 +115,8 @@ vi.mock("../AdminOverviewCharts", () => ({
     typeData: { name: string }[];
     durationData: { name: string }[];
     queueData: { name: string }[];
+    stepSummaryData: { name: string }[];
+    stepPercentileData: { name: string }[];
     countryData: { name: string }[];
     speciesData: { name: string }[];
     geneData: { name: string }[];
@@ -132,6 +145,16 @@ vi.mock("../AdminOverviewCharts", () => ({
       </div>
       <div data-testid="queue-data">
         {props.queueData.map((d) => (
+          <span key={d.name}>{d.name}</span>
+        ))}
+      </div>
+      <div data-testid="step-summary-data">
+        {props.stepSummaryData.map((d) => (
+          <span key={d.name}>{d.name}</span>
+        ))}
+      </div>
+      <div data-testid="step-percentile-data">
+        {props.stepPercentileData.map((d) => (
           <span key={d.name}>{d.name}</span>
         ))}
       </div>
@@ -187,6 +210,18 @@ const loadedState = () => {
   } as AdminMetricsResponse;
   mocks.metrics.isLoading = false;
   mocks.metrics.error = null;
+  mocks.elapsedStats.data = [
+    {
+      step: "fastqc",
+      total_runs: 10,
+      average_duration: 12,
+      min_duration: 4,
+      max_duration: 30,
+      p50_duration: 10,
+      p95_duration: 28,
+      p99_duration: 29,
+    },
+  ];
 };
 
 describe("AdminOverview", () => {
@@ -259,6 +294,18 @@ describe("AdminOverview", () => {
     expect(screen.getByText("Duração das análises")).toBeTruthy();
     expect(screen.getByText("Espera na fila")).toBeTruthy();
     expect(screen.getByText("Principais países")).toBeTruthy();
+    expect(
+      screen.getByText("Duração por Etapa — Média, Mín e Máx (s)"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("Duração por Etapa — Percentis (s)"),
+    ).toBeTruthy();
+    expect(
+      within(screen.getByTestId("step-summary-data")).getByText("fastqc"),
+    ).toBeTruthy();
+    expect(
+      within(screen.getByTestId("step-percentile-data")).getByText("fastqc"),
+    ).toBeTruthy();
     // zero-count status filtered out
     const status = within(screen.getByTestId("status-data"));
     expect(status.getByText("Concluídas")).toBeTruthy();

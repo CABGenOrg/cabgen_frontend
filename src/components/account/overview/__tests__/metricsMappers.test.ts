@@ -9,6 +9,8 @@ import {
   mapNetworkData,
   mapTopCountriesData,
   mapQueueWaitData,
+  mapStepSummaryData,
+  mapStepPercentileData,
 } from "../metricsMappers";
 import { BAR_COLORS, STATUS_COLORS } from "../ChartPrimitives";
 import type {
@@ -198,5 +200,44 @@ describe("mapQueueWaitData", () => {
 
   it("returns [] for undefined metric", () => {
     expect(mapQueueWaitData(undefined, "Média")).toEqual([]);
+  });
+});
+
+describe("mapStepSummaryData & mapStepPercentileData", () => {
+  const sampleStats = [
+    {
+      step: "fastqc",
+      total_runs: 10,
+      average_duration: 12400,
+      min_duration: 3000,
+      max_duration: 35000,
+      p50_duration: 11000,
+      p95_duration: 30000,
+      p99_duration: 34000,
+    },
+    {
+      step: "unused_step",
+      total_runs: 0,
+      average_duration: 0,
+      min_duration: 0,
+      max_duration: 0,
+      p50_duration: 0,
+      p95_duration: 0,
+      p99_duration: 0,
+    },
+  ];
+
+  it("maps summary durations and filters steps with zero runs", () => {
+    expect(mapStepSummaryData(sampleStats)).toEqual([
+      { name: "fastqc", min: 3, avg: 12.4, max: 35 },
+    ]);
+    expect(mapStepSummaryData(undefined)).toEqual([]);
+  });
+
+  it("maps percentile durations and filters steps with zero runs", () => {
+    expect(mapStepPercentileData(sampleStats)).toEqual([
+      { name: "fastqc", p50: 11, p95: 30, p99: 34 },
+    ]);
+    expect(mapStepPercentileData(undefined)).toEqual([]);
   });
 });

@@ -59,4 +59,42 @@ describe("adminMetricsService", () => {
 
     expect(result.error).toBe("no metrics");
   });
+
+  it("getAdminElapsedTimeStats requests stats without filter and unwraps data", async () => {
+    const stats = [
+      {
+        step: "fastqc",
+        total_runs: 12,
+        average_duration: 18.5,
+        min_duration: 5,
+        max_duration: 42,
+        p50_duration: 16,
+        p95_duration: 38,
+        p99_duration: 41,
+      },
+    ];
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: stats }));
+
+    const result = await makeTestStore().dispatch(
+      metricsService.endpoints.getAdminElapsedTimeStats.initiate(),
+    );
+
+    expect(lastRequest().url).toBe(
+      `http://api.test${ADMIN_ENDPOINTS.ELAPSED_TIMES_STATS}`,
+    );
+    expect(lastRequest().method).toBe("GET");
+    expect(result.data).toEqual(stats);
+  });
+
+  it("getAdminElapsedTimeStats appends step query param when provided", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: [] }));
+
+    await makeTestStore().dispatch(
+      metricsService.endpoints.getAdminElapsedTimeStats.initiate("assembly"),
+    );
+
+    expect(lastRequest().url).toBe(
+      `http://api.test${ADMIN_ENDPOINTS.ELAPSED_TIMES_STATS}?step=assembly`,
+    );
+  });
 });

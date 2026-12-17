@@ -5,10 +5,13 @@ import {
   DonutChartCard,
   HorizontalBarChartCard,
   DurationBarChartCard,
+  GroupedBarChartCard,
   MonthlyLineChartCard,
   type ChartDatum,
   type DurationDatum,
   type MonthDatum,
+  type StepSummaryDatum,
+  type StepPercentileDatum,
 } from "@/components/account/overview/ChartPrimitives";
 
 const AdminOverviewCharts = ({
@@ -16,6 +19,8 @@ const AdminOverviewCharts = ({
   typeData,
   durationData,
   queueData,
+  stepSummaryData,
+  stepPercentileData,
   countryData,
   speciesData,
   geneData,
@@ -24,12 +29,15 @@ const AdminOverviewCharts = ({
   usersNetworkData,
   fmtMin,
   fmtDur,
+  fmtSec,
   titles,
 }: {
   statusData: ChartDatum[];
   typeData: ChartDatum[];
   durationData: DurationDatum[];
   queueData: ChartDatum[];
+  stepSummaryData: StepSummaryDatum[];
+  stepPercentileData: StepPercentileDatum[];
   countryData: ChartDatum[];
   speciesData: ChartDatum[];
   geneData: ChartDatum[];
@@ -38,6 +46,7 @@ const AdminOverviewCharts = ({
   usersNetworkData: ChartDatum[];
   fmtMin: (v: number) => string;
   fmtDur: (v: number) => string;
+  fmtSec: (v: number) => string;
   titles: {
     analysesByStatus: string;
     count: string;
@@ -47,6 +56,10 @@ const AdminOverviewCharts = ({
     p95Duration: string;
     queueWait: string;
     avgWait: string;
+    stepDurationSummary: string;
+    stepDurationPercentiles: string;
+    minDuration: string;
+    maxDuration: string;
     topCountries: string;
     speciesBreakdown: string;
     topResistanceGenes: string;
@@ -104,6 +117,26 @@ const AdminOverviewCharts = ({
     />
     <DonutChartCard title={titles.samplesInNetwork} data={samplesNetworkData} />
     <DonutChartCard title={titles.usersInNetwork} data={usersNetworkData} />
+    <GroupedBarChartCard
+      title={titles.stepDurationSummary}
+      data={stepSummaryData}
+      series={[
+        { key: "min", label: titles.minDuration, color: "#34D399" },
+        { key: "avg", label: titles.avgDuration, color: "#FBBF24" },
+        { key: "max", label: titles.maxDuration, color: "#F87171" },
+      ]}
+      valueFormatter={fmtSec}
+    />
+    <GroupedBarChartCard
+      title={titles.stepDurationPercentiles}
+      data={stepPercentileData}
+      series={[
+        { key: "p50", label: "P50", color: "#34D399" },
+        { key: "p95", label: "P95", color: "#FBBF24" },
+        { key: "p99", label: "P99", color: "#F87171" },
+      ]}
+      valueFormatter={fmtSec}
+    />
   </div>
 );
 

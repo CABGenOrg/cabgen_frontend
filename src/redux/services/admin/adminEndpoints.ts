@@ -24,6 +24,7 @@ export const ADMIN_ENDPOINTS = {
   EMAILS_USERS: "/admin/emails/users",
   EMAILS_BROADCAST: "/admin/emails/broadcast",
   METRICS: "/admin/metrics",
+  ELAPSED_TIMES_STATS: "/admin/elapsed-times/stats",
   AUDIT: "/admin/audit",
   AUDIT_SELECT_OPTIONS: "/admin/audit/select-options",
 } as const;
