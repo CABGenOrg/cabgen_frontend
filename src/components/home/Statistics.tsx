@@ -33,8 +33,11 @@ const Statistics = ({ lang }: { lang: Locale }) => {
             </h2>
             <p className={section_text}>{Home.Statistics.sectionDescription}</p>
           </div>
-          <Link href="/login">
-            <button className={section_btn}>{Home.Statistics.loginBtn}</button>
+          <Link
+            href="/login"
+            className={`inline-block text-center ${section_btn}`}
+          >
+            {Home.Statistics.loginBtn}
           </Link>
         </div>
         <div className="flex justify-center items-center">

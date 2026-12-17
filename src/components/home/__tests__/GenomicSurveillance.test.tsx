@@ -47,8 +47,9 @@ describe("GenomicSurveillance - Rendering", () => {
 
   it("renders learn more button linking to the network page", () => {
     render(<GenomicSurveillance lang="pt" />);
-    const btn = screen.getByRole("button", { name: "Saiba mais" });
-    const link = btn.closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Saiba mais",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe("/network");
   });
 

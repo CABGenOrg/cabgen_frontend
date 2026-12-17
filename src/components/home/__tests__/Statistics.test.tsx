@@ -42,9 +42,7 @@ describe("Statistics - Rendering", () => {
 
   it("renders login button linking to the login page", () => {
     render(<Statistics lang="pt" />);
-    const link = screen
-      .getByRole("button", { name: "Entrar" })
-      .closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", { name: "Entrar" }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe("/login");
   });
 

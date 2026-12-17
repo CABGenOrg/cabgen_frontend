@@ -35,11 +35,11 @@ const CabgenDescription = ({ lang }: { lang: Locale }) => {
           </div>
           <Link
             href="https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.893474/full"
-            passHref={true}
             target="_blank"
             rel="noopener noreferrer"
+            className={`inline-block text-center ${section_btn}`}
           >
-            <button className={section_btn}>{Home.CabgenDescription.articleBtn}</button>
+            {Home.CabgenDescription.articleBtn}
           </Link>
         </div>
       </div>

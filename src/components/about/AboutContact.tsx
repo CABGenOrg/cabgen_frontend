@@ -29,10 +29,11 @@ const AboutContact = ({ lang }: { lang: Locale }) => {
           </div>
         </div>
         <div className="flex justify-center items-center">
-          <CustomLink href="/contact">
-            <button className={section_btn}>
-              {About.AboutContact.contactBtn}
-            </button>
+          <CustomLink
+            href="/contact"
+            className={`inline-block text-center ${section_btn}`}
+          >
+            {About.AboutContact.contactBtn}
           </CustomLink>
         </div>
       </div>

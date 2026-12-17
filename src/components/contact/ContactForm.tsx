@@ -67,16 +67,16 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="mx-5 py-6 px-3 2xl:w-[45%] lg:w-[55%] md:w-[70%] bg-muted rounded-lg">
-      <div className="flex flex-col justify-center items-center py-6 sm:px-8 px-2">
-        <div className="flex flex-row justify-center items-center">
+    <div className="w-full max-w-3xl py-8 px-6 sm:px-8 bg-card border border-border shadow-md rounded-xl">
+      <div className="flex flex-col justify-center items-center">
+        <div className="flex flex-row justify-center items-center mb-4">
           <OptimizedImage
             src="/Home/signature_cabgen_dark.png"
             alt="Cabgen logo"
             width={400}
             height={200}
-            sizes="(max-width: 640px) 66vw, 30vw"
-            className="object-cover sm:w-6/12 w-2/3 mb-5"
+            sizes="(max-width: 640px) 66vw, 240px"
+            className="object-cover w-48 sm:w-56 h-auto"
           />
         </div>
         <div className="my-3">

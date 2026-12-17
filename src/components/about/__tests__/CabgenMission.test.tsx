@@ -39,9 +39,9 @@ describe("CabgenMission - Rendering", () => {
 
   it("renders article button linking to the Frontiers article", () => {
     render(<CabgenMission lang="pt" />);
-    const btn = screen.getByRole("button", { name: "Ler artigo" });
-    expect(btn).toBeTruthy();
-    const link = btn.closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Ler artigo",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe(
       "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.893474/full",
     );

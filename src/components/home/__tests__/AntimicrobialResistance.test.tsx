@@ -50,9 +50,9 @@ describe("AntimicrobialResistance - Rendering", () => {
 
   it("renders OMS button linking to the WHO fact sheet", () => {
     render(<AntimicrobialResistance lang="pt" />);
-    const link = screen
-      .getByRole("button", { name: "Site da OMS" })
-      .closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Site da OMS",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe(
       "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
     );
@@ -61,9 +61,9 @@ describe("AntimicrobialResistance - Rendering", () => {
 
   it("renders national plan button linking to the Anvisa document", () => {
     render(<AntimicrobialResistance lang="pt" />);
-    const link = screen
-      .getByRole("button", { name: "Plano nacional" })
-      .closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Plano nacional",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe(
       "https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/prevencao-e-controle-de-infeccao-e-resistencia-microbiana/pnpciras-e-pan-servicos-de-saude/pan-servicos-de-saude-2023-2027-final-15-12-2023.pdf",
     );
@@ -72,9 +72,9 @@ describe("AntimicrobialResistance - Rendering", () => {
 
   it("renders confessions button linking to the YouTube channel", () => {
     render(<AntimicrobialResistance lang="pt" />);
-    const link = screen
-      .getByRole("button", { name: "Confissões de uma bactéria" })
-      .closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Confissões de uma bactéria",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe(
       "https://www.youtube.com/@ConfissoesdeumaBacteria",
     );

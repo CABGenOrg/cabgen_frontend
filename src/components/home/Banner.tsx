@@ -13,12 +13,12 @@ const Banner = ({ lang }: { lang: Locale }) => {
     <Section
       id="home-banner"
       background="/Home/source.png"
-      className="xl:h-96 md:h-80 h-64"
+      className="relative xl:h-96 md:h-80 h-64"
       animated
     >
-      <div className="h-full flex items-center text-center">
+      <div className="h-full flex items-center justify-center text-center px-4">
         <h1
-          className={`font-semibold lg:text-7xl md:text-6xl sm:text-4xl text-2xl ${section_spacing} bg-card/50 sm:py-2 py-0 sm:px-3 px-0 rounded-lg`}
+          className={`font-semibold lg:text-6xl md:text-5xl sm:text-4xl text-2xl text-foreground ${section_spacing} bg-card/75 dark:bg-slate-900/75 backdrop-blur-sm border border-border/50 px-6 py-4 sm:px-8 sm:py-5 rounded-2xl shadow-lg`}
         >
           {Home.Banner.bannerTitle}
         </h1>

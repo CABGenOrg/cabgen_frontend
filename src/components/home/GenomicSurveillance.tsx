@@ -43,8 +43,11 @@ const GenomicSurveillance = ({ lang }: { lang: Locale }) => {
               {Home.GenomicSurveillance.sectionDescription}
             </p>
           </div>
-          <CustomLink href="/network">
-            <button className={section_btn}>{Home.GenomicSurveillance.learMoreBtn}</button>
+          <CustomLink
+            href="/network"
+            className={`inline-block text-center ${section_btn}`}
+          >
+            {Home.GenomicSurveillance.learMoreBtn}
           </CustomLink>
         </div>
       </div>

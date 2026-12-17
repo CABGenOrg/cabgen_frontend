@@ -8,7 +8,7 @@ export const section_spacing =
 export const section_btn =
   "bg-cabgen-200 hover:bg-cabgen-100 rounded-lg 2xl:py-2.5 py-2 2xl:px-6 px-6 2xl:text-lg text-lg text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 focus-visible:ring-offset-2";
 export const form_spacing =
-  "w-full my-3 mx-auto flex flex-col justify-center items-center";
+  "w-full px-4 my-3 mx-auto flex flex-col justify-center items-center";
 export const form_title =
   "font-semibold 2xl:text-4xl md:text-4xl text-2xl text-center tracking-tight text-foreground";
 export const input_class =

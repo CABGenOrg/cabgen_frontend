@@ -30,14 +30,15 @@ describe("CabgenDescription - Rendering", () => {
       screen.getByText("O CABGen é uma plataforma de vigilância genômica."),
     ).toBeTruthy();
     expect(
-      screen.getByRole("button", { name: "Ler artigo" }),
+      screen.getByRole("link", { name: "Ler artigo" }),
     ).toBeTruthy();
   });
 
   it("renders article button linking to the Frontiers article", () => {
     render(<CabgenDescription lang="pt" />);
-    const btn = screen.getByRole("button", { name: "Ler artigo" });
-    const link = btn.closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Ler artigo",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe(
       "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.893474/full",
     );

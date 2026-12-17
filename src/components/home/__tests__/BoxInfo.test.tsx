@@ -91,7 +91,7 @@ describe("BoxInfo", () => {
       total_countries: 4,
     };
     const { container } = render(<BoxInfo />);
-    const boxes = Array.from(container.querySelectorAll("div.bg-muted"));
+    const boxes = Array.from(container.querySelectorAll("div.bg-card"));
     expect(boxes).toHaveLength(4);
     expect(boxes[0]?.textContent).toContain("1 amostra");
     expect(boxes[1]?.textContent).toContain("2 espécies");
@@ -119,7 +119,7 @@ describe("BoxInfo", () => {
 
   it("falls back to zero counts when metrics are undefined", () => {
     const { container } = render(<BoxInfo />);
-    const boxes = Array.from(container.querySelectorAll("div.bg-muted"));
+    const boxes = Array.from(container.querySelectorAll("div.bg-card"));
     expect(boxes).toHaveLength(4);
     expect(boxes[0]?.textContent).toContain("0 amostras");
   });

@@ -30,9 +30,9 @@ describe("AboutContact - Rendering", () => {
 
   it("renders contact button linking to contact page", () => {
     render(<AboutContact lang="pt" />);
-    const btn = screen.getByRole("button", { name: "Contato" });
-    expect(btn).toBeTruthy();
-    const link = btn.closest("a") as HTMLAnchorElement;
+    const link = screen.getByRole("link", {
+      name: "Contato",
+    }) as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe("/contact");
   });
 

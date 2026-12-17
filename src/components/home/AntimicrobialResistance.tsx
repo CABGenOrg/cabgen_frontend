@@ -41,33 +41,27 @@ const AntimicrobialResistance = ({ lang }: { lang: Locale }) => {
           >
             <Link
               href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
-              passHref={true}
               target="_blank"
               rel="noopener noreferrer"
+              className={`inline-block text-center ${section_btn}`}
             >
-              <button className={section_btn}>
-                {Home.AntimicrobialResistance.omsBtn}
-              </button>
+              {Home.AntimicrobialResistance.omsBtn}
             </Link>
             <Link
               href="https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/prevencao-e-controle-de-infeccao-e-resistencia-microbiana/pnpciras-e-pan-servicos-de-saude/pan-servicos-de-saude-2023-2027-final-15-12-2023.pdf"
-              passHref={true}
               target="_blank"
               rel="noopener noreferrer"
+              className={`inline-block text-center ${section_btn}`}
             >
-              <button className={section_btn}>
-                {Home.AntimicrobialResistance.nationalPlanBtn}
-              </button>
+              {Home.AntimicrobialResistance.nationalPlanBtn}
             </Link>
             <Link
               href="https://www.youtube.com/@ConfissoesdeumaBacteria"
-              passHref={true}
               target="_blank"
               rel="noopener noreferrer"
+              className={`inline-block text-center ${section_btn}`}
             >
-              <button className={section_btn}>
-                {Home.AntimicrobialResistance.confessionsOfABacteriaBtn}
-              </button>
+              {Home.AntimicrobialResistance.confessionsOfABacteriaBtn}
             </Link>
           </div>
         </div>
