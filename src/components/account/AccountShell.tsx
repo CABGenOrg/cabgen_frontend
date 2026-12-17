@@ -9,7 +9,7 @@ import {
   LayoutDashboard,
   Shield,
   LockIcon,
-  Menu,
+  PanelLeft,
 } from "lucide-react";
 import { Sidebar, SidebarItem } from "@/components/account/Sidebar";
 import AdminNav from "@/components/account/admin/AdminNav";
@@ -192,25 +192,44 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
 
   if (!user) return null;
 
+  const currentSection = breadcrumbs[breadcrumbs.length - 1]?.label;
+
   return (
     <div className="flex flex-col md:flex-row gap-3 md:gap-5 flex-1">
-      <div className="md:hidden sticky top-0 z-20 flex items-center px-4 py-3 bg-card border-b">
+      <div className="md:hidden sticky top-20 z-20 flex items-center gap-3 px-4 py-2.5 bg-card border-b border-border">
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-cabgen-400 text-white hover:bg-cabgen-300 active:bg-cabgen-400 transition-colors"
+          className="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-cabgen-400 dark:bg-slate-800 text-white hover:bg-cabgen-500 dark:hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200"
           aria-label={General.openMenu}
         >
-          <Menu size={22} />
+          <PanelLeft size={19} />
         </button>
+        {currentSection && (
+          <span className="text-sm font-medium text-foreground truncate">
+            {currentSection}
+          </span>
+        )}
       </div>
 
       <Sidebar
-        className="bg-cabgen-400"
         mobileOpen={mobileMenuOpen}
         onMobileClose={() => setMobileMenuOpen(false)}
       >
-        {sidebarLinks.map(({ linkName, icon, link, disabled }) => (
+        {sidebarLinks.slice(0, 3).map(({ linkName, icon, link, disabled }) => (
+          <SidebarItem
+            key={link}
+            icon={icon}
+            text={linkName}
+            href={link}
+            disabled={disabled}
+          />
+        ))}
+        <li
+          aria-hidden="true"
+          className="my-2 border-t border-white/15 dark:border-border"
+        />
+        {sidebarLinks.slice(3).map(({ linkName, icon, link, disabled }) => (
           <SidebarItem
             key={link}
             icon={icon}

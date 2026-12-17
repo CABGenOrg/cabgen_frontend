@@ -79,6 +79,19 @@ describe("Sidebar", () => {
     fireEvent.click(screen.getByRole("link", { name: "Sequências" }));
     expect(mocks.onMobileClose).toHaveBeenCalledTimes(1);
   });
+
+  it("closes the mobile menu on Escape and locks body scroll when open", () => {
+    const { unmount } = render(
+      <Sidebar mobileOpen onMobileClose={mocks.onMobileClose}>
+        <SidebarItem icon={null} text="Sequências" href="/account/sequences" />
+      </Sidebar>,
+    );
+    expect(document.body.style.overflow).toBe("hidden");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(mocks.onMobileClose).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(document.body.style.overflow).toBe("");
+  });
 });
 
 describe("SidebarItem", () => {
