@@ -1,9 +1,9 @@
 import "@testing-library/jest-dom";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import PublicDashboard from "../PublicDashboard";
-import { buildDashboardData } from "@/lib/dashboard/dashboardMappers";
+import { buildScopedDashboardData } from "@/lib/dashboard/dashboardMappers";
 import { dashboardFixture } from "@/lib/dashboard/mocks/dashboardFixture";
 
 vi.mock("@/providers/LanguageContext", () => ({
@@ -22,22 +22,22 @@ vi.mock("recharts", async () => {
 
 describe("PublicDashboard", () => {
   it("renders empty state when there are no samples", () => {
-    const emptyData = buildDashboardData([], "Outras");
-    render(<PublicDashboard data={emptyData} />);
+    const emptyScoped = buildScopedDashboardData([], "Outras");
+    render(<PublicDashboard scopedData={emptyScoped} />);
 
     expect(screen.getByText("Sem dados disponíveis")).toBeInTheDocument();
   });
 
-  it("renders KPI cards, AMR alert strip, Brazil map, heatmap and epidemiological sections", () => {
-    const data = buildDashboardData(dashboardFixture, "Outras");
-    render(<PublicDashboard data={data} />);
+  it("renders KPI cards, scope switcher, Brazil map, heatmap and catalog table", () => {
+    const scopedData = buildScopedDashboardData(dashboardFixture, "Outras");
+    render(<PublicDashboard scopedData={scopedData} />);
 
     expect(screen.getAllByText("Amostras").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("Estados")).toBeInTheDocument();
-    expect(screen.getByText("Genes de resistência")).toBeInTheDocument();
-    expect(screen.getByText("Positivas para carbapenemase")).toBeInTheDocument();
-    expect(screen.getByText("Multirresistência (≥ 3 classes)")).toBeInTheDocument();
-    expect(screen.getByText("Coprodutoras de carbapenemases")).toBeInTheDocument();
+    expect(screen.getByText("Abrangência das amostras exibidas")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Todas/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
 
     expect(
       screen.getByRole("img", {
@@ -45,46 +45,55 @@ describe("PublicDashboard", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Espécies" }),
+      screen.getByRole("heading", { name: "Consulta Completa por Categoria" }),
     ).toBeInTheDocument();
+  });
+
+  it("switches between All, Brazil-only and Outside-Brazil contexts cleanly", () => {
+    const scopedData = buildScopedDashboardData(dashboardFixture, "Outras");
+    render(<PublicDashboard scopedData={scopedData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Brasil \(16\)$/i }));
     expect(
-      screen.getByRole("heading", { name: "Amostras por ano" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        name: "Prevalência por Classe de Resistência",
+      screen.getByRole("img", {
+        name: "Mapa do Brasil com bolhas proporcionais de amostras por estado",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", {
-        name: "Matriz Espécie × Classe de Resistência",
+      screen.getByRole("button", { name: /^Brasil \(16\)$/i }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/Somente Brasil no mapa:/)).toBeInTheDocument();
+    expect(screen.queryByText(/Outros \(fora do Brasil\):/)).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Fora do Brasil \(Outro\) \(2\)/i }),
+    );
+    expect(
+      screen.queryByRole("img", {
+        name: "Mapa do Brasil com bolhas proporcionais de amostras por estado",
       }),
-    ).toBeInTheDocument();
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Famílias de Carbapenemases por Ano" }),
+      screen.getByRole("heading", { name: "Consulta Completa por Categoria" }),
     ).toBeInTheDocument();
+  });
+
+  it("filters dashboard by individual Brazilian state and resets to all states", () => {
+    const scopedData = buildScopedDashboardData(dashboardFixture, "Outras");
+    render(<PublicDashboard scopedData={scopedData} />);
+
+    const goCount = scopedData.byState["52"].totals.samples;
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`^GO \\(${goCount}\\)$`) }));
+
     expect(
-      screen.getByRole("heading", {
-        name: "Clones de Alto Risco (Espécie × ST)",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Replicons de Plasmídeos" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        name: "Distribuição por Material Biológico",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        name: "Catálogo Completo dos Dados",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        name: "Consulta Completa por Categoria",
-      }),
-    ).toBeInTheDocument();
+      screen.getByRole("button", { name: new RegExp(`^GO \\(${goCount}\\)$`) }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByText(/Outros \(fora do Brasil\):/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Todos os estados" }));
+    expect(screen.getByRole("button", { name: "Todos os estados" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 });

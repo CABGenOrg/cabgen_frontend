@@ -64,7 +64,7 @@ const SpeciesClassHeatmap: React.FC<SpeciesClassHeatmapProps> = ({
                 className="text-left font-medium text-foreground py-2 px-3 align-middle"
               >
                 <span className="italic block leading-snug">{row.species}</span>
-                <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                <span className="text-sm font-normal text-muted-foreground tabular-nums">
                   {row.total} {samplesShort}
                 </span>
               </th>
@@ -74,8 +74,8 @@ const SpeciesClassHeatmap: React.FC<SpeciesClassHeatmapProps> = ({
                   title={`${row.species} · ${classLabels[cell.resistanceClass]}: ${cell.positive}/${row.total} (${cell.percentage}%)`}
                   className={`text-center rounded py-2 px-2 tabular-nums ${getCellStyle(cell.percentage)}`}
                 >
-                  <span className="block font-semibold">{cell.percentage}%</span>
-                  <span className="block text-[11px] opacity-80">
+                  <span className="block text-base font-semibold">{cell.percentage}%</span>
+                  <span className="block text-xs opacity-80">
                     {cell.positive}/{row.total}
                   </span>
                 </td>

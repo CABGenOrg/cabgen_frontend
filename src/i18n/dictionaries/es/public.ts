@@ -76,6 +76,17 @@ export const publicDict = {
       clonesAndContext: "Clones de Alto Riesgo, Plásmidos y Contexto Clínico",
       catalog: "Catálogo Completo de Datos",
     },
+    scope: {
+      title: "Cobertura geográfica de las muestras mostradas",
+      allLabel: "Todas",
+      allStatesLabel: "Todos los estados",
+      byStateLabel: "Por estado",
+      brazilLabel: "Brasil",
+      outsideBrazilLabel: "Fuera de Brasil (Otro)",
+      brazilOnlyBadge: "Solo Brasil en el mapa",
+      allSamplesNote:
+        "Los gráficos y la tabla consideran todas las muestras; solo el mapa siguiente se restringe a los estados brasileños.",
+    },
     totals: {
       samples: "Muestras",
       species: "Especies",
@@ -176,13 +187,16 @@ export const publicDict = {
       description:
         "Busque y ordene todos los registros agregados, incluidos hallazgos raros fuera del Top 15.",
       searchPlaceholder: "Buscar en la pestaña actual...",
+      samplesSearchPlaceholder: "Ej.: goias kpc-2 o klebsiella st258...",
       clearSearch: "Limpiar búsqueda",
       noResults: "No se encontraron registros para la búsqueda.",
       tabs: {
+        samples: "Muestras",
         species: "Especies",
         genes: "Genes de Resistencia",
         mlst: "MLST",
         plasmids: "Plásmidos",
+        speciesByState: "Especie × Estado",
       },
       columns: {
         species: "Especie",
@@ -190,7 +204,14 @@ export const publicDict = {
         resistanceClass: "Clase",
         st: "ST",
         replicon: "Replicón",
+        state: "Estado",
         samples: "Muestras",
+        year: "Año",
+        material: "Material",
+        carbapenemases: "Carbapenemasas",
+        otherResistance: "Otras Resistencias",
+        plasmids: "Plásmidos",
+        none: "—",
         percentage: "%",
       },
       pagination: {

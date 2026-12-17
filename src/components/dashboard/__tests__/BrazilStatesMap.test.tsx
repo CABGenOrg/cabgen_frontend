@@ -52,13 +52,20 @@ const states: StateDatum[] = [
 ];
 
 describe("BrazilStatesMap", () => {
-  it("renders all 27 state paths, proportional bubbles and outside-Brazil chip", () => {
+  it("renders all 27 state paths, Brazil-only badge, bubbles and outside-Brazil chip", () => {
     const { container } = render(
-      <BrazilStatesMap states={states} outsideBrazil={2} labels={labels} />,
+      <BrazilStatesMap
+        states={states}
+        brazilSamples={13}
+        outsideBrazil={2}
+        brazilOnlyBadge="Somente Brasil no mapa"
+        labels={labels}
+      />,
     );
 
     expect(screen.getByRole("img", { name: "Mapa do Brasil" })).toBeInTheDocument();
     expect(container.querySelectorAll('svg[role="img"] path')).toHaveLength(27);
+    expect(screen.getByText(/Somente Brasil no mapa:/)).toBeInTheDocument();
     expect(screen.getByText(/Outros \(fora do Brasil\):/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Goiás (GO): 10 amostras" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Ceará (CE): 3 amostras" })).toBeInTheDocument();
@@ -66,7 +73,13 @@ describe("BrazilStatesMap", () => {
 
   it("updates selected state details when clicking another state bubble or ranking item", () => {
     render(
-      <BrazilStatesMap states={states} outsideBrazil={0} labels={labels} />,
+      <BrazilStatesMap
+        states={states}
+        brazilSamples={13}
+        outsideBrazil={0}
+        brazilOnlyBadge="Somente Brasil no mapa"
+        labels={labels}
+      />,
     );
 
     expect(screen.getByText("KPC-2")).toBeInTheDocument();
@@ -80,7 +93,15 @@ describe("BrazilStatesMap", () => {
   });
 
   it("shows empty state text when there are no geolocated states", () => {
-    render(<BrazilStatesMap states={[]} outsideBrazil={0} labels={labels} />);
+    render(
+      <BrazilStatesMap
+        states={[]}
+        brazilSamples={0}
+        outsideBrazil={0}
+        brazilOnlyBadge="Somente Brasil no mapa"
+        labels={labels}
+      />,
+    );
 
     expect(screen.getByText("Sem amostras geolocalizadas")).toBeInTheDocument();
     expect(screen.getByText("Selecione um estado")).toBeInTheDocument();

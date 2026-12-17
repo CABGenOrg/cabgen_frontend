@@ -93,6 +93,30 @@ export type PlasmidDatum = {
   percentage: number;
 };
 
+export type DashboardScope = "all" | "brazil" | "outside";
+
+export type DashboardSampleRow = {
+  species: string;
+  state: string;
+  uf: string | null;
+  isOutsideBrazil: boolean;
+  year: number;
+  material: string;
+  mlst: string | null;
+  carbapenemases: string[];
+  otherResistance: { gene: string; resistanceClass: ResistanceClass }[];
+  plasmids: string[];
+};
+
+export type SpeciesStateDatum = {
+  species: string;
+  state: string;
+  uf: string | null;
+  isOutsideBrazil: boolean;
+  count: number;
+  percentage: number;
+};
+
 export type MaterialDatum = {
   material: string;
   count: number;
@@ -111,6 +135,7 @@ export type DashboardData = {
     carbapenemasePct: number;
     mdrPct: number;
     coProducers: number;
+    brazilSamples: number;
     outsideBrazil: number;
     newStCount: number;
   };
@@ -118,6 +143,7 @@ export type DashboardData = {
   samplesByYear: YearSpeciesDatum[];
   yearSeries: string[];
   states: StateDatum[];
+  speciesByState: SpeciesStateDatum[];
   resistanceByClass: ResistanceClassDatum[];
   topGenes: GeneDatum[];
   allGenes: GeneDatum[];
@@ -130,4 +156,9 @@ export type DashboardData = {
   topPlasmids: CountDatum[];
   allPlasmids: PlasmidDatum[];
   materials: MaterialDatum[];
+  sampleRows: DashboardSampleRow[];
+};
+
+export type DashboardScopedData = Record<DashboardScope, DashboardData> & {
+  byState: Record<string, DashboardData>;
 };

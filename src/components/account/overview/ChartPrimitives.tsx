@@ -79,7 +79,7 @@ export const ChartCard: React.FC<{
           {legendItems.map((item) => (
             <span
               key={item.label}
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"
             >
               <span
                 className="w-2.5 h-2.5 rounded-full shrink-0"
@@ -195,7 +195,7 @@ export const HorizontalBarChartCard: React.FC<{
                   >
                     {item.name}
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold tabular-nums text-muted-foreground shrink-0">
+                  <span className="text-sm font-semibold tabular-nums text-muted-foreground shrink-0">
                     {totalVal > 0 ? `${item.value} (${pct}%)` : item.value}
                   </span>
                 </div>
@@ -246,7 +246,7 @@ export const HorizontalBarChartCard: React.FC<{
             type="category"
             width={yAxisWidth}
             interval={0}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 13 }}
           />
           <Tooltip
             cursor={{ fill: "hsl(var(--muted) / 0.5)" }}
@@ -420,8 +420,8 @@ export const StackedAreaChartCard: React.FC<{
         margin={{ left: 0, right: 20, top: 5, bottom: 5 }}
       >
         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis dataKey={xKey} tick={{ fontSize: 12 }} />
-        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 12 }} />
+        <XAxis dataKey={xKey} tick={{ fontSize: 13 }} />
+        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 13 }} />
         <Tooltip
           formatter={(val: number, name: string) => [
             val,
@@ -472,8 +472,8 @@ export const MultiLineChartCard: React.FC<{
         margin={{ left: 0, right: 20, top: 5, bottom: 5 }}
       >
         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis dataKey={xKey} tick={{ fontSize: 12 }} />
-        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 12 }} />
+        <XAxis dataKey={xKey} tick={{ fontSize: 13 }} />
+        <YAxis allowDecimals={false} width={40} tick={{ fontSize: 13 }} />
         <Tooltip
           formatter={(val: number, name: string) => [
             val,

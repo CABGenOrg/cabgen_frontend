@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildDashboardData } from "../dashboardMappers";
+import {
+  buildDashboardData,
+  buildScopedDashboardData,
+} from "../dashboardMappers";
 import { dashboardFixture } from "../mocks/dashboardFixture";
 import type { DashboardSample } from "../types";
 
@@ -37,6 +40,7 @@ describe("buildDashboardData", () => {
         carbapenemasePct: 0,
         mdrPct: 0,
         coProducers: 0,
+        brazilSamples: 0,
         outsideBrazil: 0,
         newStCount: 0,
       },
@@ -44,6 +48,7 @@ describe("buildDashboardData", () => {
       samplesByYear: [],
       yearSeries: [],
       states: [],
+      speciesByState: [],
       resistanceByClass: [
         { className: "carbapenemases", count: 0, percentage: 0 },
         { className: "oxa51_like", count: 0, percentage: 0 },
@@ -63,6 +68,7 @@ describe("buildDashboardData", () => {
       topPlasmids: [],
       allPlasmids: [],
       materials: [],
+      sampleRows: [],
     });
   });
 
@@ -72,7 +78,10 @@ describe("buildDashboardData", () => {
     expect(data.totals.samples).toBe(dashboardFixture.length);
     expect(data.totals.states).toBe(5);
     expect(data.totals.species).toBe(6);
+    expect(data.totals.brazilSamples).toBe(16);
     expect(data.totals.outsideBrazil).toBe(2);
+    expect(data.speciesByState.some((row) => row.isOutsideBrazil && row.state === "Outro")).toBe(true);
+    expect(data.speciesByState.some((row) => row.uf === "GO" && !row.isOutsideBrazil)).toBe(true);
     expect(data.totals.newStCount).toBe(2);
     expect(data.totals.coProducers).toBeGreaterThanOrEqual(2);
     expect(data.totals.carbapenemasePct).toBeGreaterThan(0);
@@ -138,6 +147,7 @@ describe("buildDashboardData", () => {
       carbapenemasePct: 29,
       mdrPct: 14,
       coProducers: 1,
+      brazilSamples: 6,
       outsideBrazil: 1,
       newStCount: 1,
     });
@@ -181,5 +191,24 @@ describe("buildDashboardData", () => {
     expect(data.allMlst).toHaveLength(18);
     expect(data.topPlasmids).toHaveLength(12);
     expect(data.allPlasmids).toHaveLength(18);
+  });
+
+  it("builds isolated brazil and outside scopes and omits IDs from sampleRows", () => {
+    const scoped = buildScopedDashboardData(dashboardFixture, "Outras");
+
+    expect(scoped.all.totals.samples).toBe(18);
+    expect(scoped.brazil.totals.samples).toBe(16);
+    expect(scoped.brazil.totals.outsideBrazil).toBe(0);
+    expect(scoped.brazil.sampleRows.every((r) => !r.isOutsideBrazil)).toBe(true);
+
+    expect(scoped.outside.totals.samples).toBe(2);
+    expect(scoped.outside.totals.brazilSamples).toBe(0);
+    expect(scoped.outside.states).toHaveLength(0);
+    expect(scoped.outside.sampleRows.every((r) => r.isOutsideBrazil)).toBe(true);
+
+    expect(scoped.byState["52"].totals.samples).toBeGreaterThan(0);
+    expect(scoped.byState["52"].sampleRows.every((r) => r.uf === "GO")).toBe(true);
+
+    expect("id" in scoped.all.sampleRows[0]).toBe(false);
   });
 });
