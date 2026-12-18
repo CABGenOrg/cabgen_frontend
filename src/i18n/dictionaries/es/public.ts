@@ -120,6 +120,30 @@ export const publicDict = {
     },
     CabgenResults: {
       sectionTitle: "Resultados de ",
+      subtitle:
+        "Explore métricas genómicas, perfiles de resistencia antimicrobiana, plásmidos y factores de virulencia en informes interactivos listos para la vigilancia.",
+      prevSlide: "Resultado anterior",
+      nextSlide: "Siguiente resultado",
+      items: {
+        genomics: {
+          title: "Calidad y Genómica",
+          description:
+            "Informes FastQC, completitud, N50, cobertura, contaminación, identificación taxonómica y tipificación MLST.",
+          alt: "Ejemplo de informe CABGen con FastQC, métricas genómicas, especie identificada y MLST",
+        },
+        resistance: {
+          title: "Resistencia y Mutaciones",
+          description:
+            "Panel consolidado con genes de resistencia adquirida, confianza del alelo, mutaciones de polimixina y otras mutaciones.",
+          alt: "Ejemplo de informe CABGen con resistencia adquirida, mutaciones de polimixina y otras mutaciones",
+        },
+        virulence: {
+          title: "Plásmidos y Virulencia",
+          description:
+            "Detección de plásmidos (PlasmidFinder) y factores de virulencia (VFDB) con búsqueda y filtros interactivos por clase.",
+          alt: "Ejemplo de informe CABGen con plásmidos detectados y factores de virulencia VFDB",
+        },
+      },
     },
     Team: {
       sectionTitle: "Conozca a nuestros profesionales",

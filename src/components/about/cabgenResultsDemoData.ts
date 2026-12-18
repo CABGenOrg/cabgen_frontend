@@ -1,0 +1,51 @@
+import type { AnalysisResult } from "@/redux/services/analyses/analysesService";
+
+export const DEMO_ANALYSIS_METRICS: AnalysisResult = {
+  completeness: "99.42",
+  n50: "148520",
+  genome_size: "5412840",
+  contigs: "64",
+  coverage: 85.4,
+  contamination: "0.32",
+  primary_species: "Klebsiella pneumoniae subsp. pneumoniae",
+  secondary_species: "",
+  mlst: "klebsiella (ST11)",
+  acquired_resistance: [
+    "blaKPC-2_1 (resistance to carbapenem/beta-lactam) (allele confidence: 100.00%)",
+    "blaCTX-M-15_1 (resistance to cephalosporin/beta-lactam) (allele confidence: 100.00%)",
+    "qnrB6_2 (resistance to quinolone) (allele confidence: 100.00%)",
+    "aac(6')-Ib_1 (resistance to amikacin/tobramycin) (allele confidence: 99.65%)",
+  ],
+  poli_mutations: [
+    "MgrB M1V",
+    "PmrA M66I",
+    "PmrB truncation 137/365",
+    "PhoQ truncation 410/488",
+  ],
+  other_mutations: [
+    "RamR truncation 113/193",
+    "GyrA S83I",
+    "ParC S80I",
+    "OmpK35 truncation 89/359",
+  ],
+  plasmid: [
+    "IncFIB(pKPHS1)_1 (IDENTITY: 98.75 COVERAGE: 100.00 DATABASE: plasmidfinder)",
+    "Col(pHAD28)_1 (IDENTITY: 94.66 COVERAGE: 100.00 DATABASE: plasmidfinder)",
+    "IncM1_1 (IDENTITY: 99.46 COVERAGE: 100.00 DATABASE: plasmidfinder)",
+  ],
+  vfdb: [
+    "fimH Locus: VFG000974 Type 1 fimbriae D-mannose specific adhesin [fimH (VF0221) - Adherence (VFC0001)] [Klebsiella pneumoniae]",
+    "mrkD Locus: VFG001120 Type 3 fimbriae adhesin [mrkD (VF0221) - Adherence (VFC0001)] [Klebsiella pneumoniae]",
+    "mrkA Locus: VFG001117 Type 3 fimbriae major subunit [mrkA (VF0271) - Biofilm (VFC0271)] [Klebsiella pneumoniae]",
+    "mrkB Locus: VFG001118 Type 3 fimbriae chaperone [mrkB (VF0271) - Biofilm (VFC0271)] [Klebsiella pneumoniae]",
+    "rcsA Locus: VFG004120 Capsular polysaccharide synthesis regulator [rcsA (VF0301) - Regulation (VFC0301)] [Klebsiella pneumoniae]",
+    "rcsB Locus: VFG004121 Two-component transcriptional regulator [rcsB (VF0301) - Regulation (VFC0301)] [Klebsiella pneumoniae]",
+    "tssC Locus: VFG002911 Type VI secretion system contractile sheath [tssC (VF0086) - Effector delivery system (VFC0086)] [Klebsiella pneumoniae]",
+    "tssD Locus: VFG002912 Type VI secretion system Hcp effector [tssD (VF0086) - Effector delivery system (VFC0086)] [Klebsiella pneumoniae]",
+    "galF Locus: VFG003340 UTP--glucose-1-phosphate uridylyltransferase [galF (VF0258) - Immune modulation (VFC0258)] [Klebsiella pneumoniae]",
+    "wzi Locus: VFG003341 Capsule assembly protein Wzi [wzi (VF0258) - Immune modulation (VFC0258)] [Klebsiella pneumoniae]",
+    "entB Locus: VFG000512 Enterobactin synthase subunit B [entB (VF0272) - Nutritional/Metabolic factor (VFC0272)] [Klebsiella pneumoniae]",
+    "iutA Locus: VFG000765 Ferric aerobactin receptor [iutA (VF0272) - Nutritional/Metabolic factor (VFC0272)] [Klebsiella pneumoniae]",
+  ],
+  versions: [],
+};

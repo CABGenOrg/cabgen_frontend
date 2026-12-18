@@ -207,4 +207,34 @@ describe("RegisterForm", () => {
       });
     });
   });
+
+  it("persists non-sensitive fields in sessionStorage while excluding passwords", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<RegisterForm />);
+
+    await user.type(screen.getByLabelText(/^nome/i), "Maria Rascunho");
+    await user.type(screen.getByLabelText(/^e-mail/i), "rascunho@fiocruz.br");
+    await user.type(screen.getByLabelText(/^senha/i), "secret123");
+    await user.type(screen.getByLabelText(/^confirmar senha/i), "secret123");
+    unmount();
+
+    const stored = JSON.parse(
+      sessionStorage.getItem("cabgen:draft:register") ?? "{}",
+    );
+    expect(stored.name).toBe("Maria Rascunho");
+    expect(stored.email).toBe("rascunho@fiocruz.br");
+    expect(stored.password).toBeUndefined();
+    expect(stored.confirm_password).toBeUndefined();
+
+    render(<RegisterForm />);
+    expect((screen.getByLabelText(/^nome/i) as HTMLInputElement).value).toBe(
+      "Maria Rascunho",
+    );
+    expect((screen.getByLabelText(/^senha/i) as HTMLInputElement).value).toBe(
+      "",
+    );
+    expect(
+      (screen.getByLabelText(/^confirmar senha/i) as HTMLInputElement).value,
+    ).toBe("");
+  });
 });

@@ -244,4 +244,66 @@ describe("AdminUserModal", () => {
     expect(args.data).toEqual({ institution: "UERJ" });
     expect(args.data).not.toHaveProperty("password");
   });
+
+  it("preserves non-password draft on close/unmount and restores on reopen", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <AdminUserModal open onClose={() => {}} lang="pt" errorsDict={{}} />,
+    );
+
+    await user.type(screen.getByLabelText(/^nome/i), "Rascunho Nome");
+    await user.type(screen.getByLabelText(/^senha/i), "secret123");
+    unmount();
+
+    const stored = JSON.parse(
+      sessionStorage.getItem("cabgen:draft:admin-user-create") ?? "{}",
+    );
+    expect(stored.name).toBe("Rascunho Nome");
+    expect(stored.password).toBeUndefined();
+
+    render(
+      <AdminUserModal open onClose={() => {}} lang="pt" errorsDict={{}} />,
+    );
+    expect((screen.getByLabelText(/^nome/i) as HTMLInputElement).value).toBe(
+      "Rascunho Nome",
+    );
+    expect((screen.getByLabelText(/^senha/i) as HTMLInputElement).value).toBe(
+      "",
+    );
+  });
+
+  it("clears create draft when clicking Cancel", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <AdminUserModal open onClose={onClose} lang="pt" errorsDict={{}} />,
+    );
+
+    await user.type(screen.getByLabelText(/^nome/i), "Temporário");
+    await user.click(screen.getByRole("button", { name: "Cancelar" }));
+
+    expect(sessionStorage.getItem("cabgen:draft:admin-user-create")).toBeNull();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not overwrite loaded user fields with create draft in edit mode", () => {
+    sessionStorage.setItem(
+      "cabgen:draft:admin-user-create",
+      JSON.stringify({ name: "Outro Nome" }),
+    );
+
+    render(
+      <AdminUserModal
+        open
+        onClose={() => {}}
+        lang="pt"
+        initial={initial}
+        errorsDict={{}}
+      />,
+    );
+
+    expect((screen.getByLabelText(/^nome/i) as HTMLInputElement).value).toBe(
+      "Ana Paula",
+    );
+  });
 });

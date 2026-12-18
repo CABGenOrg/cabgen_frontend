@@ -120,6 +120,30 @@ export const publicDict = {
     },
     CabgenResults: {
       sectionTitle: " results",
+      subtitle:
+        "Explore genomic metrics, antimicrobial resistance profiles, plasmids, and virulence factors in interactive, surveillance-ready reports.",
+      prevSlide: "Previous result",
+      nextSlide: "Next result",
+      items: {
+        genomics: {
+          title: "Quality & Genomics",
+          description:
+            "FastQC reports, completeness, N50, coverage, contamination, taxonomic identification, and MLST typing.",
+          alt: "CABGen report example showing FastQC, genomic metrics, identified species, and MLST",
+        },
+        resistance: {
+          title: "Resistance & Mutations",
+          description:
+            "Consolidated overview of acquired resistance genes, allele confidence, polymyxin mutations, and other mutations.",
+          alt: "CABGen report example showing acquired resistance, polymyxin mutations, and other mutations",
+        },
+        virulence: {
+          title: "Plasmids & Virulence",
+          description:
+            "Plasmid detection (PlasmidFinder) and virulence factors (VFDB) with search and interactive class filters.",
+          alt: "CABGen report example showing detected plasmids and VFDB virulence factors",
+        },
+      },
     },
     Team: {
       sectionTitle: "Meet our Professionals",
