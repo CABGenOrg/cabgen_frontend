@@ -12,6 +12,8 @@ import { useAuth } from "@/providers/AuthContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import Loading from "@/components/common/Loading";
 import Message from "@/components/common/Message";
+import Modal from "@/components/common/Modal";
+import SampleDetailModal from "@/components/account/samples/SampleDetailModal";
 import {
   useGetAdminAnalysisByIDQuery,
   useLazyGetAdminAnalysisZipQuery,
@@ -22,6 +24,8 @@ import {
   useLazyGetAnalysisZipQuery,
   useLazyGetAnalysisFastQCQuery,
 } from "@/redux/services/analyses/analysesService";
+import { useGetAdminSampleByIDQuery } from "@/redux/services/admin/adminSamplesService";
+import { useGetSampleByIDQuery } from "@/redux/services/samples/samplesService";
 import { AcquiredResistanceCell } from "./AcquiredResistanceCell";
 import { MutationsCell } from "./MutationsCell";
 import { PlasmidCell } from "./PlasmidCell";
@@ -68,10 +72,20 @@ const AccountAnalysisDetail = () => {
   const getFastQC = isAdmin ? getAdminFastQC : getUserFastQC;
   const downloadingZip = adminZipLoading || userZipLoading;
   const [virulenceExpanded, setVirulenceExpanded] = useState(true);
+  const [sampleModalOpen, setSampleModalOpen] = useState(false);
 
   const { data: analysis } = isAdmin ? adminQuery : userQuery;
   const error = isAdmin ? adminQuery.error : userQuery.error;
   const isLoading = authLoading || adminQuery.isLoading || userQuery.isLoading;
+
+  const sampleId = analysis?.sample_id ?? "";
+  const adminSampleQuery = useGetAdminSampleByIDQuery(sampleId, {
+    skip: !sampleModalOpen || authLoading || !isAdmin || !sampleId,
+  });
+  const userSampleQuery = useGetSampleByIDQuery(sampleId, {
+    skip: !sampleModalOpen || authLoading || isAdmin || !sampleId,
+  });
+  const sampleQuery = isAdmin ? adminSampleQuery : userSampleQuery;
 
   const { genomicRows, speciesRows, versionsRows } = useMemo(() => {
     const translateMlst = (val: string | null | undefined): string => {
@@ -194,7 +208,18 @@ const AccountAnalysisDetail = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">
-            {analysis.sample || detailDict.title}
+            {analysis.sample && analysis.sample_id ? (
+              <button
+                type="button"
+                onClick={() => setSampleModalOpen(true)}
+                title={AccountDict.sequences.viewSample}
+                className="text-left text-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:text-cabgen-200 hover:decoration-cabgen-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 rounded cursor-pointer"
+              >
+                {analysis.sample}
+              </button>
+            ) : (
+              analysis.sample || detailDict.title
+            )}
           </h1>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>{typeLabel}</span>
@@ -337,6 +362,37 @@ const AccountAnalysisDetail = () => {
       {versionsRows.length > 0 && (
         <MetricsSection title={detailDict.versions} rows={versionsRows} />
       )}
+
+      {sampleModalOpen &&
+        (sampleQuery.data ? (
+          <SampleDetailModal
+            open={sampleModalOpen}
+            onClose={() => setSampleModalOpen(false)}
+            sample={sampleQuery.data}
+          />
+        ) : (
+          <Modal
+            open={sampleModalOpen}
+            onClose={() => setSampleModalOpen(false)}
+            title={analysis.sample || AccountDict.sequences.detail.title}
+          >
+            {sampleQuery.isLoading || sampleQuery.isFetching ? (
+              <div className="flex justify-center py-8">
+                <Loading />
+              </div>
+            ) : (
+              <Message
+                msg={
+                  sampleQuery.error
+                    ? String(sampleQuery.error)
+                    : Errors.loadErrorDescription
+                }
+                type="error"
+                timeout={false}
+              />
+            )}
+          </Modal>
+        ))}
     </div>
   );
 };

@@ -18,6 +18,20 @@ const mocks = vi.hoisted(() => ({
     isLoading: false,
     error: null as unknown,
   },
+  adminSampleQuery: {
+    data: undefined as unknown,
+    isLoading: false,
+    isFetching: false,
+    error: null as unknown,
+  },
+  userSampleQuery: {
+    data: undefined as unknown,
+    isLoading: false,
+    isFetching: false,
+    error: null as unknown,
+  },
+  useGetAdminSampleByIDQuery: vi.fn(),
+  useGetSampleByIDQuery: vi.fn(),
   getAdminZip: vi.fn(),
   getUserZip: vi.fn(),
   getAdminFastQC: vi.fn(),
@@ -49,8 +63,15 @@ vi.mock("@/i18n/getTranslateClient", () => ({
       Errors: {
         downloadError: "Erro ao baixar arquivo. Tente novamente.",
         viewError: "Erro ao acessar o arquivo. Tente novamente.",
+        loadErrorDescription: "Não foi possível carregar as informações.",
       },
       Account: {
+        sequences: {
+          viewSample: "Ver Amostra",
+          detail: {
+            title: "Detalhes da Amostra",
+          },
+        },
         analyses: {
           statusValues: {
             pending: "Pendente",
@@ -180,6 +201,40 @@ vi.mock("@/redux/services/analyses/analysesService", () => ({
   useLazyGetAnalysisFastQCQuery: () => [mocks.getUserFastQC],
 }));
 
+vi.mock("@/redux/services/admin/adminSamplesService", () => ({
+  useGetAdminSampleByIDQuery: (id: string, opts: { skip?: boolean }) => {
+    mocks.useGetAdminSampleByIDQuery(id, opts);
+    return mocks.adminSampleQuery;
+  },
+}));
+
+vi.mock("@/redux/services/samples/samplesService", () => ({
+  useGetSampleByIDQuery: (id: string, opts: { skip?: boolean }) => {
+    mocks.useGetSampleByIDQuery(id, opts);
+    return mocks.userSampleQuery;
+  },
+}));
+
+vi.mock("@/components/account/samples/SampleDetailModal", () => ({
+  default: ({
+    open,
+    onClose,
+    sample,
+  }: {
+    open: boolean;
+    onClose: () => void;
+    sample: { origin_code: string };
+  }) =>
+    open ? (
+      <div data-testid="sample-detail-modal">
+        <span>{sample.origin_code}</span>
+        <button type="button" onClick={onClose}>
+          Fechar modal
+        </button>
+      </div>
+    ) : null,
+}));
+
 vi.mock("@/hooks/use-toast", () => ({ toast: mocks.toast }));
 
 vi.mock("@/utils/downloadFile", () => ({
@@ -191,6 +246,7 @@ const makeAnalysis = (over: Record<string, unknown> = {}) =>
   ({
     id: "analysis-1",
     sample: "ORIGIN-42",
+    sample_id: "sample-42",
     type: "complete",
     status: "done",
     results_zip_path: "results/ORIGIN-42.zip",
@@ -238,6 +294,16 @@ describe("AccountAnalysisDetail", () => {
     loadedUserState();
     mocks.adminQuery.data = undefined;
     mocks.adminQuery.error = null;
+    mocks.adminSampleQuery.data = undefined;
+    mocks.adminSampleQuery.isLoading = false;
+    mocks.adminSampleQuery.isFetching = false;
+    mocks.adminSampleQuery.error = null;
+    mocks.userSampleQuery.data = undefined;
+    mocks.userSampleQuery.isLoading = false;
+    mocks.userSampleQuery.isFetching = false;
+    mocks.userSampleQuery.error = null;
+    mocks.useGetAdminSampleByIDQuery.mockReset();
+    mocks.useGetSampleByIDQuery.mockReset();
     mocks.getAdminZip.mockReset();
     mocks.getUserZip.mockReset();
     mocks.getAdminFastQC.mockReset();
@@ -429,5 +495,88 @@ describe("AccountAnalysisDetail", () => {
     await waitFor(() =>
       expect(mocks.saveBlob).toHaveBeenCalledWith(blob, "ORIGIN-42.zip"),
     );
+  });
+
+  it("opens SampleDetailModal using user sample query when collaborator clicks sample title", async () => {
+    const user = userEvent.setup();
+    mocks.userSampleQuery.data = {
+      id: "sample-42",
+      origin_code: "ORIGIN-42",
+    };
+    renderPage();
+
+    expect(mocks.useGetSampleByIDQuery).toHaveBeenLastCalledWith("sample-42", {
+      skip: true,
+    });
+    expect(screen.queryByTestId("sample-detail-modal")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "ORIGIN-42" }));
+
+    expect(mocks.useGetSampleByIDQuery).toHaveBeenLastCalledWith("sample-42", {
+      skip: false,
+    });
+    expect(mocks.useGetAdminSampleByIDQuery).toHaveBeenLastCalledWith(
+      "sample-42",
+      { skip: true },
+    );
+    expect(screen.getByTestId("sample-detail-modal")).toBeTruthy();
+    expect(
+      within(screen.getByTestId("sample-detail-modal")).getByText("ORIGIN-42"),
+    ).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "Fechar modal" }));
+    expect(screen.queryByTestId("sample-detail-modal")).toBeNull();
+  });
+
+  it("opens SampleDetailModal using admin sample query when admin clicks sample title", async () => {
+    const user = userEvent.setup();
+    mocks.user = { user_role: "Admin" };
+    mocks.adminQuery.data = makeAnalysis();
+    mocks.adminSampleQuery.data = {
+      id: "sample-42",
+      origin_code: "ORIGIN-42",
+    };
+    renderPage();
+
+    await user.click(screen.getByRole("button", { name: "ORIGIN-42" }));
+
+    expect(mocks.useGetAdminSampleByIDQuery).toHaveBeenLastCalledWith(
+      "sample-42",
+      { skip: false },
+    );
+    expect(mocks.useGetSampleByIDQuery).toHaveBeenLastCalledWith("sample-42", {
+      skip: true,
+    });
+    expect(screen.getByTestId("sample-detail-modal")).toBeTruthy();
+  });
+
+  it("shows loading and error states inside modal when sample query has not resolved", async () => {
+    const user = userEvent.setup();
+    mocks.userSampleQuery.isLoading = true;
+    const { rerender } = renderPage();
+
+    await user.click(screen.getByRole("button", { name: "ORIGIN-42" }));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(screen.queryByTestId("sample-detail-modal")).toBeNull();
+
+    mocks.userSampleQuery.isLoading = false;
+    mocks.userSampleQuery.error = "Falha ao buscar amostra";
+    rerender(<AccountAnalysisDetail />);
+
+    expect(
+      within(screen.getByRole("dialog")).getByText("Falha ao buscar amostra"),
+    ).toBeTruthy();
+  });
+
+  it("renders title as plain text when sample_id is missing", () => {
+    loadedUserState({ sample_id: "" });
+    renderPage();
+
+    expect(
+      screen.getByRole("heading", { name: "ORIGIN-42" }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: "ORIGIN-42" }),
+    ).toBeNull();
   });
 });
