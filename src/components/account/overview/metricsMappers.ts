@@ -158,9 +158,9 @@ export const mapStepSummaryData = (
     .filter((s) => s.total_runs > 0)
     .map((s) => ({
       name: s.step,
-      min: s.min_duration / 1000,
-      avg: s.average_duration / 1000,
-      max: s.max_duration / 1000,
+      min: s.min_duration / 60000,
+      avg: s.average_duration / 60000,
+      max: s.max_duration / 60000,
     }));
 
 export const mapStepPercentileData = (
@@ -170,7 +170,7 @@ export const mapStepPercentileData = (
     .filter((s) => s.total_runs > 0)
     .map((s) => ({
       name: s.step,
-      p50: s.p50_duration / 1000,
-      p95: s.p95_duration / 1000,
-      p99: s.p99_duration / 1000,
+      p50: s.p50_duration / 60000,
+      p95: s.p95_duration / 60000,
+      p99: s.p99_duration / 60000,
     }));

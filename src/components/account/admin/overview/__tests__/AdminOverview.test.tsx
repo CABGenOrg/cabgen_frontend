@@ -83,8 +83,8 @@ vi.mock("@/i18n/getTranslateClient", () => ({
             avgDuration: "Média",
             p95Duration: "P95",
             queueWait: "Espera na fila",
-            stepDurationSummary: "Duração por Etapa — Média, Mín e Máx (s)",
-            stepDurationPercentiles: "Duração por Etapa — Percentis (s)",
+            stepDurationSummary: "Duração por Etapa — Média, Mín e Máx (min)",
+            stepDurationPercentiles: "Duração por Etapa — Percentis (min)",
             minDuration: "Mínimo",
             maxDuration: "Máximo",
             topCountries: "Principais países",
@@ -295,10 +295,10 @@ describe("AdminOverview", () => {
     expect(screen.getByText("Espera na fila")).toBeTruthy();
     expect(screen.getByText("Principais países")).toBeTruthy();
     expect(
-      screen.getByText("Duração por Etapa — Média, Mín e Máx (s)"),
+      screen.getByText("Duração por Etapa — Média, Mín e Máx (min)"),
     ).toBeTruthy();
     expect(
-      screen.getByText("Duração por Etapa — Percentis (s)"),
+      screen.getByText("Duração por Etapa — Percentis (min)"),
     ).toBeTruthy();
     expect(
       within(screen.getByTestId("step-summary-data")).getByText("fastqc"),

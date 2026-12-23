@@ -29,7 +29,7 @@ const AdminOverviewCharts = ({
   usersNetworkData,
   fmtMin,
   fmtDur,
-  fmtSec,
+  fmtStepMin,
   titles,
 }: {
   statusData: ChartDatum[];
@@ -46,7 +46,7 @@ const AdminOverviewCharts = ({
   usersNetworkData: ChartDatum[];
   fmtMin: (v: number) => string;
   fmtDur: (v: number) => string;
-  fmtSec: (v: number) => string;
+  fmtStepMin: (v: number) => string;
   titles: {
     analysesByStatus: string;
     count: string;
@@ -125,7 +125,7 @@ const AdminOverviewCharts = ({
         { key: "avg", label: titles.avgDuration, color: "#FBBF24" },
         { key: "max", label: titles.maxDuration, color: "#F87171" },
       ]}
-      valueFormatter={fmtSec}
+      valueFormatter={fmtStepMin}
     />
     <GroupedBarChartCard
       title={titles.stepDurationPercentiles}
@@ -135,7 +135,7 @@ const AdminOverviewCharts = ({
         { key: "p95", label: "P95", color: "#FBBF24" },
         { key: "p99", label: "P99", color: "#F87171" },
       ]}
-      valueFormatter={fmtSec}
+      valueFormatter={fmtStepMin}
     />
   </div>
 );

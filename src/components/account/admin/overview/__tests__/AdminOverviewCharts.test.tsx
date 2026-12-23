@@ -140,8 +140,8 @@ const titles = {
   p95Duration: "P95",
   queueWait: "Espera na fila",
   avgWait: "Espera média",
-  stepDurationSummary: "Duração por Etapa — Média, Mín e Máx (s)",
-  stepDurationPercentiles: "Duração por Etapa — Percentis (s)",
+  stepDurationSummary: "Duração por Etapa — Média, Mín e Máx (min)",
+  stepDurationPercentiles: "Duração por Etapa — Percentis (min)",
   minDuration: "Mínimo",
   maxDuration: "Máximo",
   topCountries: "Principais países",
@@ -163,8 +163,8 @@ const props = {
     { name: "Espera média", value: 1.5, fill: "#0A6354" },
     { name: "P95", value: 5, fill: "#F59E0B" },
   ],
-  stepSummaryData: [{ name: "fastqc", min: 5, avg: 15, max: 40 }],
-  stepPercentileData: [{ name: "fastqc", p50: 12, p95: 35, p99: 39 }],
+  stepSummaryData: [{ name: "fastqc", min: 0.5, avg: 2, max: 5 }],
+  stepPercentileData: [{ name: "fastqc", p50: 1.5, p95: 4, p99: 4.5 }],
   countryData: [{ name: "Brasil", value: 7, fill: "#0A6354" }],
   speciesData: [{ name: "Escherichia coli", value: 7, fill: "#0A6354" }],
   geneData: [{ name: "blaNDM-7", value: 4, fill: "#0A6354" }],
@@ -179,7 +179,7 @@ const props = {
   ],
   fmtMin: (v: number) => `~${v}`,
   fmtDur: (v: number) => `${v} min`,
-  fmtSec: (v: number) => `${v}s`,
+  fmtStepMin: (v: number) => `${v} min`,
   titles,
 };
 
@@ -204,8 +204,8 @@ describe("AdminOverviewCharts", () => {
       "Análises por tipo",
       "Duração das análises",
       "Espera na fila",
-      "Duração por Etapa — Média, Mín e Máx (s)",
-      "Duração por Etapa — Percentis (s)",
+      "Duração por Etapa — Média, Mín e Máx (min)",
+      "Duração por Etapa — Percentis (min)",
       "Principais países",
       "Espécies",
       "Genes de resistência",
@@ -266,10 +266,10 @@ describe("AdminOverviewCharts", () => {
     const [stepSummaryCard, stepPercentileCard] =
       screen.getAllByTestId("grouped-bar-card");
     expect(
-      within(stepSummaryCard).getByText("fastqc:min=5s:avg=15s:max=40s"),
+      within(stepSummaryCard).getByText("fastqc:min=0.5 min:avg=2 min:max=5 min"),
     ).toBeTruthy();
     expect(
-      within(stepPercentileCard).getByText("fastqc:p50=12s:p95=35s:p99=39s"),
+      within(stepPercentileCard).getByText("fastqc:p50=1.5 min:p95=4 min:p99=4.5 min"),
     ).toBeTruthy();
   });
 });

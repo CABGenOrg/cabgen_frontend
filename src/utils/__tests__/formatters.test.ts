@@ -6,6 +6,7 @@ import {
   formatDateInput,
   formatDuration,
   formatMinutes,
+  formatMinutesShort,
   formatMinutesLabel,
   matchOptionValue,
   sortOptionsByLabel,
@@ -118,6 +119,29 @@ describe("formatMinutes", () => {
   it("rounds to nearest minute", () => {
     expect(formatMinutes(5.4)).toBe("5");
     expect(formatMinutes(5.6)).toBe("6");
+  });
+});
+
+describe("formatMinutesShort", () => {
+  it("formats zero and tiny positive durations cleanly", () => {
+    expect(formatMinutesShort(0)).toBe("0 min");
+    expect(formatMinutesShort(0.005)).toBe("< 0.01 min");
+  });
+
+  it("formats fractional minutes below one minute", () => {
+    expect(formatMinutesShort(0.05)).toBe("0.05 min");
+    expect(formatMinutesShort(0.5)).toBe("0.5 min");
+  });
+
+  it("formats exact integers without trailing decimals", () => {
+    expect(formatMinutesShort(1)).toBe("1 min");
+    expect(formatMinutesShort(2)).toBe("2 min");
+  });
+
+  it("formats decimals rounded to two places and strips trailing zeros", () => {
+    expect(formatMinutesShort(1.5)).toBe("1.5 min");
+    expect(formatMinutesShort(2.004)).toBe("2 min");
+    expect(formatMinutesShort(3.256)).toBe("3.26 min");
   });
 });
 

@@ -42,7 +42,7 @@ import {
 import {
   formatMinutes,
   formatMinutesLabel,
-  formatSeconds,
+  formatMinutesShort,
 } from "@/utils/formatters";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
@@ -196,7 +196,7 @@ const AdminOverview = () => {
         usersNetworkData={usersNetworkData}
         fmtMin={formatMinutes}
         fmtDur={fmtDur}
-        fmtSec={formatSeconds}
+        fmtStepMin={formatMinutesShort}
         titles={{
           analysesByStatus: overviewDict.analysesByStatus,
           count: overviewDict.count,

@@ -208,12 +208,12 @@ describe("mapStepSummaryData & mapStepPercentileData", () => {
     {
       step: "fastqc",
       total_runs: 10,
-      average_duration: 12400,
-      min_duration: 3000,
-      max_duration: 35000,
-      p50_duration: 11000,
-      p95_duration: 30000,
-      p99_duration: 34000,
+      average_duration: 120000,
+      min_duration: 30000,
+      max_duration: 300000,
+      p50_duration: 90000,
+      p95_duration: 240000,
+      p99_duration: 270000,
     },
     {
       step: "unused_step",
@@ -227,16 +227,16 @@ describe("mapStepSummaryData & mapStepPercentileData", () => {
     },
   ];
 
-  it("maps summary durations and filters steps with zero runs", () => {
+  it("maps summary durations from ms to minutes and filters steps with zero runs", () => {
     expect(mapStepSummaryData(sampleStats)).toEqual([
-      { name: "fastqc", min: 3, avg: 12.4, max: 35 },
+      { name: "fastqc", min: 0.5, avg: 2, max: 5 },
     ]);
     expect(mapStepSummaryData(undefined)).toEqual([]);
   });
 
-  it("maps percentile durations and filters steps with zero runs", () => {
+  it("maps percentile durations from ms to minutes and filters steps with zero runs", () => {
     expect(mapStepPercentileData(sampleStats)).toEqual([
-      { name: "fastqc", p50: 11, p95: 30, p99: 34 },
+      { name: "fastqc", p50: 1.5, p95: 4, p99: 4.5 },
     ]);
     expect(mapStepPercentileData(undefined)).toEqual([]);
   });
