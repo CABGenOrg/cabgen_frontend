@@ -48,6 +48,12 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
   } = useAuth();
   const isAdmin = user?.user_role === "Admin";
   const isAdminSection = pathname.includes("/account/admin/");
+  const segments = pathname.split("/").filter(Boolean);
+  const accountIdx = segments.indexOf("account");
+  const rel = accountIdx >= 0 ? segments.slice(accountIdx) : segments;
+  const isAnalysisDetail = rel.length === 3 && rel[1] === "analysis";
+  const fromAdmin = searchParams.get("from") === "admin";
+  const isAdminAnalysisDetail = isAnalysisDetail && fromAdmin;
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated && !isServiceUnavailable) {
@@ -225,6 +231,11 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
             text={linkName}
             href={link}
             disabled={disabled}
+            active={
+              link === "/account/analysis" && isAdminAnalysisDetail
+                ? false
+                : undefined
+            }
           />
         ))}
         <li
@@ -245,6 +256,7 @@ const AccountShell = ({ children }: { children: React.ReactNode }) => {
             icon={<Shield size={22} />}
             text={AccountDict.sidebar.admin}
             href="/account/admin"
+            active={isAdminAnalysisDetail ? true : undefined}
           />
         )}
       </Sidebar>

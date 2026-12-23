@@ -111,6 +111,7 @@ interface SidebarItemProps {
   disabled?: boolean;
   alert?: boolean;
   indent?: boolean;
+  active?: boolean;
 }
 
 const SidebarItem: FC<SidebarItemProps> = ({
@@ -120,14 +121,16 @@ const SidebarItem: FC<SidebarItemProps> = ({
   disabled = false,
   alert = false,
   indent = false,
+  active,
 }) => {
   const pathname = usePathname();
   const ctx = useContext(SidebarContext);
   const normalizedPath = pathname.replace(localePrefixRegex, "") || "/";
-  const isActive =
+  const computedActive =
     href === "/account"
       ? normalizedPath === "/account"
       : normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+  const isActive = active ?? computedActive;
 
   return (
     <li>

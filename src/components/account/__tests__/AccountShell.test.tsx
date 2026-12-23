@@ -211,4 +211,46 @@ describe("AccountShell - breadcrumbs", () => {
     expect(within(nav).getByText("Detalhes da análise")).toBeTruthy();
     expect(within(nav).queryByText("Todas as análises")).toBeNull();
   });
+
+  it("highlights Admin instead of Análises in sidebar for admin-origin analysis detail", () => {
+    authenticate("Admin");
+    mocks.pathname = "/account/analysis/42";
+    mocks.search = "from=admin";
+    renderShell();
+    const sidebar = within(screen.getByRole("complementary"));
+    expect(
+      sidebar.getByRole("link", { name: "Admin" }).getAttribute("aria-current"),
+    ).toBe("page");
+    expect(
+      sidebar.getByRole("link", { name: "Análises" }).getAttribute("aria-current"),
+    ).toBeNull();
+  });
+
+  it("highlights Admin instead of Análises on localized admin-origin analysis detail", () => {
+    authenticate("Admin");
+    mocks.lang = "en";
+    mocks.pathname = "/en/account/analysis/42";
+    mocks.search = "from=admin";
+    renderShell();
+    const sidebar = within(screen.getByRole("complementary"));
+    expect(
+      sidebar.getByRole("link", { name: "Admin" }).getAttribute("aria-current"),
+    ).toBe("page");
+    expect(
+      sidebar.getByRole("link", { name: "Análises" }).getAttribute("aria-current"),
+    ).toBeNull();
+  });
+
+  it("highlights Análises instead of Admin when admin views own analysis detail", () => {
+    authenticate("Admin");
+    mocks.pathname = "/account/analysis/42";
+    renderShell();
+    const sidebar = within(screen.getByRole("complementary"));
+    expect(
+      sidebar.getByRole("link", { name: "Análises" }).getAttribute("aria-current"),
+    ).toBe("page");
+    expect(
+      sidebar.getByRole("link", { name: "Admin" }).getAttribute("aria-current"),
+    ).toBeNull();
+  });
 });

@@ -152,6 +152,32 @@ describe("SidebarItem", () => {
     ).toBe("page");
   });
 
+  it("respects explicit active prop override over pathname matching", () => {
+    mocks.pathname = "/account/analysis/42";
+    renderItem(
+      <>
+        <SidebarItem
+          icon={null}
+          text="Análises"
+          href="/account/analysis"
+          active={false}
+        />
+        <SidebarItem
+          icon={null}
+          text="Admin"
+          href="/account/admin"
+          active={true}
+        />
+      </>,
+    );
+    expect(
+      screen.getByRole("link", { name: "Análises" }).getAttribute("aria-current"),
+    ).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Admin" }).getAttribute("aria-current"),
+    ).toBe("page");
+  });
+
   it("shows the alert badge only when alert is set", () => {
     renderItem(
       <>
