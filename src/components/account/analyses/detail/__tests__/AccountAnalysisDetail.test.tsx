@@ -90,6 +90,7 @@ vi.mock("@/i18n/getTranslateClient", () => ({
             downloadResults: "Descarregar Resultados",
             downloading: "Baixando…",
             versions: "Versões das Ferramentas",
+            databaseVersions: "Versões dos Bancos de Dados",
             metrics: {
             coverage: "Cobertura",
             completeness: "Completude",
@@ -275,6 +276,9 @@ const makeAnalysis = (over: Record<string, unknown> = {}) =>
         "rep11a_1_repA(pB82) (IDENTITY: 100.00 COVERAGE: 100.00 DATABASE: plasmidfinder)",
       ],
       versions: [{ name: "Abricate", version: "1.0.1" }],
+      database_versions: [
+        { name: "Bakta DB", version: "6.0-full (2025-02-24)" },
+      ],
     },
     ...over,
   }) as unknown as AnalysisResponse;
@@ -382,6 +386,7 @@ describe("AccountAnalysisDetail", () => {
       screen.queryByText("Patogenicidade, Resistência e Mobilidade"),
     ).toBeNull();
     expect(screen.queryByText("Versões das Ferramentas")).toBeNull();
+    expect(screen.queryByText("Versões dos Bancos de Dados")).toBeNull();
   });
 
   it("renders virulence cards, counts and tool versions", () => {
@@ -395,6 +400,21 @@ describe("AccountAnalysisDetail", () => {
     expect(screen.getByText("fimA")).toBeTruthy();
     expect(screen.getByText("Versões das Ferramentas")).toBeTruthy();
     expect(screen.getByText("1.0.1")).toBeTruthy();
+    expect(screen.getByText("Versões dos Bancos de Dados")).toBeTruthy();
+    expect(screen.getByText("Bakta DB")).toBeTruthy();
+    expect(screen.getByText("6.0-full (2025-02-24)")).toBeTruthy();
+  });
+
+  it("hides database versions section when missing or empty", () => {
+    loadedUserState({
+      metrics: {
+        ...makeAnalysis().metrics,
+        database_versions: [],
+      },
+    });
+    renderPage();
+    expect(screen.getByText("Versões das Ferramentas")).toBeTruthy();
+    expect(screen.queryByText("Versões dos Bancos de Dados")).toBeNull();
   });
 
   it("collapses and expands all virulence cards", async () => {

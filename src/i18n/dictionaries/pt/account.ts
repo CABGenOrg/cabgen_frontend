@@ -207,6 +207,7 @@ export const account = {
           },
         },
         versions: "Versões das Ferramentas",
+        databaseVersions: "Versões dos Bancos de Dados",
       },
     },
     myAccount: {

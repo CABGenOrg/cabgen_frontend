@@ -24,6 +24,7 @@ export type AnalysisResult = {
   vfdb: string[];
   plasmid: string[];
   versions: ToolVersion[];
+  database_versions?: ToolVersion[];
 };
 
 export type AnalysisResponse = {

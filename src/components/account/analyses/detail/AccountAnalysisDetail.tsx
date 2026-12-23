@@ -87,7 +87,8 @@ const AccountAnalysisDetail = () => {
   });
   const sampleQuery = isAdmin ? adminSampleQuery : userSampleQuery;
 
-  const { genomicRows, speciesRows, versionsRows } = useMemo(() => {
+  const { genomicRows, speciesRows, versionsRows, databaseVersionsRows } =
+    useMemo(() => {
     const translateMlst = (val: string | null | undefined): string => {
       if (!val) return "—";
       if (val === "Not available for this species")
@@ -97,7 +98,12 @@ const AccountAnalysisDetail = () => {
       return val;
     };
     if (!analysis?.metrics) {
-      return { genomicRows: [], speciesRows: [], versionsRows: [] };
+      return {
+        genomicRows: [],
+        speciesRows: [],
+        versionsRows: [],
+        databaseVersionsRows: [],
+      };
     }
     const m = analysis.metrics;
     return {
@@ -163,6 +169,10 @@ const AccountAnalysisDetail = () => {
         },
       ],
       versionsRows: (m.versions ?? []).map((v) => ({
+        label: v.name,
+        value: v.version,
+      })),
+      databaseVersionsRows: (m.database_versions ?? []).map((v) => ({
         label: v.name,
         value: v.version,
       })),
@@ -361,6 +371,13 @@ const AccountAnalysisDetail = () => {
 
       {versionsRows.length > 0 && (
         <MetricsSection title={detailDict.versions} rows={versionsRows} />
+      )}
+
+      {databaseVersionsRows.length > 0 && (
+        <MetricsSection
+          title={detailDict.databaseVersions}
+          rows={databaseVersionsRows}
+        />
       )}
 
       {sampleModalOpen &&
