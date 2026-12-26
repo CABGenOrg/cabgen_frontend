@@ -13,14 +13,24 @@ export const extractOrigin = (rawUrl: string | undefined): string | null => {
   }
 };
 
-export const buildCspHeader = (): string => {
+export const generateCspNonce = (): string => {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Buffer.from(bytes).toString("base64");
+};
+
+export const buildCspHeader = (nonce?: string): string => {
   const isProd = process.env.NODE_ENV === "production";
   const apiOrigin = extractOrigin(getServerApiUrl());
   const microreactOrigin = extractOrigin(process.env.MICROREACT_URL);
 
-  const scriptSrc = isProd
-    ? "script-src 'self' 'unsafe-inline'"
-    : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
+  const scriptSrc = nonce
+    ? isProd
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`
+    : isProd
+      ? "script-src 'self'"
+      : "script-src 'self' 'unsafe-eval'";
 
   const connectSources = ["'self'"];
   if (apiOrigin) connectSources.push(apiOrigin);

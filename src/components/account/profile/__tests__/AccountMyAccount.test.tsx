@@ -21,7 +21,6 @@ const mocks = vi.hoisted(() => ({
   update: vi.fn(),
   updateState: { isLoading: false, error: null as unknown },
   replace: vi.fn(),
-  setLocaleCookie: vi.fn(),
   toast: vi.fn(),
 }));
 
@@ -66,10 +65,6 @@ vi.mock("@/i18n/getTranslateClient", () => ({
       },
     },
   }),
-}));
-
-vi.mock("@/utils/cookies", () => ({
-  setLocaleCookie: mocks.setLocaleCookie,
 }));
 
 vi.mock("@/hooks/use-toast", () => ({
@@ -137,7 +132,6 @@ describe("AccountMyAccount", () => {
     mocks.updateState.isLoading = false;
     mocks.updateState.error = null;
     mocks.replace.mockClear();
-    mocks.setLocaleCookie.mockClear();
     mocks.toast.mockClear();
   });
 
@@ -216,10 +210,9 @@ describe("AccountMyAccount", () => {
       });
     });
     expect(mocks.replace).not.toHaveBeenCalled();
-    expect(mocks.setLocaleCookie).not.toHaveBeenCalled();
   });
 
-  it("sets locale cookie and routes with prefix on language change", async () => {
+  it("routes with prefix on language change", async () => {
     const user = userEvent.setup();
     render(<AccountMyAccount />);
 
@@ -231,12 +224,11 @@ describe("AccountMyAccount", () => {
     await waitFor(() => {
       expect(mocks.update).toHaveBeenCalledWith({ language: "en" });
     });
-    expect(mocks.setLocaleCookie).toHaveBeenCalledWith("en");
     expect(mocks.replace).toHaveBeenCalledWith("/en/account/my-account");
     expect(mocks.toast).not.toHaveBeenCalled();
   });
 
-  it("routes without prefix when switching back to default locale", async () => {
+  it("routes with default locale prefix so middleware updates the HttpOnly cookie", async () => {
     mocks.lang = "en";
     mocks.profile = { ...baseProfile, language: "en" };
     const user = userEvent.setup();
@@ -248,9 +240,8 @@ describe("AccountMyAccount", () => {
     await user.click(screen.getByText("Salvar"));
 
     await waitFor(() => {
-      expect(mocks.replace).toHaveBeenCalledWith("/account/my-account");
+      expect(mocks.replace).toHaveBeenCalledWith("/pt/account/my-account");
     });
-    expect(mocks.setLocaleCookie).toHaveBeenCalledWith("pt");
     expect(mocks.toast).not.toHaveBeenCalled();
   });
 

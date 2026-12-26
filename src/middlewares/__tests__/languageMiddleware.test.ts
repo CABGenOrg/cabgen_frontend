@@ -26,6 +26,7 @@ describe("languageMiddleware", () => {
     expect(response?.headers.get("location")).toBeNull();
     expect(response?.headers.get("x-locale")).toBe("pt");
     expect(cookiesOf(response).get("NEXT_LOCALE")?.value).toBe("pt");
+    expect(cookiesOf(response).get("NEXT_LOCALE")?.httpOnly).toBe(true);
   });
 
   it("redirects to the negotiated non-default locale", async () => {
@@ -78,6 +79,7 @@ describe("languageMiddleware", () => {
 
     expect(response?.headers.get("location")).toBe("http://localhost:3000/");
     expect(cookiesOf(response).get("NEXT_LOCALE")?.value).toBe("pt");
+    expect(cookiesOf(response).get("NEXT_LOCALE")?.httpOnly).toBe(true);
     expect(response?.headers.get("Cache-Control")).toBe("private, no-store");
   });
 
@@ -100,6 +102,7 @@ describe("languageMiddleware", () => {
     expect(next).not.toHaveBeenCalled();
     expect(response?.headers.get("x-locale")).toBe("es");
     expect(cookiesOf(response).get("NEXT_LOCALE")?.value).toBe("es");
+    expect(cookiesOf(response).get("NEXT_LOCALE")?.httpOnly).toBe(true);
     expect(
       response?.headers.get("x-middleware-request-cookie"),
     ).toContain("NEXT_LOCALE=es");

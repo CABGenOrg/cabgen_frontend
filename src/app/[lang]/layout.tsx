@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import localFont from "next/font/local";
 import Menu from "@/components/layout/Menu";
 import Footer from "@/components/layout/Footer";
@@ -67,6 +68,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   };
 }
 
+export const dynamicParams = false;
+
 export const generateStaticParams = async () => {
   return i18n.locales.map((locale) => ({ lang: locale }));
 };
@@ -80,7 +83,11 @@ const RootLayout = async ({
 }>) => {
   const initialUser = await getServerUser();
   const { apiUrl, officialUrl, warningKey } = getPublicRuntimeConfig();
-  const { lang } = (await params) as { lang: Locale };
+  const { lang } = await params;
+  if (!i18n.locales.includes(lang as Locale)) {
+    notFound();
+  }
+  const validLang = lang as Locale;
   const cookieStore = await cookies();
   const rawTheme = cookieStore.get("CABGEN_THEME")?.value;
   const ssrTheme =
@@ -88,7 +95,7 @@ const RootLayout = async ({
 
   return (
     <html
-      lang={lang}
+      lang={validLang}
       className={ssrTheme}
       style={ssrTheme ? { colorScheme: ssrTheme } : undefined}
       suppressHydrationWarning
@@ -104,13 +111,13 @@ const RootLayout = async ({
         <TooltipProvider delayDuration={200}>
         <StoreProvider apiUrl={apiUrl}>
           <AuthProvider initialUser={initialUser}>
-            <LanguageProvider lang={lang}>
-              <Menu lang={lang} />
+            <LanguageProvider lang={validLang}>
+              <Menu lang={validLang} />
               <WarningBanner officialUrl={officialUrl} warningKey={warningKey} />
               <main className="flex-1 flex flex-col">
                 {children}
               </main>
-              <Footer lang={lang} />
+              <Footer lang={validLang} />
               <Toaster />
             </LanguageProvider>
           </AuthProvider>

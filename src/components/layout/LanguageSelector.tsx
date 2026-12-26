@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/select";
 import { usePathname, useParams, useRouter } from "next/navigation";
 import { i18n, Locale } from "@/i18n/i18n.config";
-import { setLocaleCookie } from "@/utils/cookies";
 
 const LanguageSelector = () => {
   const { lang } = useParams();
@@ -25,9 +24,7 @@ const LanguageSelector = () => {
     const search =
       typeof window !== "undefined" ? window.location.search : "";
     if (!pathName) {
-      return newLocale === i18n.defaultLocale
-        ? `/${search}`
-        : `/${newLocale}${search}`;
+      return `/${newLocale}${search}`;
     }
 
     const segments = pathName.split("/");
@@ -40,16 +37,12 @@ const LanguageSelector = () => {
 
     const rest = pathWithoutLocale.join("/");
 
-    if (newLocale === i18n.defaultLocale) {
-      return `/${rest}${search}`;
-    }
     return `/${newLocale}${rest ? `/${rest}` : ""}${search}`;
   };
 
   const changeLanguageURL = (newLanguage: Locale) => {
     if (newLanguage === currentLocale) return;
     const url = redirectedPathName(newLanguage);
-    setLocaleCookie(newLanguage);
     router.replace(url);
   };
 

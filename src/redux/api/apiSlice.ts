@@ -25,7 +25,7 @@ const createRawBaseQuery = (apiUrl: string) =>
           locale as (typeof i18n.locales)[number],
         )
           ? locale
-          : document.cookie.match(/NEXT_LOCALE=([^;]+)/)?.[1];
+          : document.documentElement.lang;
         if (
           validLocale &&
           i18n.locales.includes(validLocale as (typeof i18n.locales)[number])

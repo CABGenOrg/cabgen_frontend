@@ -27,8 +27,6 @@ import { emptyToNull } from "@/utils/zodHelpers";
 import { getChangedFields } from "@/utils/getChangedFields";
 import { sortOptionsByLabel } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
-import { setLocaleCookie } from "@/utils/cookies";
-import { i18n } from "@/i18n/i18n.config";
 
 const AccountMyAccount = () => {
   const lang = useLanguage();
@@ -96,12 +94,7 @@ const AccountMyAccount = () => {
       await updateProfile(changed as Record<string, string | null>).unwrap();
       const newLang = data.language;
       if (newLang && newLang !== lang) {
-        setLocaleCookie(newLang);
-        router.replace(
-          newLang === i18n.defaultLocale
-            ? "/account/my-account"
-            : `/${newLang}/account/my-account`,
-        );
+        router.replace(`/${newLang}/account/my-account`);
         return;
       }
       toast({ description: dict.saveSuccess });

@@ -78,15 +78,15 @@ describe("apiSlice baseQueryWithReauth", () => {
     expect(requests()[0].headers.get("Accept-Language")).toBe("pt");
   });
 
-  it("falls back to the NEXT_LOCALE cookie when the URL has no valid locale", async () => {
-    document.cookie = "NEXT_LOCALE=es";
+  it("falls back to document.documentElement.lang when the URL has no valid locale", async () => {
+    document.documentElement.lang = "es";
     fetchMock.mockResolvedValue(jsonResponse(200, { ok: true }));
 
     const { store, api } = makeStore();
     await store.dispatch(api.endpoints.ping.initiate());
 
     expect(requests()[0].headers.get("Accept-Language")).toBe("es");
-    document.cookie = "NEXT_LOCALE=; Max-Age=0";
+    document.documentElement.lang = "";
   });
 
   it("on 403 refreshes the token and retries the original request", async () => {

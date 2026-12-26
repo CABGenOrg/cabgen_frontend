@@ -8,7 +8,7 @@ const chain = (functions: MiddlewareFactory[], index = 0): NextMiddleware => {
     const next = chain(functions, index + 1);
     return current(next);
   }
-  return () => NextResponse.next();
+  return (request) => NextResponse.next({ request: { headers: request.headers } });
 };
 
 export default chain;
