@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { i18n } from "@/i18n/i18n.config";
 import { getPublicRuntimeConfig } from "@/lib/runtimeConfig";
 
+export const dynamic = "force-dynamic";
+
 const PUBLIC_ROUTES = [
   "",
   "/about",

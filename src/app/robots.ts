@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getPublicRuntimeConfig } from "@/lib/runtimeConfig";
 
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getPublicRuntimeConfig().officialUrl.replace(/\/+$/, "");
 
