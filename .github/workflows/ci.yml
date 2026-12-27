@@ -1,5 +1,11 @@
 name: CI - Test & Build
 
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
 on:
   push:
     branches: [main]
