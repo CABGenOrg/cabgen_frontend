@@ -20,12 +20,12 @@ const mocks = vi.hoisted(() => ({
   },
   update: vi.fn(),
   updateState: { isLoading: false, error: null as unknown },
-  replace: vi.fn(),
+  switchLocale: vi.fn(),
   toast: vi.fn(),
 }));
 
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: mocks.replace }),
+vi.mock("@/utils/localeNavigation", () => ({
+  switchLocale: mocks.switchLocale,
 }));
 
 vi.mock("@/providers/LanguageContext", () => ({
@@ -131,7 +131,7 @@ describe("AccountMyAccount", () => {
     }));
     mocks.updateState.isLoading = false;
     mocks.updateState.error = null;
-    mocks.replace.mockClear();
+    mocks.switchLocale.mockReset();
     mocks.toast.mockClear();
   });
 
@@ -209,10 +209,10 @@ describe("AccountMyAccount", () => {
         description: "Perfil salvo com sucesso",
       });
     });
-    expect(mocks.replace).not.toHaveBeenCalled();
+    expect(mocks.switchLocale).not.toHaveBeenCalled();
   });
 
-  it("routes with prefix on language change", async () => {
+  it("switches locale and routes with prefix on language change", async () => {
     const user = userEvent.setup();
     render(<AccountMyAccount />);
 
@@ -224,11 +224,14 @@ describe("AccountMyAccount", () => {
     await waitFor(() => {
       expect(mocks.update).toHaveBeenCalledWith({ language: "en" });
     });
-    expect(mocks.replace).toHaveBeenCalledWith("/en/account/my-account");
+    expect(mocks.switchLocale).toHaveBeenCalledWith(
+      "en",
+      "/en/account/my-account",
+    );
     expect(mocks.toast).not.toHaveBeenCalled();
   });
 
-  it("routes with default locale prefix so middleware updates the HttpOnly cookie", async () => {
+  it("switches locale and routes cleanly without prefix for default locale", async () => {
     mocks.lang = "en";
     mocks.profile = { ...baseProfile, language: "en" };
     const user = userEvent.setup();
@@ -240,7 +243,10 @@ describe("AccountMyAccount", () => {
     await user.click(screen.getByText("Salvar"));
 
     await waitFor(() => {
-      expect(mocks.replace).toHaveBeenCalledWith("/pt/account/my-account");
+      expect(mocks.switchLocale).toHaveBeenCalledWith(
+        "pt",
+        "/account/my-account",
+      );
     });
     expect(mocks.toast).not.toHaveBeenCalled();
   });
