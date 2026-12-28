@@ -27,7 +27,6 @@ import { getChangedFields } from "@/utils/getChangedFields";
 import { sortOptionsByLabel } from "@/utils/formatters";
 import { formatApiError } from "@/utils/formatApiError";
 import { switchLocale } from "@/utils/localeNavigation";
-import { i18n, type Locale } from "@/i18n/i18n.config";
 
 const AccountMyAccount = () => {
   const lang = useLanguage();
@@ -94,11 +93,7 @@ const AccountMyAccount = () => {
       await updateProfile(changed as Record<string, string | null>).unwrap();
       const newLang = data.language;
       if (newLang && newLang !== lang) {
-        const targetUrl =
-          newLang === i18n.defaultLocale
-            ? "/account/my-account"
-            : `/${newLang}/account/my-account`;
-        await switchLocale(newLang as Locale, targetUrl);
+        switchLocale(`/${newLang}/account/my-account`);
         return;
       }
       toast({ description: dict.saveSuccess });

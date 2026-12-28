@@ -224,14 +224,11 @@ describe("AccountMyAccount", () => {
     await waitFor(() => {
       expect(mocks.update).toHaveBeenCalledWith({ language: "en" });
     });
-    expect(mocks.switchLocale).toHaveBeenCalledWith(
-      "en",
-      "/en/account/my-account",
-    );
+    expect(mocks.switchLocale).toHaveBeenCalledWith("/en/account/my-account");
     expect(mocks.toast).not.toHaveBeenCalled();
   });
 
-  it("switches locale and routes cleanly without prefix for default locale", async () => {
+  it("switches locale and routes with default locale prefix so middleware updates the HttpOnly cookie", async () => {
     mocks.lang = "en";
     mocks.profile = { ...baseProfile, language: "en" };
     const user = userEvent.setup();
@@ -243,10 +240,7 @@ describe("AccountMyAccount", () => {
     await user.click(screen.getByText("Salvar"));
 
     await waitFor(() => {
-      expect(mocks.switchLocale).toHaveBeenCalledWith(
-        "pt",
-        "/account/my-account",
-      );
+      expect(mocks.switchLocale).toHaveBeenCalledWith("/pt/account/my-account");
     });
     expect(mocks.toast).not.toHaveBeenCalled();
   });

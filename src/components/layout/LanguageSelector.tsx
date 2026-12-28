@@ -24,9 +24,7 @@ const LanguageSelector = () => {
     const search =
       typeof window !== "undefined" ? window.location.search : "";
     if (!pathName) {
-      return newLocale === i18n.defaultLocale
-        ? `/${search}`
-        : `/${newLocale}${search}`;
+      return `/${newLocale}${search}`;
     }
 
     const segments = pathName.split("/");
@@ -39,16 +37,13 @@ const LanguageSelector = () => {
 
     const rest = pathWithoutLocale.join("/");
 
-    if (newLocale === i18n.defaultLocale) {
-      return `/${rest}${search}`;
-    }
     return `/${newLocale}${rest ? `/${rest}` : ""}${search}`;
   };
 
   const changeLanguageURL = (newLanguage: Locale) => {
     if (newLanguage === currentLocale) return;
     const url = redirectedPathName(newLanguage);
-    void switchLocale(newLanguage, url);
+    switchLocale(url);
   };
 
   const languages = [
