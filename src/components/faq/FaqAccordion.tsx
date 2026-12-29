@@ -20,6 +20,8 @@ interface FaqAccordionProps {
   sections: FaqSection[];
   searchPlaceholder?: string;
   noResults?: string;
+  resultsCount?: string;
+  resultsCountSg?: string;
 }
 
 const normalizeText = (value: string): string =>
@@ -55,23 +57,32 @@ const FaqAccordion = ({
   sections,
   searchPlaceholder = "Search...",
   noResults = "No results found.",
+  resultsCount = "{count} results",
+  resultsCountSg = "{count} result",
 }: FaqAccordionProps) => {
   const [query, setQuery] = useState("");
+  const normalizedQuery = normalizeText(query.trim());
 
   const filteredSections = useMemo(() => {
-    const normalized = normalizeText(query.trim());
-    if (!normalized) return sections;
+    if (!normalizedQuery) return sections;
     return sections
       .map((section) => ({
         ...section,
         items: section.items.filter(
           (item) =>
-            normalizeText(item.question).includes(normalized) ||
-            normalizeText(item.answer).includes(normalized),
+            normalizeText(item.question).includes(normalizedQuery) ||
+            normalizeText(item.answer).includes(normalizedQuery),
         ),
       }))
       .filter((section) => section.items.length > 0);
-  }, [sections, query]);
+  }, [sections, normalizedQuery]);
+
+  const totalMatches = useMemo(
+    () => filteredSections.reduce((sum, s) => sum + s.items.length, 0),
+    [filteredSections],
+  );
+  const showCount = Boolean(normalizedQuery) && totalMatches > 0;
+  const autoExpand = showCount && totalMatches <= 5;
 
   return (
     <div className="w-full max-w-3xl mx-auto">
@@ -82,7 +93,7 @@ const FaqAccordion = ({
         </p>
       )}
 
-      <div className="relative mb-10">
+      <div className={`relative ${showCount ? "mb-3" : "mb-10"}`}>
         <Search
           size={18}
           aria-hidden="true"
@@ -108,6 +119,15 @@ const FaqAccordion = ({
         )}
       </div>
 
+      {showCount && (
+        <p className="text-sm text-muted-foreground mb-6" aria-live="polite">
+          {(totalMatches === 1 ? resultsCountSg : resultsCount).replace(
+            "{count}",
+            String(totalMatches),
+          )}
+        </p>
+      )}
+
       {filteredSections.length === 0 ? (
         <p className="text-center text-muted-foreground py-8">{noResults}</p>
       ) : (
@@ -121,7 +141,8 @@ const FaqAccordion = ({
               <div className="space-y-2">
                 {section.items.map((item) => (
                   <details
-                    key={item.question}
+                    key={`${item.question}-${autoExpand ? "open" : "closed"}`}
+                    open={autoExpand || undefined}
                     className="group rounded-lg border border-border bg-card open:bg-muted/50 transition-colors"
                   >
                     <summary className="flex items-center justify-between gap-2 px-4 py-3 text-left cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabgen-200 [&::marker]:hidden [&::-webkit-details-marker]:hidden">

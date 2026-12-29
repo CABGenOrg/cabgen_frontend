@@ -4,6 +4,8 @@ export const legal = {
     subtitle: "Preguntas Frecuentes",
     searchPlaceholder: "Buscar pregunta o tema...",
     noResults: "No se encontraron preguntas.",
+    resultsCount: "{count} preguntas encontradas",
+    resultsCountSg: "{count} pregunta encontrada",
     sections: [
       {
         heading: "Sobre la plataforma",

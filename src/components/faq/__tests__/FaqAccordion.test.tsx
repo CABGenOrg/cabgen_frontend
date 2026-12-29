@@ -59,21 +59,63 @@ describe("FaqAccordion", () => {
         sections={sections}
         searchPlaceholder="Buscar..."
         noResults="Nenhuma pergunta encontrada."
+        resultsCount="{count} perguntas encontradas"
+        resultsCountSg="{count} pergunta encontrada"
       />,
     );
 
     const input = screen.getByRole("searchbox", { name: "Buscar..." });
     await user.type(input, "analise");
 
+    expect(screen.getByText("1 pergunta encontrada")).toBeTruthy();
     expect(screen.getByText("Qual o limite de upload?")).toBeTruthy();
     expect(screen.queryByText("Como citar o CABGen?")).toBeNull();
+    expect(
+      screen.getByText("Qual o limite de upload?").closest("details"),
+    ).toHaveAttribute("open");
 
     await user.clear(input);
     await user.type(input, "inexistente");
     expect(screen.getByText("Nenhuma pergunta encontrada.")).toBeTruthy();
+    expect(screen.queryByText(/encontrada$/)).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Clear search" }));
     expect(screen.getByText("Como citar o CABGen?")).toBeTruthy();
     expect(screen.getByText("Qual o limite de upload?")).toBeTruthy();
+    expect(
+      screen.getByText("Qual o limite de upload?").closest("details"),
+    ).not.toHaveAttribute("open");
+  });
+
+  it("shows plural count and does not auto-expand when more than 5 items match", async () => {
+    const user = userEvent.setup();
+    const manySections: FaqSection[] = [
+      {
+        heading: "Muitas",
+        items: Array.from({ length: 6 }, (_, i) => ({
+          question: `Pergunta cabgen ${i + 1}`,
+          answer: `Resposta ${i + 1}`,
+        })),
+      },
+    ];
+    render(
+      <FaqAccordion
+        title="FAQ"
+        sections={manySections}
+        searchPlaceholder="Buscar..."
+        resultsCount="{count} perguntas encontradas"
+        resultsCountSg="{count} pergunta encontrada"
+      />,
+    );
+
+    await user.type(
+      screen.getByRole("searchbox", { name: "Buscar..." }),
+      "cabgen",
+    );
+
+    expect(screen.getByText("6 perguntas encontradas")).toBeTruthy();
+    expect(
+      screen.getByText("Pergunta cabgen 1").closest("details"),
+    ).not.toHaveAttribute("open");
   });
 });

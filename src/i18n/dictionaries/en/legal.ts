@@ -4,6 +4,8 @@ export const legal = {
     subtitle: "Frequently Asked Questions",
     searchPlaceholder: "Search question or topic...",
     noResults: "No matching questions found.",
+    resultsCount: "{count} matching questions",
+    resultsCountSg: "{count} matching question",
     sections: [
       {
         heading: "About the platform",
