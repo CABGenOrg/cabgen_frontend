@@ -39,10 +39,9 @@ export const legal = {
               "For K. pneumoniae, P. aeruginosa, A. baumannii and E. cloacae subsp. cloacae. Results are divided between genes related to polymyxin resistance and other classes of antimicrobials.",
           },
           {
-            question:
-              "Why is information about the tool versions used in each analysis important?",
+            question: "How do I cite CABGen in scientific publications?",
             answer:
-              "Bioinformatics tools undergo updates and improvements that can modify their algorithms, parameters and analysis methods. In addition, the databases used are also periodically updated. Therefore, the same set of reads can produce different results depending on the versions of the tools and databases used. Recording this information is essential to ensure traceability, reproducibility and comparability of results.",
+              "When using CABGen in articles, reports or scientific works, cite the official publication using the DOI:\nhttps://doi.org/10.3389/fmicb.2022.893474 (Frontiers in Microbiology, 2022).",
           },
         ],
       },
@@ -64,6 +63,22 @@ export const legal = {
             answer:
               "On the login screen, click “Forgot your password?”, below the Continue button.\n1. Enter the email associated with your account.\n2. Click Send Reset Link.\n3. Open the received email and use the link to create a new password.\nIf the email does not arrive, check your spam folder and confirm that the address entered is the same one registered. If the problem persists, contact the team using the email icon at the top of the site.",
           },
+          {
+            question:
+              "How do I update my profile data, password, email or default language?",
+            answer:
+              "In the account sidebar:\n- My Account: update your registration details (name, username, country, institution, position, interest) and your preferred language for receiving emails from the platform.\n- Security: change your password (minimum of 8 characters) or request an email address update — the new email only takes effect after confirming the link sent to it.",
+          },
+          {
+            question: "Can I delete my account?",
+            answer:
+              "Yes. Under Security, use the Delete Account option. If you belong to the Genomic Network, you must contact the administrative team before deletion to ensure surveillance data are preserved.",
+          },
+          {
+            question: "How do I contact support or track a request?",
+            answer:
+              "Click the email icon at the top of the site to open the Contact form and send your question or report. After submitting, you will receive an email with a unique link to track the ticket and reply directly to the team.",
+          },
         ],
       },
       {
@@ -83,7 +98,7 @@ export const legal = {
             question:
               "What does the question “Do you want to include this sample in the genomic network?” mean?",
             answer:
-              "Select Yes if:\n- the sample is part of the National Network for Genomic Surveillance of Multidrug-Resistant Bacteria in Brazil; and/or\n- you want the sample to appear on the site dashboard.\nSamples included in the network are shown in the monthly surveillance dashboard and contribute to monitoring antimicrobial resistance in Brazil. Select No if you do not want the sample to be included.",
+              "Select Yes if:\n- the sample is part of the National Network for Genomic Surveillance of Multidrug-Resistant Bacteria in Brazil; and/or\n- you want the sample to appear on the site dashboard.\nSamples included in the network contribute to monitoring antimicrobial resistance in Brazil on the monthly surveillance dashboard, but remain private: nobody can download your sequencing files (FASTQ/FASTA) or access your full sample data. The origin code and identifying information (patient data, user, laboratory and health service) are not shown — only anonymized surveillance data (internal ID, species, MLST, plasmids, resistance genes, state, sample source and year) are displayed. Select No if you do not want the sample to be included.",
           },
           {
             question: "Can I register several samples at once?",
@@ -116,6 +131,17 @@ export const legal = {
             answer:
               "No. Send either the paired reads (R1 and R2) or the FASTA with the contigs.",
           },
+          {
+            question:
+              "Can I replace sequencing files already uploaded for a sample?",
+            answer:
+              "Yes. Locate the sample in Samples, click the upload icon in the Actions column again, and upload the new files.",
+          },
+          {
+            question: "Is there a file size limit for FASTQ or FASTA uploads?",
+            answer:
+              "Yes. The total upload limit per request is 10 GB (10,240 MB). In practice, this allows roughly up to 5 GB per .fastq.gz file when uploading paired reads (R1 and R2 together), or up to 10 GB for a single .fasta file.",
+          },
         ],
       },
       {
@@ -135,12 +161,23 @@ export const legal = {
           {
             question: "Can I analyze several samples at the same time?",
             answer:
-              "Yes. You can create several analyses, one for each sample, and they will go to the processing queue.",
+              "Yes. In Analyses, when clicking + New Analysis, you can create individual or batch analyses (selecting several samples at once). All of them enter the processing queue automatically.",
           },
           {
             question: "How do I track progress?",
             answer:
               "In the Analyses section, the Status column shows the progress. When the analysis is finished, it will show Done. After the analyses are completed, we will send an email informing that the analysis was completed. The status values are: Pending, Running, Failed and Done.",
+          },
+          {
+            question:
+              "How do I see which pipeline step is currently running?",
+            answer:
+              "Whenever at least one analysis has the Running status, the Step column automatically appears in the Analyses table showing the current pipeline step. The table also refreshes statuses automatically without needing to reload the page.",
+          },
+          {
+            question: "What should I do if an analysis shows “Failed”?",
+            answer:
+              "Open the analysis details to check the error message shown at the top. Verify that the uploaded files are intact and in the expected format (for FASTQ reads, you can run a Quality/FastQC analysis first). If the error persists, contact support using the email icon at the top of the site and include the sample code.",
           },
           {
             question: "How does species identification work?",
@@ -160,12 +197,35 @@ export const legal = {
           {
             question: "How do I view the results?",
             answer:
-              "In Analyses, when the status is Done, click the eye icon in the Actions column. The page with all the sample results will open.",
+              "In Analyses, when the status is Done, click the sample name or the eye icon in the Actions column to open the full results page. On the results page, clicking the sample name in the header opens a modal with its complete metadata.",
           },
           {
             question: "What appears on the results page?",
             answer:
-              "- FastQC: links to the read quality reports (FastQC 1 and FastQC 2).\n- Genomic: completeness, N50, genome size, coverage and contamination.\n- Species: identified species, secondary species and MLST.\n- Virulence and resistance: acquired resistance genes, mutations associated with polymyxin, other mutations, plasmids and virulence factors.",
+              "- FastQC: links to the read quality reports (FastQC 1 and FastQC 2).\n- Genomic: completeness, N50, genome size, contigs, coverage and contamination.\n- Species: identified species, secondary species and MLST.\n- Virulence and resistance: acquired resistance genes, mutations associated with polymyxin, other mutations, plasmids and virulence factors.\n- Tool Versions: programs executed in the pipeline and their respective versions.\n- Database Versions: databases used in that run and their respective versions.",
+          },
+          {
+            question:
+              "Where can I see the tool and database versions used in an analysis?",
+            answer:
+              "At the bottom of each analysis results page, the Tool Versions and Database Versions sections list the exact versions used in that execution — essential to ensure traceability and reproducibility of results.",
+          },
+          {
+            question: "How do I download the full analysis results (ZIP)?",
+            answer:
+              "On the details page of an analysis with status Done, click Download Results (top right) to download the .zip archive containing all generated files.",
+          },
+          {
+            question:
+              "How do I export results from multiple analyses as a table (TSV)?",
+            answer:
+              "In the Analyses table, check the boxes next to completed (Done) analyses (up to 50 at a time) and click Download TSV. Quality (FastQC) analyses only generate HTML/ZIP reports and cannot be selected for TSV export.",
+          },
+          {
+            question:
+              "How do I use the acquired resistance filters and alerts (Carbapenemase, ESBL and allele confidence)?",
+            answer:
+              "Inside the Acquired Resistance card, the platform automatically highlights clinical alerts (such as Carbapenemase and ESBL), summarizes detected genes and affected classes, and lets you switch between By Class and Table views. You can also search by gene or antimicrobial and filter by allele confidence (All, 100% or < 100%).",
           },
         ],
       },

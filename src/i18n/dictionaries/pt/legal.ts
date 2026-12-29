@@ -39,10 +39,9 @@ export const legal = {
               "Para K. pneumoniae, P. aeruginosa, A. baumannii e E. cloacae subsp. cloacae. Os resultados são divididos entre genes relacionados à resistência à polimixina e a outras classes de antimicrobianos.",
           },
           {
-            question:
-              "Por que é importante a informação sobre a versão das ferramentas utilizadas em cada análise?",
+            question: "Como citar o CABGen em publicações científicas?",
             answer:
-              "As ferramentas de bioinformática passam por atualizações e melhorias que podem modificar seus algoritmos, parâmetros e métodos de análise. Além disso, os bancos de dados utilizados também são periodicamente atualizados. Dessa forma, um mesmo conjunto de reads pode produzir resultados diferentes dependendo das versões das ferramentas e dos bancos de dados utilizados. O registro dessas informações é fundamental para garantir a rastreabilidade, a reprodutibilidade e a comparabilidade dos resultados.",
+              "Ao utilizar o CABGen em artigos, relatórios ou trabalhos científicos, cite a publicação oficial da plataforma por meio do DOI:\nhttps://doi.org/10.3389/fmicb.2022.893474 (Frontiers in Microbiology, 2022).",
           },
         ],
       },
@@ -64,6 +63,23 @@ export const legal = {
             answer:
               "Na tela de login, clique em “Esqueceu sua senha?”, abaixo do botão Continuar.\n1. Digite o e-mail associado à sua conta.\n2. Clique em Enviar Link de Redefinição.\n3. Abra o e-mail recebido e use o link para criar uma nova senha.\nSe o e-mail não chegar, verifique a caixa de spam e confirme que o endereço digitado é o mesmo do cadastro. Se o problema continuar, entre em contato com a equipe pelo ícone de e-mail no topo do site.",
           },
+          {
+            question:
+              "Como altero meus dados, senha, e-mail ou idioma padrão?",
+            answer:
+              "No menu lateral da sua conta:\n- Minha Conta: atualize seus dados cadastrais (nome, usuário, país, instituição, cargo, interesse) e o idioma preferido para receber os e-mails da plataforma.\n- Segurança: altere sua senha (mínimo de 8 caracteres) ou solicite a troca do endereço de e-mail — a alteração de e-mail só é efetivada após confirmar o link enviado para o novo endereço.",
+          },
+          {
+            question: "Posso excluir minha conta?",
+            answer:
+              "Sim. Em Segurança, utilize a opção Excluir Conta. Caso você faça parte da Rede Genômica, será necessário entrar em contato com a equipe administradora antes da exclusão para garantir a preservação dos dados de vigilância.",
+          },
+          {
+            question:
+              "Como entro em contato com o suporte ou acompanho uma solicitação?",
+            answer:
+              "Clique no ícone de e-mail no topo do site para acessar o formulário de Contato e envie sua dúvida ou relato. Após o envio, você receberá por e-mail um link exclusivo para acompanhar o ticket e responder diretamente à equipe.",
+          },
         ],
       },
       {
@@ -77,18 +93,18 @@ export const legal = {
           {
             question: "Quais metadados preciso informar?",
             answer:
-              "Os campos do formulário são:\n- Obrigatórios: Origin Code, Collection Date, Run Date, Origin, Sample Source, Microorganism, Sequencer, Laboratory, Health Service, City, Country, Run Number e a pergunta sobre a rede genômica.\n- Opcionais: Gender (Patient) e Date of Birth (Patient).",
+              "Os campos do formulário são:\n- Obrigatórios: Código de Origem, Data de Coleta, Data da Corrida, Origem, Fonte da Amostra, Microrganismo, Sequenciador, Laboratório, Serviço de Saúde, Cidade, País, Número da Corrida e a pergunta sobre a rede genômica.\n- Opcionais: Gênero (Paciente) e Data de Nascimento (Paciente).",
           },
           {
             question:
               "O que significa a pergunta “Deseja incluir essa amostra na rede genômica?”",
             answer:
-              "Marque Sim se:\n- a amostra faz parte da Rede Nacional de Vigilância Genômica de Bactérias Multirresistentes no Brasil; e/ou\n- você deseja que a amostra apareça no dashboard do site.\nAs amostras incluídas na rede são apresentadas no dashboard de vigilância mensal e contribuem para o monitoramento da resistência antimicrobiana no Brasil. Marque Não se não quiser que a amostra seja incluída.",
+              "Marque Sim se:\n- a amostra faz parte da Rede Nacional de Vigilância Genômica de Bactérias Multirresistentes no Brasil; e/ou\n- você deseja que a amostra apareça no dashboard do site.\nAs amostras incluídas na rede contribuem para o monitoramento da resistência antimicrobiana no Brasil no dashboard de vigilância mensal, mas permanecem privadas: ninguém pode baixar seus arquivos de sequenciamento (FASTQ/FASTA) nem acessar seus dados completos. O código de origem e informações identificáveis (dados do paciente, usuário, laboratório e serviço de saúde) não aparecem — são exibidos apenas dados anonimizados de vigilância (ID interno, espécie, MLST, plasmídeos, genes de resistência, estado, material e ano). Marque Não se não quiser que a amostra seja incluída.",
           },
           {
             question: "Posso cadastrar várias amostras de uma vez?",
             answer:
-              "Sim, usando a planilha modelo:\n1. Em Amostras, clique em Baixar template.\n2. Preencha a planilha com os metadados de cada amostra, uma por linha. As colunas com asterisco vermelho (*) são obrigatórias.\n3. Salve o arquivo.\n4. Volte a Amostras, clique em Enviar tabela e selecione a planilha.\nTodas as amostras da planilha aparecerão na seção Samples. Depois, basta enviar as reads ou fasta das amostras.",
+              "Sim, usando a planilha modelo:\n1. Em Amostras, clique em Baixar template.\n2. Preencha a planilha com os metadados de cada amostra, uma por linha. As colunas com asterisco vermelho (*) são obrigatórias.\n3. Salve o arquivo.\n4. Volte a Amostras, clique em Enviar tabela e selecione a planilha.\nTodas as amostras da planilha aparecerão na seção Amostras. Depois, basta enviar as reads ou o arquivo FASTA das amostras.",
           },
           {
             question:
@@ -109,12 +125,23 @@ export const legal = {
           {
             question: "Como envio os arquivos de sequenciamento?",
             answer:
-              "Em Samples, localize a amostra.\n1. Na coluna Actions, clique no ícone de upload.\n2. Na janela Upload Sequences, selecione:\n- FastQ1 e FastQ2 (R1 e R2), em fastq.gz; ou\n- Fasta, em .fasta.\n3. Clique em Enviar Sequências.",
+              "Em Amostras, localize a amostra.\n1. Na coluna Ações, clique no ícone de upload.\n2. Na janela Enviar Sequências, selecione:\n- FastQ1 e FastQ2 (R1 e R2), em .fastq.gz; ou\n- Fasta, em .fasta.\n3. Clique em Enviar Sequências.",
           },
           {
             question: "Preciso enviar R1 e R2 e também o FASTA?",
             answer:
               "Não. Envie ou as reads pareadas (R1 e R2) ou o FASTA com os contigs.",
+          },
+          {
+            question:
+              "Posso substituir arquivos de sequenciamento já enviados para uma amostra?",
+            answer:
+              "Sim. Localize a amostra em Amostras, clique novamente no ícone de upload na coluna Ações e envie os novos arquivos.",
+          },
+          {
+            question: "Existe limite de tamanho para os arquivos FASTQ ou FASTA?",
+            answer:
+              "Sim. O limite total por requisição de envio é de 10 GB (10.240 MB). Na prática, isso corresponde a cerca de 5 GB por arquivo .fastq.gz ao enviar reads pareadas (R1 e R2 juntas), ou até 10 GB para um único arquivo .fasta.",
           },
         ],
       },
@@ -135,12 +162,23 @@ export const legal = {
           {
             question: "Posso analisar várias amostras ao mesmo tempo?",
             answer:
-              "Sim. Você pode criar várias análises, uma para cada amostra, e elas irão para a fila de processamento.",
+              "Sim. Em Análises, ao clicar em + Nova Análise, você pode criar análises individuais ou em lote (selecionando várias amostras de uma vez). Todas entram automaticamente na fila de processamento.",
           },
           {
             question: "Como acompanho o andamento?",
             answer:
               "Na seção Análises, a coluna Estado mostra o andamento. Quando a análise terminar, aparecerá Concluído. Após a conclusão das análises, enviaremos um e-mail avisando que a análise foi concluída. Os valores de status são: Pendente, Em Execução, Falhou e Concluído.",
+          },
+          {
+            question:
+              "Como acompanho qual etapa da análise está rodando no momento?",
+            answer:
+              "Enquanto houver análises com status Em Execução, a coluna Etapa aparece automaticamente na tabela de Análises indicando qual etapa do pipeline está sendo executada. A tabela também atualiza o status automaticamente, sem precisar recarregar a página.",
+          },
+          {
+            question: "O que fazer se uma análise aparecer com status “Falhou”?",
+            answer:
+              "Abra os detalhes da análise para conferir a mensagem de erro exibida no topo. Verifique se os arquivos enviados estão íntegros e no formato correto (em caso de reads FASTQ, você pode executar primeiro uma análise do tipo Qualidade/FastQC). Se o erro persistir, entre em contato com o suporte pelo ícone de e-mail no topo do site informando o código da amostra.",
           },
           {
             question: "Como funciona a identificação de espécie?",
@@ -160,12 +198,36 @@ export const legal = {
           {
             question: "Como visualizo os resultados?",
             answer:
-              "Em Análises, quando o status estiver Concluído, clique no ícone de olho na coluna Ações. Abrirá a página com todos os resultados da amostra.",
+              "Em Análises, quando o status estiver Concluído, clique no nome da amostra ou no ícone de olho na coluna Ações para abrir a página com todos os resultados. Dentro da página de resultados, clicar no nome da amostra no título abre uma janela com os metadados completos dela.",
           },
           {
             question: "O que aparece na página de resultados?",
             answer:
-              "- FastQC: links para os relatórios de qualidade das reads (FastQC 1 e FastQC 2).\n- Genômica: completude, N50, tamanho do genoma, cobertura e contaminação.\n- Espécies: espécie identificada, espécie secundária e MLST.\n- Virulência e resistência: genes de resistência adquirida, mutações associadas à polimixina, outras mutações, plasmídeos e fatores de virulência.",
+              "- FastQC: links para os relatórios de qualidade das reads (FastQC 1 e FastQC 2).\n- Genômica: completude, N50, tamanho do genoma, contigs, cobertura e contaminação.\n- Espécies: espécie identificada, espécie secundária e MLST.\n- Virulência e resistência: genes de resistência adquirida, mutações associadas à polimixina, outras mutações, plasmídeos e fatores de virulência.\n- Versões das Ferramentas: programas executados no pipeline e suas respectivas versões.\n- Versões dos Bancos de Dados: bancos utilizados naquela execução e suas respectivas versões.",
+          },
+          {
+            question:
+              "Onde vejo as versões dos programas e bancos de dados utilizados em uma análise?",
+            answer:
+              "Ao final da página de resultados de cada análise, ficam as seções Versões das Ferramentas e Versões dos Bancos de Dados, listando exatamente as versões usadas naquela execução — essencial para garantir a rastreabilidade e a reprodutibilidade dos resultados.",
+          },
+          {
+            question:
+              "Como baixar os resultados completos de uma análise (ZIP)?",
+            answer:
+              "Na página de detalhes de uma análise com status Concluído, clique no botão Descarregar Resultados (no topo direito) para baixar o arquivo .zip com todos os arquivos gerados.",
+          },
+          {
+            question:
+              "Como exportar resultados de várias análises em tabela (TSV)?",
+            answer:
+              "Na tabela de Análises, marque as caixas de seleção das análises com status Concluído (até 50 por vez) e clique em Baixar TSV. Análises do tipo Qualidade (FastQC) geram apenas relatórios HTML/ZIP e não podem ser selecionadas para exportação em TSV.",
+          },
+          {
+            question:
+              "Como usar os filtros e alertas de resistência adquirida (Carbapenemase, ESBL e confiança de alelo)?",
+            answer:
+              "No card de Resistência Adquirida, a plataforma destaca automaticamente alertas clínicos (como Carbapenemase e ESBL), exibe o resumo de genes e classes afetadas e permite alternar entre as visualizações Por Classe e Tabela. Você também pode buscar por gene ou antimicrobiano e filtrar pela confiança do alelo (Todas, 100% ou < 100%).",
           },
         ],
       },

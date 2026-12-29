@@ -39,10 +39,9 @@ export const legal = {
               "Para K. pneumoniae, P. aeruginosa, A. baumannii y E. cloacae subsp. cloacae. Los resultados se dividen entre genes relacionados con la resistencia a polimixina y otras clases de antimicrobianos.",
           },
           {
-            question:
-              "¿Por qué es importante la información sobre la versión de las herramientas utilizadas en cada análisis?",
+            question: "¿Cómo citar el CABGen en publicaciones científicas?",
             answer:
-              "Las herramientas de bioinformática pasan por actualizaciones y mejoras que pueden modificar sus algoritmos, parámetros y métodos de análisis. Además, las bases de datos utilizadas también se actualizan periódicamente. De esta forma, un mismo conjunto de lecturas puede producir resultados diferentes según las versiones de las herramientas y de las bases de datos utilizadas. El registro de esta información es fundamental para garantizar la trazabilidad, la reproducibilidad y la comparabilidad de los resultados.",
+              "Al utilizar el CABGen en artículos, informes o trabajos científicos, cite la publicación oficial mediante el DOI:\nhttps://doi.org/10.3389/fmicb.2022.893474 (Frontiers in Microbiology, 2022).",
           },
         ],
       },
@@ -64,6 +63,23 @@ export const legal = {
             answer:
               "En la pantalla de inicio de sesión, haga clic en “¿Olvidó su contraseña?”, debajo del botón Continuar.\n1. Escriba el correo electrónico asociado a su cuenta.\n2. Haga clic en Enviar enlace de restablecimiento.\n3. Abra el correo recibido y use el enlace para crear una nueva contraseña.\nSi el correo no llega, verifique la carpeta de spam y confirme que la dirección escrita es la misma del registro. Si el problema continúa, comuníquese con el equipo usando el ícono de correo electrónico en la parte superior del sitio.",
           },
+          {
+            question:
+              "¿Cómo cambio mis datos, contraseña, correo electrónico o idioma predeterminado?",
+            answer:
+              "En el menú lateral de su cuenta:\n- Mi Cuenta: actualice sus datos de registro (nombre, usuario, país, institución, cargo, interés) y el idioma preferido para recibir los correos electrónicos de la plataforma.\n- Seguridad: cambie su contraseña (mínimo de 8 caracteres) o solicite el cambio de correo electrónico — el cambio solo se aplica tras confirmar el enlace enviado a la nueva dirección.",
+          },
+          {
+            question: "¿Puedo eliminar mi cuenta?",
+            answer:
+              "Sí. En Seguridad, utilice la opción Eliminar Cuenta. Si forma parte de la Red Genómica, deberá ponerse en contacto con el equipo administrador antes de la eliminación para garantizar la preservación de los datos de vigilancia.",
+          },
+          {
+            question:
+              "¿Cómo contacto con soporte o hago seguimiento de una solicitud?",
+            answer:
+              "Haga clic en el ícono de correo electrónico en la parte superior del sitio para abrir el formulario de Contacto y enviar su consulta o reporte. Tras el envío, recibirá un correo electrónico con un enlace exclusivo para seguir el ticket y responder directamente al equipo.",
+          },
         ],
       },
       {
@@ -77,18 +93,18 @@ export const legal = {
           {
             question: "¿Qué metadatos necesito informar?",
             answer:
-              "Los campos del formulario son:\n- Obligatorios: Origin Code, Collection Date, Run Date, Origin, Sample Source, Microorganism, Sequencer, Laboratory, Health Service, City, Country, Run Number y la pregunta sobre la red genómica.\n- Opcionales: Gender (Patient) y Date of Birth (Patient).",
+              "Los campos del formulario son:\n- Obligatorios: Código de Origen, Fecha de Recolección, Fecha de Corrida, Origen, Fuente de la Muestra, Microorganismo, Secuenciador, Laboratorio, Servicio de Salud, Ciudad, País, Número de Corrida y la pregunta sobre la red genómica.\n- Opcionales: Género (Paciente) y Fecha de Nacimiento (Paciente).",
           },
           {
             question:
               "¿Qué significa la pregunta “¿Desea incluir esta muestra en la red genómica?”",
             answer:
-              "Marque Sí si:\n- la muestra forma parte de la Red Nacional de Vigilancia Genómica de Bacterias Multirresistentes en Brasil; y/o\n- desea que la muestra aparezca en el dashboard del sitio.\nLas muestras incluidas en la red se presentan en el dashboard de vigilancia mensal y contribuyen al monitoreo de la resistencia antimicrobiana en Brasil. Marque No si no desea que la muestra sea incluida.",
+              "Marque Sí si:\n- la muestra forma parte de la Red Nacional de Vigilancia Genómica de Bacterias Multirresistentes en Brasil; y/o\n- desea que la muestra aparezca en el dashboard del sitio.\nLas muestras incluidas en la red contribuyen al monitoreo de la resistencia antimicrobiana en Brasil en el dashboard de vigilancia mensual, pero permanecen privadas: nadie puede descargar sus archivos de secuenciación (FASTQ/FASTA) ni acceder a sus datos completos. El código de origen y la información identificable (datos del paciente, usuario, laboratorio y servicio de salud) no aparecen — solo se muestran datos anonimizados de vigilancia (ID interno, especie, MLST, plásmidos, genes de resistencia, estado, material y año). Marque No si no desea que la muestra sea incluida.",
           },
           {
             question: "¿Puedo registrar varias muestras a la vez?",
             answer:
-              "Sí, usando la hoja de cálculo modelo:\n1. En Muestras, haga clic en Descargar plantilla.\n2. Complete la hoja de cálculo con los metadatos de cada muestra, una por línea. Las columnas con asterisco rojo (*) son obligatorias.\n3. Guarde el archivo.\n4. Vuelva a Muestras, haga clic en Subir tabla y seleccione la hoja de cálculo.\nTodas las muestras de la hoja aparecerán en la sección Samples. Después, solo debe subir las lecturas o el fasta de las muestras.",
+              "Sí, usando la hoja de cálculo modelo:\n1. En Muestras, haga clic en Descargar plantilla.\n2. Complete la hoja de cálculo con los metadatos de cada muestra, una por línea. Las columnas con asterisco rojo (*) son obligatorias.\n3. Guarde el archivo.\n4. Vuelva a Muestras, haga clic en Subir tabla y seleccione la hoja de cálculo.\nTodas las muestras de la hoja aparecerán en la sección Muestras. Después, solo debe subir las lecturas o el fasta de las muestras.",
           },
           {
             question:
@@ -109,12 +125,24 @@ export const legal = {
           {
             question: "¿Cómo envío los archivos de secuenciación?",
             answer:
-              "En Samples, localice la muestra.\n1. En la columna Actions, haga clic en el ícono de subida.\n2. En la ventana Subir Secuencias, seleccione:\n- FastQ1 y FastQ2 (R1 y R2), en fastq.gz; o\n- Fasta, en .fasta.\n3. Haga clic en Subir Secuencias.",
+              "En Muestras, localice la muestra.\n1. En la columna Acciones, haga clic en el ícono de subida.\n2. En la ventana Subir Secuencias, seleccione:\n- FastQ1 y FastQ2 (R1 y R2), en .fastq.gz; o\n- Fasta, en .fasta.\n3. Haga clic en Subir Secuencias.",
           },
           {
             question: "¿Necesito enviar R1 y R2 y también el FASTA?",
             answer:
               "No. Envíe ya sea las lecturas pareadas (R1 y R2) o el FASTA con los contigs.",
+          },
+          {
+            question:
+              "¿Puedo reemplazar archivos de secuenciación ya enviados para una muestra?",
+            answer:
+              "Sí. Localice la muestra en Muestras, haga clic nuevamente en el ícono de subida en la columna Acciones y envíe los nuevos archivos.",
+          },
+          {
+            question:
+              "¿Existe límite de tamaño para los archivos FASTQ o FASTA?",
+            answer:
+              "Sí. El límite total por solicitud de subida es de 10 GB (10.240 MB). En la práctica, esto corresponde a aproximadamente 5 GB por archivo .fastq.gz al enviar lecturas pareadas (R1 y R2 juntas), o hasta 10 GB para un único archivo .fasta.",
           },
         ],
       },
@@ -135,12 +163,23 @@ export const legal = {
           {
             question: "¿Puedo analizar varias muestras al mismo tiempo?",
             answer:
-              "Sí. Puede crear varios análisis, uno para cada muestra, y estos irán a la fila de procesamiento.",
+              "Sí. En Análisis, al hacer clic en + Nuevo Análisis, puede crear análisis individuales o en lote (seleccionando varias muestras a la vez). Todos entran automáticamente en la cola de procesamiento.",
           },
           {
             question: "¿Cómo acompaño el progreso?",
             answer:
               "En la sección Análisis, la columna Estado muestra el progreso. Cuando el análisis termine, aparecerá Completado. Después de concluir los análisis, enviaremos un correo avisando que el análisis fue completado. Los valores de estado son: Pendiente, En Ejecución, Fallido y Completado.",
+          },
+          {
+            question:
+              "¿Cómo veo qué paso del análisis se está ejecutando en este momento?",
+            answer:
+              "Mientras haya análisis con estado En Ejecución, la columna Paso aparece automáticamente en la tabla de Análisis indicando qué etapa del pipeline está en curso. La tabla también actualiza el estado automáticamente sin necesidad de recargar la página.",
+          },
+          {
+            question: "¿Qué hacer si un análisis aparece con estado “Fallido”?",
+            answer:
+              "Abra los detalles del análisis para revisar el mensaje de error mostrado en la parte superior. Verifique que los archivos enviados estén íntegros y en el formato correcto (si son lecturas FASTQ, puede ejecutar primero un análisis de Calidad/FastQC). Si el error persiste, contacte con soporte desde el ícono de correo en la parte superior del sitio indicando el código de la muestra.",
           },
           {
             question: "¿Cómo funciona la identificación de especie?",
@@ -160,12 +199,36 @@ export const legal = {
           {
             question: "¿Cómo visualizo los resultados?",
             answer:
-              "En Análisis, cuando el estado esté en Completado, haga clic en el ícono de ojo en la columna Acciones. Se abrirá la página con todos los resultados de la muestra.",
+              "En Análisis, cuando el estado esté en Completado, haga clic en el nombre de la muestra o en el ícono de ojo en la columna Acciones para abrir la página con todos los resultados. Dentro de la página de resultados, hacer clic en el nombre de la muestra en el título abre una ventana con sus metadatos completos.",
           },
           {
             question: "¿Qué aparece en la página de resultados?",
             answer:
-              "- FastQC: enlaces a los informes de calidad de las lecturas (FastQC 1 y FastQC 2).\n- Genómica: completitud, N50, tamaño del genoma, cobertura y contaminación.\n- Especies: especie identificada, especie secundaria y MLST.\n- Virulencia y resistencia: genes de resistencia adquirida, mutaciones asociadas a polimixina, otras mutaciones, plásmidos y factores de virulencia.",
+              "- FastQC: enlaces a los informes de calidad de las lecturas (FastQC 1 y FastQC 2).\n- Genómica: completitud, N50, tamaño del genoma, contigs, cobertura y contaminación.\n- Especies: especie identificada, especie secundaria y MLST.\n- Virulencia y resistencia: genes de resistencia adquirida, mutaciones asociadas a polimixina, otras mutaciones, plásmidos y factores de virulencia.\n- Versiones de Herramientas: programas ejecutados en el pipeline y sus respectivas versiones.\n- Versiones de las Bases de Datos: bases de datos utilizadas en esa ejecución y sus respectivas versiones.",
+          },
+          {
+            question:
+              "¿Dónde veo las versiones de los programas y bases de datos utilizados en un análisis?",
+            answer:
+              "Al final de la página de resultados de cada análisis se encuentran las secciones Versiones de Herramientas y Versiones de las Bases de Datos, con las versiones exactas empleadas en esa ejecución — esencial para garantizar la trazabilidad y la reproducibilidad de los resultados.",
+          },
+          {
+            question:
+              "¿Cómo descargar los resultados completos de un análisis (ZIP)?",
+            answer:
+              "En la página de detalles de un análisis con estado Completado, haga clic en Descargar Resultados (arriba a la derecha) para bajar el archivo .zip con todos los archivos generados.",
+          },
+          {
+            question:
+              "¿Cómo exportar los resultados de varios análisis en tabla (TSV)?",
+            answer:
+              "En la tabla de Análisis, marque las casillas de los análisis con estado Completado (hasta 50 por vez) y haga clic en Descargar TSV. Los análisis de tipo Calidad (FastQC) solo generan informes HTML/ZIP y no pueden seleccionarse para exportación en TSV.",
+          },
+          {
+            question:
+              "¿Cómo usar los filtros y alertas de resistencia adquirida (Carbapenemase, ESBL y confianza de alelo)?",
+            answer:
+              "En la tarjeta de Resistencia Adquirida, la plataforma destaca automáticamente alertas clínicas (como Carbapenemase y ESBL), resume los genes y clases afectadas, y permite alternar entre las vistas Por Clase y Tabla. También puede buscar por gen o antimicrobiano y filtrar por la confianza del alelo (Todas, 100% o < 100%).",
           },
         ],
       },
