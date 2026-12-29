@@ -75,8 +75,8 @@ vi.mock("@/i18n/getTranslateClient", () => ({
         analyses: {
           statusValues: {
             pending: "Pendente",
-            running: "Em Execução",
-            done: "Concluído",
+            running: "Em execução",
+            done: "Concluída",
             failed: "Falhou",
           },
           detail: {
@@ -327,7 +327,7 @@ describe("AccountAnalysisDetail", () => {
       screen.getByRole("heading", { name: "ORIGIN-42" }),
     ).toBeTruthy();
     expect(screen.getByText("Completa")).toBeTruthy();
-    expect(screen.getByText("Concluído")).toBeTruthy();
+    expect(screen.getByText("Concluída")).toBeTruthy();
   });
 
   it("shows error message when analysis fails to load", () => {

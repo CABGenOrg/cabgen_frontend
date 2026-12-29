@@ -6,6 +6,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import AccountAnalyses from "../AccountAnalyses";
 import type { AnalysisResponse } from "@/redux/services/analyses/analysesService";
 
+// jsdom polyfills for Radix Select
+window.HTMLElement.prototype.hasPointerCapture = vi.fn();
+window.HTMLElement.prototype.releasePointerCapture = vi.fn();
+window.HTMLElement.prototype.scrollIntoView = vi.fn();
+
 // jsdom zero-height container renders no virtual rows
 vi.mock("@tanstack/react-virtual", () => ({
   useVirtualizer: (options: { count: number }) => {
@@ -72,13 +77,14 @@ vi.mock("@/i18n/getTranslateClient", () => ({
           downloadTsv: "Baixar TSV",
           search: "Buscar...",
           filterByType: "Filtrar por Tipo",
+          filterByStatus: "Filtrar por Estado",
           filterAll: "Todos",
           clearFilters: "Limpar filtros",
           deleteConfirm: "Tem certeza de que deseja excluir esta análise?",
           statusValues: {
             pending: "Pendente",
-            running: "Em Execução",
-            done: "Concluído",
+            running: "Em execução",
+            done: "Concluída",
             failed: "Falhou",
           },
         },
@@ -113,6 +119,7 @@ const mocks = vi.hoisted(() => ({
   queryArgs: [] as Array<{
     originCode?: string;
     type?: string;
+    status?: string;
     page?: number;
   }>,
   enumOptions: { data: undefined as unknown },
@@ -126,6 +133,7 @@ vi.mock("@/redux/services/analyses/analysesService", () => ({
   useGetAnalysesQuery: (args: {
     originCode?: string;
     type?: string;
+    status?: string;
     page?: number;
   }) => {
     mocks.queryArgs.push(args);
@@ -183,6 +191,12 @@ const loadedState = () => {
       { value: "complete", label: "Completa" },
       { value: "genome", label: "Genômica" },
     ],
+    analysis_statuses: [
+      { value: "pending", label: "Pendente" },
+      { value: "running", label: "Em execução" },
+      { value: "done", label: "Concluída" },
+      { value: "failed", label: "Falhou" },
+    ],
   };
 };
 
@@ -223,8 +237,8 @@ describe("AccountAnalyses", () => {
     expect(screen.getByRole("button", { name: "Nova Análise" })).toBeTruthy();
     expect(screen.getByText("ORIGIN-42")).toBeTruthy();
     expect(screen.getByText("ORIGIN-43")).toBeTruthy();
-    expect(screen.getByText("Concluído")).toBeTruthy();
-    expect(screen.getByText("Em Execução")).toBeTruthy();
+    expect(screen.getByText("Concluída")).toBeTruthy();
+    expect(screen.getByText("Em execução")).toBeTruthy();
     expect(screen.getByText("2 análises")).toBeTruthy();
   });
 
@@ -260,6 +274,7 @@ describe("AccountAnalyses", () => {
     expect(mocks.queryArgs[0]).toEqual({
       originCode: "ORIGIN",
       type: "",
+      status: "",
       page: 2,
     });
   });
@@ -404,8 +419,28 @@ describe("AccountAnalyses", () => {
     expect(mocks.replace).toHaveBeenCalledWith("/account/analysis", {
       scroll: false,
     });
-    expect(lastQueryArgs()).toEqual({ originCode: "", type: "", page: 1 });
+    expect(lastQueryArgs()).toEqual({
+      originCode: "",
+      type: "",
+      status: "",
+      page: 1,
+    });
     expect(screen.getByRole("button", { name: "Limpar filtros" })).toBeDisabled();
+  });
+
+  it("filters by status via select", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    const [, statusTrigger] = screen.getAllByRole("combobox");
+    await user.click(statusTrigger);
+    await user.click(await screen.findByRole("option", { name: "Falhou" }));
+
+    await waitFor(() => expect(lastQueryArgs()?.status).toBe("failed"));
+    expect(lastQueryArgs()?.page).toBe(1);
+    expect(
+      screen.getByRole("button", { name: "Limpar filtros (1)" }),
+    ).not.toBeDisabled();
   });
 
   it("clears search text immediately via inline clear button", async () => {

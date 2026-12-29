@@ -42,13 +42,14 @@ describe("adminAnalysesService", () => {
       endpoints.getAdminAnalyses.initiate({
         originCode: "EC",
         type: "smt",
+        status: "done",
         username: "alice",
         page: 2,
       }),
     );
 
     expect(lastRequest().url).toBe(
-      `http://api.test${ADMIN_ENDPOINTS.ANALYSES}?originCode=EC&type=smt&username=alice&page=2`,
+      `http://api.test${ADMIN_ENDPOINTS.ANALYSES}?originCode=EC&type=smt&status=done&username=alice&page=2`,
     );
     expect(result.data).toEqual({ data: [analysis], total_pages: 2 });
   });

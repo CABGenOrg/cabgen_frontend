@@ -15,8 +15,8 @@ const analysisDict = {
   identifiedSpecies: "Espécie Identificada",
   statusValues: {
     pending: "Pendente",
-    running: "Em Execução",
-    done: "Concluído",
+    running: "Em execução",
+    done: "Concluída",
     failed: "Falhou",
   },
 };
@@ -116,7 +116,7 @@ describe("createAnalysisColumns", () => {
 
   it("renders status badge with translated label", () => {
     renderCell(getCol(buildColumns(), "status"), "done");
-    expect(screen.getByText("Concluído")).toBeTruthy();
+    expect(screen.getByText("Concluída")).toBeTruthy();
   });
 
   it("shows step only for running rows and dash otherwise", () => {

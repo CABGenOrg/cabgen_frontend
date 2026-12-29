@@ -171,13 +171,13 @@ export const legal = {
           {
             question: "Como acompanho o andamento?",
             answer:
-              "Na seção Análises, a coluna Estado mostra o andamento. Quando a análise terminar, aparecerá Concluído. Após a conclusão das análises, enviaremos um e-mail avisando que a análise foi concluída. Os valores de status são: Pendente, Em Execução, Falhou e Concluído.",
+              "Na seção Análises, a coluna Estado mostra o andamento. Quando a análise terminar, aparecerá Concluída. Após a conclusão das análises, enviaremos um e-mail avisando que a análise foi concluída. Os valores de status são: Pendente, Em execução, Falhou e Concluída.",
           },
           {
             question:
               "Como acompanho qual etapa da análise está rodando no momento?",
             answer:
-              "Enquanto houver análises com status Em Execução, a coluna Etapa aparece automaticamente na tabela de Análises indicando qual etapa do pipeline está sendo executada. A tabela também atualiza o status automaticamente, sem precisar recarregar a página.",
+              "Enquanto houver análises com status Em execução, a coluna Etapa aparece automaticamente na tabela de Análises indicando qual etapa do pipeline está sendo executada. A tabela também atualiza o status automaticamente, sem precisar recarregar a página.",
           },
           {
             question: "O que fazer se uma análise aparecer com status “Falhou”?",
@@ -202,7 +202,7 @@ export const legal = {
           {
             question: "Como visualizo os resultados?",
             answer:
-              "Em Análises, quando o status estiver Concluído, clique no nome da amostra ou no ícone de olho na coluna Ações para abrir a página com todos os resultados. Dentro da página de resultados, clicar no nome da amostra no título abre uma janela com os metadados completos dela.",
+              "Em Análises, quando o status estiver Concluída, clique no nome da amostra ou no ícone de olho na coluna Ações para abrir a página com todos os resultados. Dentro da página de resultados, clicar no nome da amostra no título abre uma janela com os metadados completos dela.",
           },
           {
             question: "O que aparece na página de resultados?",
@@ -219,13 +219,13 @@ export const legal = {
             question:
               "Como baixar os resultados completos de uma análise (ZIP)?",
             answer:
-              "Na página de detalhes de uma análise com status Concluído, clique no botão Descarregar Resultados (no topo direito) para baixar o arquivo .zip com todos os arquivos gerados.",
+              "Na página de detalhes de uma análise com status Concluída, clique no botão Descarregar Resultados (no topo direito) para baixar o arquivo .zip com todos os arquivos gerados.",
           },
           {
             question:
               "Como exportar resultados de várias análises em tabela (TSV)?",
             answer:
-              "Na tabela de Análises, marque as caixas de seleção das análises com status Concluído (até 50 por vez) e clique em Baixar TSV. Análises do tipo Qualidade (FastQC) geram apenas relatórios HTML/ZIP e não podem ser selecionadas para exportação em TSV.",
+              "Na tabela de Análises, marque as caixas de seleção das análises com status Concluída (até 50 por vez) e clique em Baixar TSV. Análises do tipo Qualidade (FastQC) geram apenas relatórios HTML/ZIP e não podem ser selecionadas para exportação em TSV.",
           },
           {
             question:

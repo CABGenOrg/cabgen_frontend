@@ -97,6 +97,7 @@ export const account = {
       search: "Buscar...",
       filterBySample: "Buscar por Amostra",
       filterByType: "Filtrar por Tipo",
+      filterByStatus: "Filtrar por Estado",
       filterByUsername: "Filtrar por Usuário",
       filterAll: "Todos",
       clearFilters: "Limpar filtros",
@@ -105,7 +106,7 @@ export const account = {
       selectType: "Selecionar tipo",
       selectSample: "Selecionar amostra",
       validation: { required: "Este campo é obrigatório" },
-      statusValues: { pending: "Pendente", running: "Em Execução", done: "Concluído", failed: "Falhou" },
+      statusValues: { pending: "Pendente", running: "Em execução", done: "Concluída", failed: "Falhou" },
       detail: {
         title: "Resultados da Análise",
         back: "Voltar para análises",

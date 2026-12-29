@@ -52,6 +52,7 @@ export const analysesService = apiSlice.injectEndpoints({
         const params = new URLSearchParams();
         if (filters.originCode) params.append("originCode", filters.originCode);
         if (filters.type) params.append("type", filters.type);
+        if (filters.status) params.append("status", filters.status);
         if (filters.username) params.append("username", filters.username);
         if (filters.page) params.append("page", String(filters.page));
         const qs = params.toString();

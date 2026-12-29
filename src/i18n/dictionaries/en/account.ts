@@ -97,6 +97,7 @@ export const account = {
       search: "Search...",
       filterBySample: "Search by Sample",
       filterByType: "Filter by Type",
+      filterByStatus: "Filter by Status",
       filterByUsername: "Filter by Username",
       filterAll: "All",
       clearFilters: "Clear filters",

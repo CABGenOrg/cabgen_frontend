@@ -41,6 +41,7 @@ const mocks = vi.hoisted(() => ({
   queryArgs: [] as Array<{
     originCode?: string;
     type?: string;
+    status?: string;
     username?: string;
     page?: number;
   }>,
@@ -89,6 +90,7 @@ vi.mock("@/i18n/getTranslateClient", () => ({
           clearFilters: "Limpar filtros",
           filterBySample: "Buscar por amostra...",
           filterByType: "Filtrar por tipo...",
+          filterByStatus: "Filtrar por status...",
           filterByUsername: "Filtrar por usuário...",
           newAnalysis: "Nova análise",
           view: "Ver",
@@ -135,6 +137,7 @@ vi.mock("@/redux/services/admin/adminAnalysesService", () => ({
   useGetAdminAnalysesQuery: (args: {
     originCode?: string;
     type?: string;
+    status?: string;
     username?: string;
     page?: number;
   }) => {
@@ -165,6 +168,12 @@ vi.mock("@/redux/services/select_options/selectOptionsService", () => ({
       analysis_types: [
         { value: "fastqc", label: "FastQC" },
         { value: "pangolin", label: "Pangolin" },
+      ],
+      analysis_statuses: [
+        { value: "pending", label: "Pendente" },
+        { value: "running", label: "Executando" },
+        { value: "done", label: "Concluída" },
+        { value: "failed", label: "Falhou" },
       ],
     },
     error: null,
@@ -306,6 +315,7 @@ describe("AdminAnalyses", () => {
     expect(mocks.queryArgs[0]).toEqual({
       originCode: "",
       type: "pangolin",
+      status: "",
       username: "",
       page: 2,
     });
@@ -388,6 +398,19 @@ describe("AdminAnalyses", () => {
     expect(lastQueryArgs()?.page).toBe(1);
   });
 
+  it("filters by status via select", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    const [, statusTrigger] = screen.getAllByRole("combobox");
+    await user.click(statusTrigger);
+    await user.click(await screen.findByRole("option", { name: "Falhou" }));
+    await waitFor(() => expect(lastQueryArgs()?.status).toBe("failed"));
+    expect(lastQueryArgs()?.page).toBe(1);
+    expect(
+      screen.getByRole("button", { name: "Limpar filtros (1)" }),
+    ).not.toBeDisabled();
+  });
+
   it("downloads dashboard TSV via saveBlob", async () => {
     const user = userEvent.setup();
     renderPage();
@@ -449,6 +472,7 @@ describe("AdminAnalyses", () => {
     expect(lastQueryArgs()).toEqual({
       originCode: "",
       type: "",
+      status: "",
       username: "",
       page: 1,
     });

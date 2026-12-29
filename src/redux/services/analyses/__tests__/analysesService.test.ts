@@ -57,12 +57,13 @@ describe("analysesService", () => {
       endpoints.getAnalyses.initiate({
         originCode: "EC",
         type: "smt",
+        status: "done",
         page: 2,
       }),
     );
 
     expect(lastRequest().url).toBe(
-      `http://api.test${ANALYSES_ENDPOINTS.DEFAULT}?originCode=EC&type=smt&page=2`,
+      `http://api.test${ANALYSES_ENDPOINTS.DEFAULT}?originCode=EC&type=smt&status=done&page=2`,
     );
     expect(result.data?.total_pages).toBe(5);
   });

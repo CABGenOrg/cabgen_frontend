@@ -30,6 +30,7 @@ import { createAnalysisColumns } from "./analysisColumns";
 import CreateAnalysisModal from "./CreateAnalysisModal";
 
 const ALL_TYPE = "__all__";
+const ALL_STATUS = "__all__";
 
 const AccountAnalyses = () => {
   const lang = useLanguage();
@@ -54,6 +55,7 @@ const AccountAnalyses = () => {
   } = useUrlQueryState({
     q: "",
     type: "",
+    status: "",
     page: "1",
   });
   const page = parsePositiveInt(params.page);
@@ -89,7 +91,7 @@ const AccountAnalyses = () => {
     error: analysesError,
     refetch: refetchAnalyses,
   } = useGetAnalysesQuery(
-    { originCode: params.q, type: params.type, page },
+    { originCode: params.q, type: params.type, status: params.status, page },
     { pollingInterval: 15000 },
   );
   const data = useMemo(() => paged?.data ?? [], [paged]);
@@ -103,10 +105,15 @@ const AccountAnalyses = () => {
     { label: dict.filterAll, value: ALL_TYPE },
     ...(enumOptions?.analysis_types ?? []),
   ];
+  const analysisStatusOptions = [
+    { label: dict.filterAll, value: ALL_STATUS },
+    ...(enumOptions?.analysis_statuses ?? []),
+  ];
 
   const activeFilterCount = [
     Boolean(searchInput || params.q),
     Boolean(params.type),
+    Boolean(params.status),
   ].filter(Boolean).length;
   const hasActiveFilters = activeFilterCount > 0;
 
@@ -246,6 +253,20 @@ const AccountAnalyses = () => {
             }}
             options={analysisTypeOptions}
             placeholder={dict.filterByType}
+          />
+        </div>
+        <div className="sm:w-48 sm:flex-none">
+          <SmartSelect
+            value={params.status}
+            onChange={(value) => {
+              setParams({
+                status: value === ALL_STATUS ? "" : value,
+                page: "1",
+              });
+              setRowSelection({});
+            }}
+            options={analysisStatusOptions}
+            placeholder={dict.filterByStatus}
           />
         </div>
         <Button

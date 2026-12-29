@@ -33,6 +33,7 @@ import AdminAnalysisModal from "./AdminAnalysisModal";
 
 const ALL_USERNAME = "__all__";
 const ALL_TYPE = "__all__";
+const ALL_STATUS = "__all__";
 
 const AdminAnalyses = () => {
   const lang = useLanguage();
@@ -58,6 +59,7 @@ const AdminAnalyses = () => {
   } = useUrlQueryState({
     q: "",
     type: "",
+    status: "",
     username: "",
     page: "1",
   });
@@ -92,10 +94,15 @@ const AdminAnalyses = () => {
     { label: analysisDict.filterAll, value: ALL_TYPE },
     ...(enumOptions?.analysis_types ?? []),
   ];
+  const analysisStatusOptions = [
+    { label: analysisDict.filterAll, value: ALL_STATUS },
+    ...(enumOptions?.analysis_statuses ?? []),
+  ];
 
   const activeFilterCount = [
     Boolean(searchInput || params.q),
     Boolean(params.type),
+    Boolean(params.status),
     Boolean(params.username),
   ].filter(Boolean).length;
   const hasActiveFilters = activeFilterCount > 0;
@@ -124,6 +131,7 @@ const AdminAnalyses = () => {
     {
       originCode: params.q,
       type: params.type,
+      status: params.status,
       username: params.username,
       page,
     },
@@ -283,6 +291,20 @@ const AdminAnalyses = () => {
             }}
             options={analysisTypeOptions}
             placeholder={analysisDict.filterByType}
+          />
+        </div>
+        <div className="sm:w-48 sm:flex-none">
+          <SmartSelect
+            value={params.status}
+            onChange={(value) => {
+              setParams({
+                status: value === ALL_STATUS ? "" : value,
+                page: "1",
+              });
+              setRowSelection({});
+            }}
+            options={analysisStatusOptions}
+            placeholder={analysisDict.filterByStatus}
           />
         </div>
         <div className="sm:w-48 sm:flex-none">

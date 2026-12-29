@@ -172,13 +172,13 @@ export const legal = {
           {
             question: "¿Cómo acompaño el progreso?",
             answer:
-              "En la sección Análisis, la columna Estado muestra el progreso. Cuando el análisis termine, aparecerá Completado. Después de concluir los análisis, enviaremos un correo avisando que el análisis fue completado. Los valores de estado son: Pendiente, En Ejecución, Fallido y Completado.",
+              "En la sección Análisis, la columna Estado muestra el progreso. Cuando el análisis termine, aparecerá Completado. Después de concluir los análisis, enviaremos un correo avisando que el análisis fue completado. Los valores de estado son: Pendiente, En ejecución, Fallido y Completado.",
           },
           {
             question:
               "¿Cómo veo qué paso del análisis se está ejecutando en este momento?",
             answer:
-              "Mientras haya análisis con estado En Ejecución, la columna Paso aparece automáticamente en la tabla de Análisis indicando qué etapa del pipeline está en curso. La tabla también actualiza el estado automáticamente sin necesidad de recargar la página.",
+              "Mientras haya análisis con estado En ejecución, la columna Paso aparece automáticamente en la tabla de Análisis indicando qué etapa del pipeline está en curso. La tabla también actualiza el estado automáticamente sin necesidad de recargar la página.",
           },
           {
             question: "¿Qué hacer si un análisis aparece con estado “Fallido”?",

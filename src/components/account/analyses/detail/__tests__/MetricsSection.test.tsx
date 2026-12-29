@@ -52,10 +52,10 @@ describe("MetricsSection", () => {
     render(
       <MetricsSection
         title="Genômica"
-        rows={[{ label: "Estado", value: "done", render: <b>Concluído</b> }]}
+        rows={[{ label: "Estado", value: "done", render: <b>Concluída</b> }]}
       />,
     );
-    expect(screen.getByText("Concluído")).toBeTruthy();
+    expect(screen.getByText("Concluída")).toBeTruthy();
     expect(screen.queryByText("done")).toBeNull();
   });
 
