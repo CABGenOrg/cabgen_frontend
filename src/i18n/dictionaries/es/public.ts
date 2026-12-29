@@ -33,8 +33,8 @@ export const publicDict = {
       learMoreBtn: "Saber más",
     },
     AntimicrobialResistance: {
-      sectionTitle: "¿ Qué es",
-      sectionSubtitle: "Resistencia Antimicrobiana ?",
+      sectionTitle: "¿Qué es",
+      sectionSubtitle: "Resistencia Antimicrobiana?",
       sectionDescription:
         "La resistencia antimicrobiana (RAM) representa una amenaza global para la eficacia de los tratamientos para infecciones causadas por microorganismos como virus, bacterias, hongos y parásitos. Esta resistencia surge cuando estos microorganismos sufren mutaciones o adquieren nuevos genes que los hacen resistentes al tratamiento. Los patógenos bacterianos prevalentes en hospitales tienen tasas alarmantes de resistencia, prolongando las infecciones, aumentando el riesgo de propagación y los costos hospitalarios. Este escenario requiere acción conjunta de todos los sectores de la sociedad y del gobierno. La RAM no reconoce fronteras y afecta no solo la salud humana, sino también la salud animal, la productividad agrícola y la seguridad alimentaria.",
       omsBtn: "OMS",
@@ -244,9 +244,9 @@ export const publicDict = {
     networkNo: "No",
     networkHint:
       "La red reúne unidades de Fiocruz, LACEN y CGLAB-MS que secuencian de forma independiente, con análisis estandarizados por CABGen.",
-    networkFieldValidation: "Responda si eres parte de la red genómica.",
+    networkFieldValidation: "Responde si eres parte de la red genómica.",
     emailField: "Correo Electrónico",
-    emailFieldValidationNull: "El correo electrónico es obligatorio",
+    emailFieldValidationNull: "El correo electrónico es obligatorio.",
     emailFieldValidationValid:
       "Por favor, introduce un correo electrónico válido.",
     confirmEmailField: "Confirmar Correo Electrónico",

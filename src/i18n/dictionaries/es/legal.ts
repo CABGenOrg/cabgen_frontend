@@ -34,7 +34,7 @@ export const legal = {
             question:
               "¿Cómo se organiza la información sobre genes de resistencia adquirida?",
             answer:
-              "La clase de antimicrobianos a la que el gene confiere resistencia se determina utilizando la base de datos curada “Catálogo de Genes de Referencia del NCBI”. El porcentaje presentado corresponde a la identidad nucleotídica entre la secuencia identificada en la muestra y la secuencia de referencia del alelo. Por ejemplo, una identidad del 100% con blaKPC-2 indica que la secuencia identificada corresponde al alelo blaKPC-2.",
+              "La clase de antimicrobianos a la que el gen confiere resistencia se determina utilizando la base de datos curada “Catálogo de Genes de Referencia del NCBI”. El porcentaje presentado corresponde a la identidad nucleotídica entre la secuencia identificada en la muestra y la secuencia de referencia del alelo. Por ejemplo, una identidad del 100% con blaKPC-2 indica que la secuencia identificada corresponde al alelo blaKPC-2.",
           },
           {
             question:
@@ -230,9 +230,9 @@ export const legal = {
           },
           {
             question:
-              "¿Cómo usar los filtros y alertas de resistencia adquirida (Carbapenemase, ESBL y confianza de alelo)?",
+              "¿Cómo usar los filtros y alertas de resistencia adquirida (Carbapenemasa, BLEE y confianza de alelo)?",
             answer:
-              "En la tarjeta de Resistencia Adquirida, la plataforma destaca automáticamente alertas clínicas (como Carbapenemase y ESBL), resume los genes y clases afectadas, y permite alternar entre las vistas Por Clase y Tabla. También puede buscar por gen o antimicrobiano y filtrar por la confianza del alelo (Todas, 100% o < 100%).",
+              "En la tarjeta de Resistencia Adquirida, la plataforma destaca automáticamente alertas clínicas (como Carbapenemasa y BLEE), resume los genes y clases afectadas, y permite alternar entre las vistas Por Clase y Tabla. También puede buscar por gen o antimicrobiano y filtrar por la confianza del alelo (Todas, 100% o < 100%).",
           },
         ],
       },
@@ -260,7 +260,7 @@ export const legal = {
         heading: "3. Propiedad Intelectual y Créditos",
         paragraphs: [
           "Todo el código fuente desarrollado para el CABGen, así como su diseño, logotipos, marcas institucionales y estructuras de datos, pertenecen a la Fiocruz y están protegidos por las leyes de propiedad intelectual aplicables.",
-          "Créditos de medios: Las fotografías, ilustraciones y demás recursos visuales utilizados en la plataforma cuentan con autorización de uso concedida por sus respectivos titulares. La imagen de la personagem Teri, de la obra Confissões de uma bactéria, se utiliza mediante autorización concedida por la Dra. Ana Paula D’Alincourt Carvalho Assef. Los derechos de autor de las imágenes permanecen perteneciendo a sus respectivos titulares, y se prohíbe la reutilización o reproducción de estos elementos gráficos fuera del contexto de la plataforma CABGen sin autorización previa de los titulares de los derechos.",
+          "Créditos de medios: Las fotografías, ilustraciones y demás recursos visuales utilizados en la plataforma cuentan con autorización de uso concedida por sus respectivos titulares. La imagen del personaje Teri, de la obra Confissões de uma bactéria, se utiliza mediante autorización concedida por la Dra. Ana Paula D’Alincourt Carvalho Assef. Los derechos de autor de las imágenes permanecen perteneciendo a sus respectivos titulares, y se prohíbe la reutilización o reproducción de estos elementos gráficos fuera del contexto de la plataforma CABGen sin autorización previa de los titulares de los derechos.",
         ],
       },
       {

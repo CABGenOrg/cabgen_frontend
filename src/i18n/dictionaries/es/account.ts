@@ -147,7 +147,7 @@ export const account = {
             acquiredResistance: "Genes de resistencia adquirida detectados",
             poliMutations: "Mutaciones asociadas a la resistencia a polimixinas",
             otherMutations: "Otras mutaciones de interés clínico detectadas",
-            plasmid: "Plasmidos identificados en el genoma",
+            plasmid: "Plásmidos identificados en el genoma",
             vfdb: "Factores de virulencia detectados",
           },
           amrClasses: {

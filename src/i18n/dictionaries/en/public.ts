@@ -34,7 +34,7 @@ export const publicDict = {
     },
     AntimicrobialResistance: {
       sectionTitle: "What is",
-      sectionSubtitle: "Antimicrobial Resistance ?",
+      sectionSubtitle: "Antimicrobial Resistance?",
       sectionDescription:
         "Antimicrobial resistance (AMR) represents a global threat to the effectiveness of treatments for infections caused by microorganisms such as viruses, bacteria, fungi, and parasites. This resistance arises when these microorganisms undergo mutations or acquire new genes that make them resistant to treatment. Prevalent bacterial pathogens in hospitals have alarming rates of resistance, prolonging infections, increasing the risk of spread, and hospital costs. This scenario requires joint action from all sectors of society and government. AMR knows no borders and affects not only human health but also animal health, agricultural productivity, and food security.",
       omsBtn: "WHO",
@@ -57,7 +57,7 @@ export const publicDict = {
       thirdParagraphSecondPart:
         "Pseudomonas aeruginosa, Acinetobacter baumannii, and Klebsiella pneumoniae",
       thirdParagraphThirdPart:
-        ", producers of carbapenemases. These samples are included in the Collection of Hospital-Origin Bacterial Cultures (CCBH/IOC - WDCM 947) to preserve bacterial cultures. In addition, genomic data is protected on its server hosted at Fiocruz/RJ, in a certified safe room according to NBR 15247. The network is open for new partners. If interested, please contact.",
+        ", producers of carbapenemases. These samples are included in the Collection of Hospital-Origin Bacterial Cultures (CCBH/IOC - WDCM 947) to preserve bacterial cultures. In addition, genomic data is protected on its server hosted at Fiocruz/RJ, in a certified safe room according to NBR 15247. The network is open for new partners. If interested, please contact us.",
       contactBtn: "Contact",
       dashboardBtn: "Dashboard",
     },
@@ -241,7 +241,7 @@ export const publicDict = {
       "The network brings together Fiocruz, LACEN and CGLAB-MS units that sequence independently, with analyses standardized by CABGen.",
     networkFieldValidation: "Please answer whether you are part of the genomic network.",
     emailField: "Email",
-    emailFieldValidationNull: "Email is required",
+    emailFieldValidationNull: "Email is required.",
     emailFieldValidationValid: "Please enter a valid email.",
     confirmEmailField: "Confirm Email",
     confirmEmailFieldValidationNull: "Confirm email is required.",

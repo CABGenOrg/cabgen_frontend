@@ -122,7 +122,7 @@ export const admin = {
   showingHealthServicesSg: "{count} health service",
   type: "Type",
   city: "City",
-  contactant: "Contactant",
+  contactant: "Contact Person",
   contactEmail: "Contact Email",
   contactPhone: "Contact Phone",
   newSampleSource: "New Sample Source",

@@ -55,9 +55,9 @@ export const publicDict = {
       thirdParagraphFirstPart:
         "O foco inicial da rede é o estudo das espécies de bacilos gram-negativos multirresistentes",
       thirdParagraphSecondPart:
-        "Pseudomonas aeruginosa, Acinetobacter baumannni e Klebsiella pneumoniae",
+        "Pseudomonas aeruginosa, Acinetobacter baumannii e Klebsiella pneumoniae",
       thirdParagraphThirdPart:
-        ", produtores de carbapenemases. Essas amostras são incluídas na Coleção de Culturas de Bactérias de Origem Hospitalar (CCBH/IOC - WDCM 947), para preservação das culturas bacterianas. Além disso, os dados genômicos ficam protegidos em um servidor próprio hospedado na Fiocruz/RJ, em uma sala cofre certificada segundo a NBR 15247. A rede está aberta para formalização de novos parceiros. Caso tenho interesse entrar em contato.",
+        ", produtores de carbapenemases. Essas amostras são incluídas na Coleção de Culturas de Bactérias de Origem Hospitalar (CCBH/IOC - WDCM 947), para preservação das culturas bacterianas. Além disso, os dados genômicos ficam protegidos em um servidor próprio hospedado na Fiocruz/RJ, em uma sala cofre certificada segundo a NBR 15247. A rede está aberta para formalização de novos parceiros. Caso tenha interesse, entre em contato.",
       contactBtn: "Contato",
       dashboardBtn: "Dashboard",
     },
@@ -110,9 +110,9 @@ export const publicDict = {
       sectionTitle: "Entenda o ",
       sectionSubtitle: "Missão e Propósito",
       sectionDescriptionFirstParagraph:
-        "O CABGen surge como uma solução para os desafios enfrentados diante do aumento exponencial de dados gerados pelo sequenciamento genômico de bactérias resistentes aos antimicrobianos (RAM). Em resposta à urgência em combater a RAM e preencher a lacuna entre a geração e análise de dados genômicos, o CABGen oferece funcionalidades essenciais, como identificação de espécie, detecção de genes e mutações relacionadas à resistências, atribuição de um perfil clonal e a verificação da existência de plasmídeos. Essas ferramentas simplificam e aprimoram a análise e interpretação de dados biológicos, fornecendo insights valiosos para aplicações clínicas.",
+        "O CABGen surge como uma solução para os desafios enfrentados diante do aumento exponencial de dados gerados pelo sequenciamento genômico de bactérias resistentes aos antimicrobianos (RAM). Em resposta à urgência em combater a RAM e preencher a lacuna entre a geração e análise de dados genômicos, o CABGen oferece funcionalidades essenciais, como identificação de espécie, detecção de genes e mutações relacionadas à resistência, atribuição de um perfil clonal e a verificação da existência de plasmídeos. Essas ferramentas simplificam e aprimoram a análise e interpretação de dados biológicos, fornecendo insights valiosos para aplicações clínicas.",
       sectionDescriptionSecondParagraph:
-        "Ademais, o sistema está em constante evolução para atender às demandas crescentes, com planos para a instalação de um novo servidor que permitirá até 60 análises em paralelo, além de um armazenamento robusto capaz de suportar até 120 mil amostras. A segurança do CABGen é garantida tanto pelo firewall da rede do Programa de Computação Científica (PROCC) quanto pelas rigorosas políticas de segurança da FioCruz.",
+        "Ademais, o sistema está em constante evolução para atender às demandas crescentes, com planos para a instalação de um novo servidor que permitirá até 60 análises em paralelo, além de um armazenamento robusto capaz de suportar até 120 mil amostras. A segurança do CABGen é garantida tanto pelo firewall da rede do Programa de Computação Científica (PROCC) quanto pelas rigorosas políticas de segurança da Fiocruz.",
       articleBtn: "Artigo",
     },
     CabgenPipeline: {
@@ -176,7 +176,7 @@ export const publicDict = {
     nameField: "Nome",
     nameFieldValidation: "O nome é obrigatório.",
     emailField: "E-mail",
-    emailFieldValidationNull: "O e-mail é obrigatório",
+    emailFieldValidationNull: "O e-mail é obrigatório.",
     emailFieldValidationValid: "Insira um e-mail válido.",
     institutionField: "Instituição",
     institutionFieldValidation: "A instituição é obrigatória.",
@@ -243,7 +243,7 @@ export const publicDict = {
       "A rede reúne unidades da Fiocruz, LACEN e CGLAB-MS que sequenciam de forma independente, com análises padronizadas pelo CABGen.",
     networkFieldValidation: "Responda se faz parte da rede genômica.",
     emailField: "E-mail",
-    emailFieldValidationNull: "O e-mail é obrigatório",
+    emailFieldValidationNull: "O e-mail é obrigatório.",
     emailFieldValidationValid: "Insira um e-mail válido.",
     confirmEmailField: "Confirme o e-mail",
     confirmEmailFieldValidationNull: "A confirmação de e-mail é obrigatória.",
