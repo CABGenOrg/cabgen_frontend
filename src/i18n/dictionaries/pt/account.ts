@@ -52,7 +52,7 @@ export const account = {
       networkYes: "Sim",
       networkNo: "Não",
       networkHint:
-        "As amostras incluídas na rede são apresentadas no Dashboard mensal de vigilância, contribuindo para o monitoramento da resistência antimicrobiana no Brasil.",
+        "As amostras incluídas na rede são apresentadas no Dashboard mensal de vigilância, contribuindo para o monitoramento da resistência antimicrobiana no Brasil. Os arquivos permanecem privados e o código de origem não é exibido.",
       networkValidation: "Responda se deseja incluir a amostra na rede genômica.",
       detail: {
         back: "Voltar",

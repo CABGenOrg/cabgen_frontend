@@ -52,7 +52,7 @@ export const account = {
       networkYes: "Yes",
       networkNo: "No",
       networkHint:
-        "Samples included in the network are presented in the monthly surveillance Dashboard, contributing to antimicrobial resistance monitoring in Brazil.",
+        "Samples included in the network are presented in the monthly surveillance Dashboard, contributing to antimicrobial resistance monitoring in Brazil. Your files remain private and the origin code is not displayed.",
       networkValidation: "Please answer whether you want to include the sample in the genomic network.",
       detail: {
         back: "Back",

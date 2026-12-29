@@ -2,6 +2,8 @@ export const legal = {
   FAQ: {
     title: "FAQ",
     subtitle: "Perguntas Frequentes",
+    searchPlaceholder: "Buscar pergunta ou assunto...",
+    noResults: "Nenhuma pergunta encontrada.",
     sections: [
       {
         heading: "Sobre a plataforma",

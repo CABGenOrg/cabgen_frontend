@@ -27,6 +27,8 @@ const FAQPage = async ({ params }: { params: Promise<{ lang: Locale }> }) => {
         title={FAQ.title}
         subtitle={FAQ.subtitle}
         sections={FAQ.sections}
+        searchPlaceholder={FAQ.searchPlaceholder}
+        noResults={FAQ.noResults}
       />
     </Section>
   );
