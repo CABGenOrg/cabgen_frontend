@@ -253,6 +253,12 @@ export const publicDict = {
     confirmPasswordFieldValidation: "Confirm password is required.",
     bothEmailFieldsValidation: "Emails do not match.",
     bothPasswordFieldsValidation: "Passwords do not match.",
+    acceptTermsPrefix: "I have read and accept the ",
+    termsOfUse: "Terms of Use",
+    acceptTermsAnd: " and the ",
+    privacyPolicy: "Privacy Policy",
+    acceptTermsValidation:
+      "You must accept the Terms of Use and Privacy Policy.",
     registerBtn: "Continue",
     success: "Registration successful.",
     formFooter1: "Already have an account? ",

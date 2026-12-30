@@ -256,6 +256,12 @@ export const publicDict = {
     confirmPasswordFieldValidation: "A confirmação de senha é obrigatória.",
     bothEmailFieldsValidation: "Os e-mails não são iguais.",
     bothPasswordFieldsValidation: "As senhas não são iguais.",
+    acceptTermsPrefix: "Li e aceito os ",
+    termsOfUse: "Termos de Uso",
+    acceptTermsAnd: " e a ",
+    privacyPolicy: "Política de Privacidade",
+    acceptTermsValidation:
+      "Você deve aceitar os Termos de Uso e a Política de Privacidade.",
     registerBtn: "Continuar",
     success: "Cadastro realizado com sucesso.",
     formFooter1: "Já possui conta? ",

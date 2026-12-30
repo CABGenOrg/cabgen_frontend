@@ -4,10 +4,15 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import RegisterForm from "../RegisterForm";
 
-// jsdom polyfills for Radix Select
+// jsdom polyfills for Radix Select & Checkbox
 window.HTMLElement.prototype.hasPointerCapture = vi.fn();
 window.HTMLElement.prototype.releasePointerCapture = vi.fn();
 window.HTMLElement.prototype.scrollIntoView = vi.fn();
+globalThis.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 
 vi.mock("@/providers/LanguageContext", () => ({ useLanguage: () => "pt" }));
 
@@ -47,6 +52,12 @@ vi.mock("@/i18n/getTranslateClient", () => ({
         networkFieldValidation: "Selecione uma opção",
         bothEmailFieldsValidation: "Os e-mails não coincidem",
         bothPasswordFieldsValidation: "As senhas não coincidem",
+        acceptTermsPrefix: "Li e aceito os ",
+        termsOfUse: "Termos de Uso",
+        acceptTermsAnd: " e a ",
+        privacyPolicy: "Política de Privacidade",
+        acceptTermsValidation:
+          "Você deve aceitar os Termos de Uso e a Política de Privacidade.",
       },
       Errors: {
         generic: "Erro ao registrar",
@@ -80,7 +91,11 @@ vi.mock("@/hooks/use-toast", () => ({
   toast: mocks.toast,
 }));
 
-const fillForm = async (user: ReturnType<typeof userEvent.setup>) => {
+const fillForm = async (
+  user: ReturnType<typeof userEvent.setup>,
+  options: { acceptTerms?: boolean } = {},
+) => {
+  const { acceptTerms = true } = options;
   await user.type(screen.getByLabelText(/^nome/i), "Maria Silva");
   await user.type(screen.getByLabelText(/^usuário/i), "maria");
   await user.type(screen.getByLabelText(/^e-mail/i), "maria@fiocruz.br");
@@ -91,6 +106,9 @@ const fillForm = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(countryTrigger);
   await user.click(await screen.findByRole("option", { name: "Brasil" }));
   await user.click(screen.getByRole("button", { name: "Sim" }));
+  if (acceptTerms) {
+    await user.click(screen.getByRole("checkbox"));
+  }
 };
 
 describe("RegisterForm", () => {
@@ -118,6 +136,58 @@ describe("RegisterForm", () => {
   it("renders footer link to login", () => {
     render(<RegisterForm />);
     expect(screen.getByText("Faça login")).toBeTruthy();
+  });
+
+  it("renders links to terms of use and privacy policy", () => {
+    render(<RegisterForm />);
+    const termsLink = screen.getByRole("link", { name: "Termos de Uso" });
+    const privacyLink = screen.getByRole("link", {
+      name: "Política de Privacidade",
+    });
+
+    expect(termsLink).toHaveAttribute("href", "/terms-of-use");
+    expect(termsLink).toHaveAttribute("target", "_blank");
+    expect(privacyLink).toHaveAttribute("href", "/privacy-policy");
+    expect(privacyLink).toHaveAttribute("target", "_blank");
+  });
+
+  it("renders fields in the expected order", () => {
+    render(<RegisterForm />);
+    const elements = [
+      screen.getByLabelText(/^nome/i),
+      screen.getByLabelText(/^usuário/i),
+      screen.getByLabelText(/^e-mail/i),
+      screen.getByLabelText(/^confirmar e-mail/i),
+      screen.getByLabelText(/^senha/i),
+      screen.getByLabelText(/^confirmar senha/i),
+      screen.getByRole("combobox"),
+      screen.getByLabelText(/^interesse/i),
+      screen.getByLabelText(/^instituição/i),
+      screen.getByLabelText(/^cargo/i),
+      screen.getByText("Faz parte da rede"),
+      screen.getByRole("checkbox"),
+    ];
+
+    for (let i = 0; i < elements.length - 1; i++) {
+      expect(
+        elements[i].compareDocumentPosition(elements[i + 1]) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    }
+  });
+
+  it("shows validation error when terms checkbox is not accepted", async () => {
+    const user = userEvent.setup();
+    render(<RegisterForm />);
+    await fillForm(user, { acceptTerms: false });
+    await user.click(screen.getByText("Registrar"));
+
+    expect(
+      await screen.findByText(
+        "Você deve aceitar os Termos de Uso e a Política de Privacidade.",
+      ),
+    ).toBeTruthy();
+    expect(mocks.register).not.toHaveBeenCalled();
   });
 
   it("shows required errors on empty submit", async () => {
@@ -164,7 +234,7 @@ describe("RegisterForm", () => {
     expect(mocks.register).not.toHaveBeenCalled();
   });
 
-  it("submits correct payload with boolean conversion", async () => {
+  it("submits correct payload with boolean conversion and without accept_terms", async () => {
     const user = userEvent.setup();
     render(<RegisterForm />);
     await fillForm(user);
@@ -185,6 +255,7 @@ describe("RegisterForm", () => {
         is_part_of_network: true,
       });
     });
+    expect(mocks.register.mock.calls[0][0]).not.toHaveProperty("accept_terms");
   });
 
   it("shows error message when mutation fails", () => {

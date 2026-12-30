@@ -263,6 +263,12 @@ export const publicDict = {
       "La confirmación de contraseña es obligatoria.",
     bothEmailFieldsValidation: "Los correos electrónicos no coinciden.",
     bothPasswordFieldsValidation: "Las contraseñas no coinciden.",
+    acceptTermsPrefix: "He leído y acepto los ",
+    termsOfUse: "Términos de Uso",
+    acceptTermsAnd: " y la ",
+    privacyPolicy: "Política de Privacidad",
+    acceptTermsValidation:
+      "Debe aceptar los Términos de Uso y la Política de Privacidad.",
     registerBtn: "Continuar",
     success: "Registro realizado con éxito.",
     formFooter1: "¿Ya tienes una cuenta? ",

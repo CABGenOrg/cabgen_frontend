@@ -12,7 +12,15 @@ import TextField from "@/components/forms/TextField";
 import SelectField from "@/components/forms/SelectField";
 import BinaryToggleField from "@/components/forms/BinaryToggleField";
 import Message from "@/components/common/Message";
-import { Form } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { useLanguage } from "@/providers/LanguageContext";
 import { getTranslateClient } from "@/i18n/getTranslateClient";
 import { useGetCountriesQuery } from "@/redux/services/countries/countriesService";
@@ -48,9 +56,12 @@ const RegisterForm = () => {
         .min(1, Register.confirmPasswordFieldValidation),
       country_code: z.string().min(1, Register.countryFieldValidation),
       interest: z.string(),
-      role: z.string(),
       institution: z.string(),
+      role: z.string(),
       is_part_of_network: z.string().min(1, Register.networkFieldValidation),
+      accept_terms: z.boolean().refine((val) => val === true, {
+        message: Register.acceptTermsValidation,
+      }),
     })
     .superRefine(({ email, confirm_email }, ctx) => {
       if (email !== confirm_email) {
@@ -77,28 +88,30 @@ const RegisterForm = () => {
     resolver: zodResolver(RegisterFormSchema),
     defaultValues: {
       name: "",
-      country_code: "",
       username: "",
-      interest: "",
-      institution: "",
-      role: "",
       email: "",
       confirm_email: "",
       password: "",
       confirm_password: "",
+      country_code: "",
+      interest: "",
+      institution: "",
+      role: "",
       is_part_of_network: "",
+      accept_terms: false,
     },
   });
 
   const { clearDraft } = useFormDraft(form, "register", {
-    exclude: ["password", "confirm_password"],
+    exclude: ["password", "confirm_password", "accept_terms"],
   });
 
   const { data: countries = [] } = useGetCountriesQuery(lang);
   const [register, { isLoading, error }] = useRegisterMutation();
 
   const onSubmit: SubmitHandler<FormData> = async (registerData) => {
-    const { is_part_of_network, ...rest } = registerData;
+    const { is_part_of_network, accept_terms, ...rest } = registerData;
+    void accept_terms;
     try {
       await register({
         ...rest,
@@ -137,38 +150,11 @@ const RegisterForm = () => {
                 form={form}
                 required
               />
-              <SelectField
-                name="country_code"
-                label={Register.countryField}
-                form={form}
-                options={countries}
-                placeholder={Register.countryFieldLabel}
-                required
-              />
               <TextField
                 name="username"
                 label={Register.usernameField}
                 form={form}
                 required
-              />
-              <BinaryToggleField
-                name="is_part_of_network"
-                label={Register.networkField}
-                form={form}
-                yesLabel={Register.networkYes}
-                noLabel={Register.networkNo}
-                hint={Register.networkHint}
-                required
-              />
-              <TextField
-                name="interest"
-                label={Register.interestField}
-                form={form}
-              />
-              <TextField
-                name="institution"
-                label={Register.institutionField}
-                form={form}
               />
               <TextField
                 name="email"
@@ -202,12 +188,83 @@ const RegisterForm = () => {
                 autoComplete="new-password"
                 required
               />
+              <SelectField
+                name="country_code"
+                label={Register.countryField}
+                form={form}
+                options={countries}
+                placeholder={Register.countryFieldLabel}
+                required
+              />
+              <TextField
+                name="interest"
+                label={Register.interestField}
+                form={form}
+              />
+              <TextField
+                name="institution"
+                label={Register.institutionField}
+                form={form}
+              />
               <TextField
                 name="role"
                 label={Register.roleField}
                 form={form}
               />
+              <BinaryToggleField
+                name="is_part_of_network"
+                label={Register.networkField}
+                form={form}
+                yesLabel={Register.networkYes}
+                noLabel={Register.networkNo}
+                hint={Register.networkHint}
+                className="sm:col-span-2 flex flex-col items-center text-center mt-2 [&>p]:max-w-lg"
+                required
+              />
             </div>
+            <FormField
+              control={form.control}
+              name="accept_terms"
+              render={({ field }) => (
+                <FormItem className="mt-6 flex flex-col items-center">
+                  <div className="flex items-center justify-center gap-2">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={(checked) =>
+                          field.onChange(checked === true)
+                        }
+                      />
+                    </FormControl>
+                    <FormLabel className="text-sm font-normal leading-snug cursor-pointer">
+                      {Register.acceptTermsPrefix}
+                      <CustomLink
+                        href="/terms-of-use"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-500 hover:text-blue-700 underline"
+                      >
+                        {Register.termsOfUse}
+                      </CustomLink>
+                      {Register.acceptTermsAnd}
+                      <CustomLink
+                        href="/privacy-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-500 hover:text-blue-700 underline"
+                      >
+                        {Register.privacyPolicy}
+                      </CustomLink>
+                      .
+                      <span className="text-red-500 ml-1" aria-hidden="true">
+                        *
+                      </span>
+                    </FormLabel>
+                  </div>
+                  <FormMessage className="text-center" />
+                </FormItem>
+              )}
+            />
             <div className="flex justify-center items-center mt-6">
               <LoadingButton
                 className={section_btn}
